@@ -231,12 +231,18 @@ function sanitizeTokenInput(p, existing) {
     ownerUserId: null,
     pjId: null,
     con: 3,
+    capBonus: 0,
     pa: 6,
     maxPa: 6,
     pe: 0,
     maxPe: 3,
     armor: 0,
     armorEnc: 0,
+    absorption: 0,
+    sheetMode: 'creation',
+    spellRange: '',
+    spells: [],
+    specializations: [],
     thermal: false,
     vision: 6,
     lightOn: false,
@@ -265,12 +271,26 @@ function sanitizeTokenInput(p, existing) {
   if (p.ownerUserId !== undefined) base.ownerUserId = p.ownerUserId ? cleanStr(p.ownerUserId, 64) : null;
   if (p.pjId !== undefined) base.pjId = p.pjId ? cleanStr(p.pjId, 64) : null;
   if (p.con !== undefined) base.con = Math.trunc(num(p.con, base.con, 1, 10));
+  if (p.capBonus !== undefined) base.capBonus = Math.trunc(num(p.capBonus, base.capBonus || 0, -5, 10));
   if (p.maxPa !== undefined) base.maxPa = Math.trunc(num(p.maxPa, base.maxPa, 1, 30));
   if (p.pa !== undefined) base.pa = Math.trunc(num(p.pa, base.pa, 0, 40));
   if (p.maxPe !== undefined) base.maxPe = Math.trunc(num(p.maxPe, base.maxPe, 1, 15));
   if (p.pe !== undefined) base.pe = Math.trunc(num(p.pe, base.pe, 0, 20));
   if (p.armor !== undefined) base.armor = Math.trunc(num(p.armor, base.armor, 0, 30));
   if (p.armorEnc !== undefined) base.armorEnc = Math.trunc(num(p.armorEnc, base.armorEnc, 0, 6));
+  if (p.absorption !== undefined) base.absorption = Math.trunc(num(p.absorption, base.absorption || 0, 0, 30));
+  if (p.sheetMode === 'creation' || p.sheetMode === 'evolution') base.sheetMode = p.sheetMode;
+  if (p.spellRange !== undefined) base.spellRange = cleanStr(p.spellRange, 24);
+  if (Array.isArray(p.spells)) {
+    base.spells = p.spells.slice(0, 20).filter((s) => s && typeof s === 'object').map((s) => ({
+      name: cleanStr(s.name || 'Sort', 48),
+      voie: cleanStr(s.voie || '', 32),
+      pa: Math.trunc(num(s.pa, 0, 0, 30))
+    }));
+  }
+  if (Array.isArray(p.specializations)) {
+    base.specializations = p.specializations.map((x) => cleanStr(x, 48)).filter(Boolean).slice(0, 20);
+  }
   if (p.thermal !== undefined) base.thermal = !!p.thermal;
   if (p.vision !== undefined) base.vision = Math.trunc(num(p.vision, base.vision, 1, 32));
   if (p.lightOn !== undefined) base.lightOn = !!p.lightOn;

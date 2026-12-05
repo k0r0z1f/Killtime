@@ -9,15 +9,15 @@ Usage :
 - Extrait data/livre_N.json (entete, sections html/ref, donnees typees,
   tableaux, mecaniques optionnelles), squelettise livre_N.html
   (conteneurs lx*, data-livre, script js/livre.js), verifie la fidelite
-  (reconstruction normalisee) et ecrit /tmp/opencode/livre_N_expected.json
+  (reconstruction normalisee) et ecrit /tmp/killtime_codex/livre_N_expected.json
   pour le test runtime (test_livre_runtime.js).
 - Les grilles non spec-cards restent en HTML (avertissement).
-- Idempotent : la source est fige dans /tmp/opencode/livre_N.html.orig
+- Idempotent : la source est fige dans /tmp/killtime_codex/livre_N.html.orig
   au premier run.
 """
 import argparse, json, os, re, sys
 
-TMP = '/tmp/opencode'
+TMP = '/tmp/killtime_codex'
 os.makedirs(TMP, exist_ok=True)
 
 def norm(s):

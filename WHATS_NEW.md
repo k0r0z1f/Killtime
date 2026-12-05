@@ -1,6 +1,6 @@
-# What's New — Changelog Système RP & Plateforme Codex (`v0.8.0`)
+# What's New — Changelog Système RP & Plateforme Codex (`v0.9.0`)
 
-> **Version actuelle : [`v0.8.0`](VERSION)** *(2026-11-26)* · **Baseline mécanique archivée :** commit [`6f497f7`](https://github.com/k0r0z1f/Killtime/commit/6f497f72c92b6d89dc7840fa7dbb92c28a947cdf) ([docs/mecaniques_systeme_rp_6f497f7.md](docs/mecaniques_systeme_rp_6f497f7.md)).  
+> **Version actuelle : [`v0.9.0`](VERSION)** *(2026-12-05)* · **Baseline mécanique archivée :** commit [`6f497f7`](https://github.com/k0r0z1f/Killtime/commit/6f497f72c92b6d89dc7840fa7dbb92c28a947cdf) ([docs/mecaniques_systeme_rp_6f497f7.md](docs/mecaniques_systeme_rp_6f497f7.md)).  
 > Depuis le `2026-11-26`, le Codex et la plateforme `killtime.studio` suivent un **numéro de version unifié `MAJEUR.MINEUR.PATCH`** piloté depuis la source unique [`VERSION`](VERSION) (synchronisé automatiquement sur les `21` pages par [`tools/build_nav.py`](tools/build_nav.py) et tagué en Git).
 
 ## Convention de versionnage (`MAJEUR.MINEUR.PATCH`)
@@ -8,11 +8,12 @@
 | Composant | Règle d'incrément | Portée |
 | :--- | :--- | :--- |
 | **`MAJEUR`** (`X.0.0`) | Changement d'édition ou rupture de compatibilité des fiches PJ | `0.x.y` = Bêta publique · `1.0.0` = 1re édition officielle figée · `2.0.0` = future refonte |
-| **`MINEUR`** (`0.Y.0`) | Nouveau module majeur ou passe d'audit mécanique modifiant règles/stats | Ex. VTT Web complet, Appendice C, passe d'audit d'un Livre |
-| **`PATCH`** (`0.8.Z`) | Correctifs ciblés, typos, ajustements UI/VTT/SEO/infra sans changement de règles | Ex. fix CSS/VTT, balises SEO, liens/ancres, reformulations |
+| **`MINEUR`** (`0.Y.0`) | Nouveau module majeur ou passe d'audit mécanique modifiant règles/stats | Ex. Créateur PJ v3, VTT Web complet, Appendice C, passe d'audit d'un Livre |
+| **`PATCH`** (`0.9.Z`) | Correctifs ciblés, typos, ajustements UI/VTT/SEO/infra sans changement de règles | Ex. fix CSS/VTT, balises SEO, liens/ancres, reformulations |
 
 ## Sommaire
 
+- [`v0.9.0` (2026-12-05) — Refonte Créateur PJ v3, Livre VII `E0–E5`, Combat Live & Passerelle VTT v3](#v090--2026-12-05--refonte-créateur-pj-v3-livre-vii-e0e5-combat-live--passerelle-vtt-v3)
 - [`v0.8.0` (2026-11-26) — VTT Web complet, Pilotage Markdown, SEO/SSR & Versionnage SemVer](#v080--2026-11-26--vtt-web-complet-pilotage-markdown-seossr--versionnage-semver)
 - [`v0.7.0` (2026-11-25) — Audits F2/F5, Livres III–V, Appendice C Objets & Infra (`6f497f7` ➔ `6fd7604`)](#v070--2026-11-25--audits-f2f5-livres-iiiv-appendice-c-objets--infra-6f497f7--6fd7604)
   - [Vue d'ensemble (`6f497f7` ➔ `6fd7604`)](#vue-densemble--avant-6f497f7--maintenant-6fd7604)
@@ -24,9 +25,30 @@
 
 ---
 
+## `v0.9.0` — 2026-12-05 : Refonte Créateur PJ v3, Livre VII `E0–E5`, Combat Live & Passerelle VTT v3
+
+*Plage : commits `04b6a11` ➔ `HEAD` · Tickets clôturés : `PJ-001..PJ-027` (`27/27` sur `board-createur-pj`), `RP-187..RP-190`, `RP-224`, `RP-258` (et volets Fiche PJ de `RP-207`, `RP-222`, `RP-223`).*
+
+- **Créateur de Fiche PJ v3 complet (`PJ-001..PJ-027`, [`fiche_pj.html`](fiche_pj.html), [`livre_9.html`](livre_9.html)#chap-33, [`js/tools.js`](js/tools.js))** :
+  - **Fondations & Migration (`PJ-001..009`, `PJ-023`)** : correctifs pré-refonte, schéma JSON `v: 3` avec migration douce `v1/v2 → v3` (`window.CodexSheetMigrate` sans mutation, purge d'`eru`, conservation de `_rev` et des `6` blocs `v3`), bascule **Création / Évolution en jeu** (attributs `1–10`), cases d'entraînement `4–6` débloquées dès `2d6+`, et indicateur `2e attaque / tour`.
+  - **Grimoire Arcanique (`PJ-010..012`)** : portée des sorts calculée en direct (`MAG + MAG × E`), importation directe depuis l'Atelier de Sorts (`#chap-34`) vers le Grimoire de la fiche, et sélection parmi les **`330`** spécialisations arcaniques (`data/livre_4.json`).
+  - **Progression Organique & XP (`PJ-013..015`)** : pistes `ticks / base` par compétence, plafond anti-farm `5 + base` sans conversion forcée, assistant d'achat (`liés 1:1 ➔ libre 1:1 ➔ croisés 2:1`) avec journal historisé (`#csXpBox`).
+  - **Spécialisations Martiales & Équipement (`PJ-016..020`)** : sélecteur des **`198`** spécialisations martiales & profanes (`data/livre_3.json`), catalogue complet **`140`** objets Appendice C & `6` Kits de départ `[E0–E5]` (`#csEquipBox`), gestion armures/boucliers/champs d'absorption et bonus raciaux (*Derek Maître-Fondeur* `+1` Prot, *Mikyai Technicien-Guerrier* `−1` Encombrement PA).
+  - **Mode « Jeu en cours » & Combat Live (`PJ-021..022`, `RP-224`)** : réserves PA courants + réaction gratuite, Essoufflement PE (auto-application *À Terre* + *Inconscient* au dépassement + action *Reprendre son souffle* `1 PA → −1 PE`), Points de Miracle, Absorption armure, tracker **6 zones corporelles** (seuils `Encaissement CAP = CON×2 + don`, test de *Choc diff 3 + surplus*, alerte *Seuil Létal CON×5* et rappel don Vardien *Ne Lâche Rien*), **`19`+`7`** états & **`4`** DOTs appliqués sur le Torse en début de tour, avec annulation mutuelle `Accéléré ↔ Ralenti`.
+- **Passerelle VTT Web v3 (`PJ-025`)** :
+  - [`js/vtt-rules.js`](js/vtt-rules.js) (`sheetToTokenData`, `computeDerivedStats` incluant `MAG > 0` + dons raciaux + `capBonus`, `evaluateBodyDamage`), [`users/vtt_state.js`](users/vtt_state.js), [`js/vtt-compendium.js`](js/vtt-compendium.js) (import asynchrone avec Appendice C + correctif Humain *Endurance Coloniale* `gift === 0`), [`js/vtt-ui.js`](js/vtt-ui.js) & [`tables.html`](tables.html) (affichage mode `Évolution`, encombrement, absorption, portée de sorts, sorts & spécialisations sur le pion).
+- **Architecture, Mobile & Tests QA (`PJ-024`, `PJ-026`, `PJ-027`)** :
+  - Source unique de markup entre [`fiche_pj.html`](fiche_pj.html) et [`livre_9.html`](livre_9.html)#chap-33 via [`tools/sync_fiche_pj.py`](tools/sync_fiche_pj.py) (`--sync` / `--check`).
+  - Ergonomie mobile `360–430 px` & cibles tactiles `≥ 44×44 px` dans [`css/style.css`](css/style.css).
+  - Extraction du moteur pur `window.CodexSheetCore` dans [`js/tools.js`](js/tools.js) et création de [`users/tests/character_sheet.test.js`](users/tests/character_sheet.test.js) (**`80/80`** tests `node --test` verts).
+- **Passe P3 Outils Web & P4-1 Livre VII (`f4ebb80`, `RP-187..190`)** :
+  - Fabrique modulaire M6 Hybride & Atelier Sorts/Lanceur synchronisés ; refonte du Livre VII en `6` Enfances (`d6`) et `8` Métiers (`d8`) par époque `E0–E5` répercutée dans le Créateur PJ.
+
+---
+
 ## `v0.8.0` — 2026-11-26 : VTT Web complet, Pilotage Markdown, SEO/SSR & Versionnage SemVer
 
-*Plage : commits `6f7f63e` ➔ `HEAD` · Tickets clôturés : `RP-253`, `RP-254`, `RP-255`, `RP-256`, `RP-257` et `VTT-006..045` (`45/45` sur `board-vtt-web`).*
+*Plage : commits `6f7f63e` ➔ `04b6a11` · Tickets clôturés : `RP-253`, `RP-254`, `RP-255`, `RP-256`, `RP-257` et `VTT-006..045` (`45/45` sur `board-vtt-web`).*
 
 - **Versionnage SemVer unifié (`v0.8.0`, `RP-257`)** :
   - Création du fichier racine [`VERSION`](VERSION) (`0.8.0`) comme source unique de vérité et pose du tag Git annoté `v0.8.0`.

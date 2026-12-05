@@ -105,6 +105,18 @@
     return { count, faces, mod, label: (count === 1 ? '1d' : count + 'd') + faces + (mod ? (mod > 0 ? '+' + mod : String(mod)) : ''), scaleKey: canonKey };
   }
 
+  // Bonus mécaniques raciaux canoniques (Livre I §2.2 — miroir de giftMechanics)
+  function vttGiftMechanics(race, gift) {
+    const r = String(race || 'humain').toLowerCase();
+    const g = Math.max(0, Math.trunc(Number(gift)) || 0);
+    if ((r === 'derek' && g === 0) || (r === 'mikyai' && g === 0)) return { pa: 0, cap: 2, ess: 0, bagage: 0 };
+    if (r === 'cleien' && g === 0) return { pa: 0, cap: -1, ess: 0, bagage: 0 };
+    if (r === 'taurien' && g === 0) return { pa: -1, cap: 0, ess: 0, bagage: 0 };
+    if (r === 'humain' && g === 0) return { pa: 0, cap: 0, ess: 1, bagage: 0 };
+    if (r === 'humain' && g === 1) return { pa: 0, cap: 0, ess: 0, bagage: 1 };
+    return { pa: 0, cap: 0, ess: 0, bagage: 0 };
+  }
+
   // Statistiques dérivées (Livre I §4 — post Audit F3 : 7 attributs + Magie séparée)
   function computeDerivedStats(attrs, opts) {
     const a = attrs || {};
@@ -118,16 +130,20 @@
     const mag = clamp(a.mag ?? a.MAG ?? 0, 0, 10);
 
     const min7 = Math.min(f, agi, con, rap, intl, cha, ins);
-    const maxPa = Math.max(agi, intl) + rap + min7;
-    const cap = con * 2;
+    const minCore = mag > 0 ? Math.min(min7, mag) : min7;
+    const gm = (opts && opts.race) ? vttGiftMechanics(opts.race, opts.gift) : { pa: 0, cap: 0, ess: 0, bagage: 0 };
+    const maxPa = Math.max(1, Math.max(agi, intl) + rap + minCore + gm.pa);
+    const capBonus = gm.cap;
+    const cap = Math.max(1, con * 2 + capBonus);
     const lethal = con * 5;
-    const maxPe = con + (opts && opts.colonialEndurance ? 1 : 0);
+    const maxPe = con + (gm.ess || (opts && opts.colonialEndurance ? 1 : 0));
     const initAttr = Math.max(rap, agi, intl);
     const initDie = DICE_SCALE[attrToStep(initAttr)];
     return {
       attrs: { for: f, agi, con, rap, int: intl, cha, ins, mag },
       maxPa,
       cap,
+      capBonus,
       lethal,
       maxPe,
       initDie
@@ -329,7 +345,7 @@
   function evaluateBodyDamage(token) {
     const t = token || {};
     const con = clamp(t.con ?? 3, 1, 10);
-    const cap = con * 2;
+    const cap = Math.max(1, con * 2 + (Math.trunc(Number(t.capBonus)) || 0));
     const lethal = con * 5;
     const zones = t.zones || {};
     let totalDamage = 0;
@@ -407,6 +423,154 @@
     return { dotDamage, logs };
   }
 
+  // Passerelle fiche PJ (v1/v2/v3) -> charge utile pion VTT (PJ-025)
+  function sheetToTokenData(rawSheet, objectsCatalog) {
+    const raw = (rawSheet && typeof rawSheet === 'object') ? rawSheet : {};
+    const race = String(raw.race || 'humain').toLowerCase();
+    const gift = Math.max(0, Math.trunc(Number(raw.gift)) || 0);
+    const derived = computeDerivedStats(raw.attributes || {}, { race, gift });
+    const attrs = derived.attrs;
+    const profile = String(raw.profile || 'hero');
+    const skillsArr = Array.isArray(raw.skills) ? raw.skills : [];
+
+    let sheetMode = 'creation';
+    if (raw.mode === 'evolution') {
+      sheetMode = 'evolution';
+    } else if (raw.mode !== 'creation') {
+      const capAttr = profile === 'sbire' ? 3 : 5;
+      const hasOverAttr = Object.values(attrs).some((v) => v > capAttr);
+      if (hasOverAttr || skillsArr.length > 5) sheetMode = 'evolution';
+    }
+
+    let spellRange = '';
+    if (attrs.mag > 0) {
+      const countPrefix = (p) => skillsArr.filter((id) => typeof id === 'string' && id.startsWith(p + '-')).length;
+      const eElem = countPrefix('skMagieElem');
+      const ePrim = countPrefix('skMagiePrimale');
+      const eEspr = countPrefix('skMagieEsprit');
+      const ranges = [
+        attrs.mag + attrs.mag * eElem,
+        attrs.mag + attrs.mag * ePrim,
+        attrs.mag + attrs.mag * eEspr
+      ];
+      const rMin = Math.min(...ranges);
+      const rMax = Math.max(...ranges);
+      spellRange = rMin === rMax ? `${rMin} c.` : `${rMin}–${rMax} c.`;
+    }
+
+    const byId = new Map();
+    if (objectsCatalog) {
+      if (typeof objectsCatalog.get === 'function') {
+        objectsCatalog.forEach((v, k) => byId.set(k, v));
+      } else {
+        const list = Array.isArray(objectsCatalog)
+          ? objectsCatalog
+          : (Array.isArray(objectsCatalog.objets) ? objectsCatalog.objets : (Array.isArray(objectsCatalog.objects) ? objectsCatalog.objects : []));
+        for (let i = 0; i < list.length; i++) {
+          if (list[i] && list[i].id) byId.set(list[i].id, list[i]);
+        }
+      }
+    }
+
+    let armor = 0;
+    let armorEnc = 0;
+    let eqAbsorption = 0;
+    const inventory = [];
+    const eqItems = (raw.equipment && Array.isArray(raw.equipment.items)) ? raw.equipment.items : [];
+    for (let i = 0; i < eqItems.length; i++) {
+      const it = eqItems[i];
+      if (!it || !it.id) continue;
+      const obj = byId.get(it.id);
+      if (it.equipped && obj) {
+        if (obj.emplacement === 'armure') {
+          armor += (Number(obj.protection) || 0) + ((race === 'derek' && gift === 2 && it.selfForged) ? 1 : 0);
+        }
+        armorEnc += Number(obj.encombrement_pa) || 0;
+        eqAbsorption += Number(obj.absorption) || 0;
+      }
+      if (inventory.length < 30) {
+        inventory.push({
+          id: String(it.id).slice(0, 48),
+          nom: String((obj && obj.nom) || it.id).slice(0, 64),
+          categorie: String((obj && obj.categorie) || '').slice(0, 32),
+          poids_livres: Math.max(0, Number(obj && obj.poids_livres) || 0),
+          quantite: Math.max(1, Math.trunc(Number(it.qty)) || 1),
+          munitions: (obj && obj.munitions !== undefined) ? obj.munitions : null,
+          etatObjet: 'Neuf'
+        });
+      }
+    }
+    if (race === 'mikyai' && gift === 2 && armorEnc > 0) {
+      armorEnc = Math.max(0, armorEnc - 1);
+    }
+
+    const live = (raw.live && typeof raw.live === 'object') ? raw.live : null;
+    const zones = {};
+    for (let i = 0; i < BODY_ZONES.length; i++) {
+      const zid = BODY_ZONES[i].id;
+      zones[zid] = live && live.zones ? clamp(Math.trunc(Number(live.zones[zid]) || 0), 0, 200) : 0;
+    }
+    const statuses = (live && Array.isArray(live.statuses))
+      ? [...new Set(live.statuses.map((s) => String(s || '').trim().slice(0, 32)).filter(Boolean))].slice(0, 24)
+      : [];
+    const dots = {};
+    if (live && live.dots && typeof live.dots === 'object' && !Array.isArray(live.dots)) {
+      for (let i = 0; i < STATUS_DOT.length; i++) {
+        const dn = STATUS_DOT[i];
+        const val = clamp(Math.trunc(Number(live.dots[dn]) || 0), 0, 20);
+        if (val > 0) dots[dn] = val;
+      }
+    }
+
+    const pa = (live && Number.isFinite(Number(live.pa))) ? clamp(Math.trunc(Number(live.pa)), 0, 40) : derived.maxPa;
+    const pe = (live && Number.isFinite(Number(live.pe))) ? clamp(Math.trunc(Number(live.pe)), 0, 20) : 0;
+    const absorption = (live && Number.isFinite(Number(live.absorption)))
+      ? clamp(Math.trunc(Number(live.absorption)), 0, 30)
+      : clamp(Math.trunc(eqAbsorption), 0, 30);
+    const freeReactionUsed = live ? !live.freeReaction : false;
+
+    const spells = (Array.isArray(raw.spells) ? raw.spells : []).slice(0, 20)
+      .filter((s) => s && typeof s === 'object')
+      .map((s) => ({
+        name: String(s.name || 'Sort').slice(0, 48),
+        voie: String(s.voie || '').slice(0, 32),
+        pa: clamp(Math.trunc(Number(s.pa) || 0), 0, 30)
+      }));
+
+    const spObj = (raw.specializations && typeof raw.specializations === 'object') ? raw.specializations : {};
+    const specializations = []
+      .concat(Array.isArray(spObj.martial) ? spObj.martial : [])
+      .concat(Array.isArray(spObj.arcane) ? spObj.arcane : [])
+      .map((x) => String(x || '').trim().slice(0, 48))
+      .filter(Boolean)
+      .slice(0, 20);
+
+    return {
+      name: String(raw.name || 'Héros').trim().slice(0, 48) || 'Héros',
+      con: attrs.con,
+      cap: derived.cap,
+      capBonus: derived.capBonus,
+      lethal: derived.lethal,
+      maxPa: derived.maxPa,
+      maxPe: derived.maxPe,
+      pa,
+      pe,
+      armor: clamp(Math.trunc(armor), 0, 30),
+      armorEnc: clamp(Math.trunc(armorEnc), 0, 6),
+      absorption,
+      attrs,
+      sheetMode,
+      spellRange,
+      zones,
+      statuses,
+      dots,
+      freeReactionUsed,
+      spells,
+      specializations,
+      inventory
+    };
+  }
+
   return {
     DICE_SCALE,
     AUTO_SUCCESS_MAX,
@@ -425,6 +589,7 @@
     computeStepApCost,
     resolveFaceToFace,
     evaluateBodyDamage,
-    tickTurnStart
+    tickTurnStart,
+    sheetToTokenData
   };
 }));

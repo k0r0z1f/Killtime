@@ -12,7 +12,7 @@ Insere un "trou" a partir du chapitre N : tout chap-M / sec-M- / §M
 Corpus traite : data/livre_*.json, data/atlas_mondes.json,
 content/**/*.md, *.html racine, js/*.js, data/kanban_rp.json,
 data/roadmaps.json, KilltimeTactics/Assets/Scripts/**/*.cs.
-Exclus (volontaire) : Killtime/ (lore, passe kt-lore-safe dediee),
+Exclus (volontaire) : Killtime/ (lore, passe dediee),
 summaries/ (historique), users/ et tools/ (refs < N).
 
 Particularites :

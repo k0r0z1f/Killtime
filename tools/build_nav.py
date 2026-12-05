@@ -49,7 +49,7 @@ RE_DOC_BADGE = re.compile(r'(<span class="doc-badge-pill live" id="docBadgeStatu
 def lire_version():
     p = os.path.join(RACINE, 'VERSION')
     if not os.path.exists(p):
-        return '0.8.0'
+        return '0.9.0'
     return open(p, encoding='utf-8').read().strip()
 
 

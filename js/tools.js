@@ -8,11 +8,11 @@ let __toolsBooted = false;
 // Source unique (RP-074/082) : les data/livre_N.json priment ; en cas
 // d'échec de chargement (fichier local, hors-ligne), chaque module
 // garde ses miroirs intégrés en repli, sans changer de comportement.
-const CodexData = { l1: null, l2: null, l3: null, l4: null, l7: null, l10: null };
+const CodexData = { l1: null, l2: null, l3: null, l4: null, l7: null, l10: null, obj: null };
 window.CodexData = CodexData;
 
 async function loadCodexData() {
-    const urls = { l1: 'data/livre_1.json', l2: 'data/livre_2.json', l3: 'data/livre_3.json', l4: 'data/livre_4.json', l7: 'data/livre_7.json', l10: 'data/livre_10.json' };
+    const urls = { l1: 'data/livre_1.json', l2: 'data/livre_2.json', l3: 'data/livre_3.json', l4: 'data/livre_4.json', l7: 'data/livre_7.json', l10: 'data/livre_10.json', obj: 'data/appendice_objets.json' };
     await Promise.all(Object.keys(urls).map(async (k) => {
         try {
             const r = await fetch(urls[k], { cache: 'no-store' });
@@ -32,6 +32,719 @@ function normDe(s) {
     s = String(s || '').replace(/\s+/g, '');
     return /^\d/.test(s) ? s : '1' + s;
 }
+
+const SHEET_CORE8 = ['for', 'agi', 'con', 'rap', 'int', 'cha', 'ins', 'mag'];
+const SHEET_V3_EXTRAS = ['xp', 'progress', 'specializations', 'spells', 'equipment', 'live'];
+
+// Migration douce v1/v2 -> v3 (PJ-023) : pure, sans mutation de l'entrée.
+function migrateSheetData(raw) {
+    const src = (raw && typeof raw === 'object') ? raw : {};
+    const out = {
+        v: 3,
+        name: src.name !== undefined ? String(src.name) : 'Nouveau héros',
+        age: src.age !== undefined ? String(src.age) : '27',
+        sexe: src.sexe !== undefined ? String(src.sexe) : 'M',
+        monde: src.monde !== undefined ? String(src.monde) : 'Frontière Chaude',
+        race: typeof src.race === 'string' && src.race ? src.race : 'humain',
+        gift: (src.gift === 0 || src.gift) ? (parseInt(src.gift, 10) || 0) : 0,
+        profile: (src.profile === 'hero' || src.profile === 'elite' || src.profile === 'sbire') ? src.profile : 'hero',
+        pillarMajor: typeof src.pillarMajor === 'string' ? src.pillarMajor : 'for',
+        pillarMinor: typeof src.pillarMinor === 'string' ? src.pillarMinor : 'con',
+        attributes: {},
+        vision: src.vision !== undefined ? String(src.vision) : '4',
+        ouie: src.ouie !== undefined ? String(src.ouie) : '3',
+        enfanceEpoque: /^E[0-5]$/.test(String(src.enfanceEpoque || '')) ? String(src.enfanceEpoque) : 'E2',
+        enfance: src.enfance !== undefined ? String(src.enfance) : '2',
+        metierEpoque: /^E[0-5]$/.test(String(src.metierEpoque || '')) ? String(src.metierEpoque) : 'E2',
+        metier: (src.metier === 0 || src.metier === '0')
+            ? '0'
+            : ((parseInt(src.metier, 10) >= 1 && parseInt(src.metier, 10) <= 8) ? String(parseInt(src.metier, 10)) : '1'),
+        evenement: (src.evenement === 0 || src.evenement) ? String(src.evenement) : '0',
+        pureHistoryRoll: !!src.pureHistoryRoll,
+        ancrage: src.ancrage !== undefined ? String(src.ancrage) : '',
+        skills: Array.isArray(src.skills) ? src.skills.filter(s => typeof s === 'string') : []
+    };
+    if (typeof src._rev === 'number' && src._rev > 0) out._rev = src._rev;
+
+    const rawAttrs = (src.attributes && typeof src.attributes === 'object') ? src.attributes : {};
+    const numAttrs = {};
+    for (const k of SHEET_CORE8) {
+        const lo = (k === 'mag') ? 0 : 1;
+        const parsed = parseInt(rawAttrs[k], 10);
+        const def = (k === 'mag') ? 0 : 2;
+        const val = Number.isFinite(parsed) ? Math.min(10, Math.max(lo, parsed)) : def;
+        numAttrs[k] = val;
+        out.attributes[k] = String(val);
+    }
+
+    if (!SHEET_CORE8.includes(out.pillarMajor)) out.pillarMajor = 'for';
+    if (!SHEET_CORE8.includes(out.pillarMinor) || out.pillarMinor === out.pillarMajor) {
+        out.pillarMinor = SHEET_CORE8.find(k => k !== out.pillarMajor) || 'con';
+    }
+
+    if (src.mode === 'creation' || src.mode === 'evolution') {
+        out.mode = src.mode;
+    } else {
+        const sum8 = SHEET_CORE8.reduce((s, k) => s + numAttrs[k], 0);
+        const hasHighSkill = out.skills.some(s => /-[456]$/.test(s)) || out.skills.length > 5;
+        let isEvolved = hasHighSkill || SHEET_CORE8.some(k => numAttrs[k] > 5);
+        if (!isEvolved) {
+            if (out.profile === 'sbire') {
+                isEvolved = SHEET_CORE8.some(k => numAttrs[k] > 3) || sum8 > 11;
+            } else {
+                const expectedSum = (out.profile === 'hero') ? 21 : 20;
+                const secAbove3 = SHEET_CORE8.some(k => k !== out.pillarMajor && k !== out.pillarMinor && numAttrs[k] > 3);
+                isEvolved = (sum8 > expectedSum) || secAbove3;
+            }
+        }
+        out.mode = isEvolved ? 'evolution' : 'creation';
+    }
+
+    for (const ek of SHEET_V3_EXTRAS) {
+        if (src[ek] && typeof src[ek] === 'object') {
+            out[ek] = JSON.parse(JSON.stringify(src[ek]));
+        }
+    }
+    return out;
+}
+window.CodexSheetMigrate = migrateSheetData;
+
+// Helpers purs Magie & Arcanes (Livre IV §18–19, RP-137) — exposés pour les tests.
+function computeSpellRange(mag, trainings) {
+    const m = Math.max(0, parseInt(mag, 10) || 0);
+    if (m <= 0) return 0;
+    const tr = Math.max(0, parseInt(trainings, 10) || 0);
+    return m + (m * tr);
+}
+function normalizeArcaneVoie(source) {
+    const s = String(source || '');
+    if (s.indexOf('Élémentale') >= 0 || s.indexOf('Elementale') >= 0) return 'Magie Élémentale';
+    if (s.indexOf('Primale') >= 0) return 'Magie Primale';
+    if (s.indexOf('Esprit') >= 0) return "Magie de l'Esprit";
+    return s.replace(/\s*\([^)]*\)\s*$/, '').trim() || 'Magie';
+}
+function inferArcaneSpecPa(spec) {
+    const ef = String((spec && spec.effets) || '');
+    const mStart = /^\s*(?:Dépense\s+|Coût\s*:\s*)?(\d+)\s*PA\b/i.exec(ef);
+    if (mStart) return mStart[1] + ' PA';
+    const mZero = /(?:\(\s*0\s*PA\b|:\s*0\s*PA\b)/i.exec(ef);
+    if (mZero) return '0 PA';
+    if (/^\s*Passif\b/i.test(ef)) return '0 PA (Passif)';
+    return '2 PA';
+}
+window.CodexArcanaHelpers = { computeSpellRange, normalizeArcaneVoie, inferArcaneSpecPa };
+
+// Helpers purs Progression & XP (Livre I §5 · Audit F5) — exposés pour les tests.
+function computeProgressCap(baseScore) {
+    const base = Math.max(1, parseInt(baseScore, 10) || 1);
+    return 5 + base;
+}
+function tickSkillProgress(entry, baseScore, step = 1) {
+    const base = Math.max(1, parseInt(baseScore, 10) || 1);
+    const cap = computeProgressCap(base);
+    let ticks = Math.max(0, parseInt(entry && entry.ticks, 10) || 0);
+    let linkedXp = Math.max(0, parseInt(entry && entry.linkedXp, 10) || 0);
+    const delta = Math.max(1, parseInt(step, 10) || 1);
+    if (linkedXp >= cap) {
+        return { ticks: 0, linkedXp, gained: 0, capped: true };
+    }
+    ticks += delta;
+    let gained = 0;
+    while (ticks >= base && linkedXp < cap) {
+        ticks -= base;
+        linkedXp++;
+        gained++;
+    }
+    if (linkedXp >= cap) ticks = 0;
+    return { ticks, linkedXp, gained, capped: linkedXp >= cap };
+}
+function computeXpPurchasePlan(normalCost, eligibleLinkedMap, freeXp, otherLinkedMap) {
+    const cost = Math.max(0, parseInt(normalCost, 10) || 0);
+    let rem = cost;
+    const spentLinked = {};
+    const eligEntries = Object.entries(eligibleLinkedMap || {})
+        .map(([k, v]) => [k, Math.max(0, parseInt(v, 10) || 0)])
+        .filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1]);
+    for (const [k, avail] of eligEntries) {
+        if (rem <= 0) break;
+        const take = Math.min(rem, avail);
+        if (take > 0) {
+            spentLinked[k] = take;
+            rem -= take;
+        }
+    }
+    const freeAvail = Math.max(0, parseInt(freeXp, 10) || 0);
+    const spentFree = Math.min(rem, freeAvail);
+    rem -= spentFree;
+
+    const otherEntries = Object.entries(otherLinkedMap || {})
+        .map(([k, v]) => [k, Math.max(0, parseInt(v, 10) || 0)])
+        .filter(([, v]) => v > 0)
+        .sort((a, b) => b[1] - a[1]);
+    const totalCrossAvail = otherEntries.reduce((s, [, v]) => s + v, 0);
+    const canCrossUnits = Math.min(rem, Math.floor(totalCrossAvail / 2));
+    let crossNeed = canCrossUnits * 2;
+    const spentCrossed = {};
+    for (const [k, avail] of otherEntries) {
+        if (crossNeed <= 0) break;
+        const take = Math.min(crossNeed, avail);
+        if (take > 0) {
+            spentCrossed[k] = take;
+            crossNeed -= take;
+        }
+    }
+    const crossedUsed = canCrossUnits * 2;
+    rem -= canCrossUnits;
+    const linkedTotal = Object.values(spentLinked).reduce((s, v) => s + v, 0);
+    return {
+        ok: cost > 0 && rem === 0,
+        normalCost: cost,
+        remaining: rem,
+        spentLinked,
+        spentFree,
+        spentCrossed,
+        crossedUsed,
+        totalSpent: linkedTotal + spentFree + crossedUsed
+    };
+}
+function applyXpPurchasePlan(progressObj, xpObj, plan, label) {
+    const progress = (progressObj && typeof progressObj === 'object') ? progressObj : {};
+    const xp = (xpObj && typeof xpObj === 'object') ? xpObj : { free: 0, total: 0, log: [] };
+    if (!plan || !plan.ok) return { progress, xp };
+    for (const [k, amt] of Object.entries(plan.spentLinked || {})) {
+        if (!progress[k]) progress[k] = { ticks: 0, linkedXp: 0 };
+        progress[k].linkedXp = Math.max(0, (parseInt(progress[k].linkedXp, 10) || 0) - amt);
+    }
+    for (const [k, amt] of Object.entries(plan.spentCrossed || {})) {
+        if (!progress[k]) progress[k] = { ticks: 0, linkedXp: 0 };
+        progress[k].linkedXp = Math.max(0, (parseInt(progress[k].linkedXp, 10) || 0) - amt);
+    }
+    xp.free = Math.max(0, (parseInt(xp.free, 10) || 0) - (plan.spentFree || 0));
+    xp.total = Math.max(0, (parseInt(xp.total, 10) || 0) + (plan.normalCost || 0));
+    const parts = [];
+    const lSum = Object.values(plan.spentLinked || {}).reduce((s, v) => s + v, 0);
+    if (lSum > 0) parts.push(lSum + ' lié(s)');
+    if (plan.spentFree > 0) parts.push(plan.spentFree + ' libre(s)');
+    if (plan.crossedUsed > 0) parts.push(plan.crossedUsed + ' croisé(s)');
+    if (!Array.isArray(xp.log)) xp.log = [];
+    xp.log.unshift({
+        at: new Date().toISOString().slice(0, 10),
+        label: String(label || 'Achat XP'),
+        normalCost: plan.normalCost,
+        totalSpent: plan.totalSpent,
+        detail: parts.join(' + ')
+    });
+    if (xp.log.length > 50) xp.log.length = 50;
+    return { progress, xp };
+}
+window.CodexXpHelpers = { computeProgressCap, tickSkillProgress, computeXpPurchasePlan, applyXpPurchasePlan };
+
+// Helpers purs Spécialisations Martiales & Profanes (Livre III §14 — 198 spés).
+function normalizeMartialSkills(source) {
+    const base = String(source || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+    if (!base) return [];
+    if (base === 'Armes Perçantes') return ['Armes Perçantes & Fines'];
+    if (base === 'Artisanat') return ['Artisanat / Connaissance'];
+    if (base === 'Ballistique') return ['Ballistique / Tir'];
+    if (base === "Maniement d'Arme / Défense Corporelle") return ["Maniement d'Arme (Tranchantes / Contondantes)", 'Défense Corporelle'];
+    if (base === "Maniement d'Arme") return ["Maniement d'Arme (Tranchantes / Contondantes)"];
+    return [base];
+}
+function evaluateMartialSpecPrereqs(spec, trainedSet, acquiredSet) {
+    const skills = normalizeMartialSkills(spec && spec.source);
+    const skillTrained = skills.some(s => trainedSet && trainedSet.has(s));
+    const parentName = (spec && spec.parente) || null;
+    const parentOk = !parentName || !!(acquiredSet && acquiredSet.has(parentName));
+    return { skills, skillTrained, parentName, parentOk, ok: skillTrained && parentOk };
+}
+window.CodexMartialSpecHelpers = { normalizeMartialSkills, evaluateMartialSpecPrereqs };
+
+// Helpers purs Équipement, Armures & Encombrement (Livre VIII / Appendice C).
+const WEAPON_CATS = new Set(['melee-lames', 'melee-choc', 'trait-jet', 'balistique', 'laser-energie', 'armes-lourdes']);
+function computeEquipmentMetrics(invItems, catalogById, opts) {
+    const items = Array.isArray(invItems) ? invItems : [];
+    const byId = (catalogById && typeof catalogById.get === 'function')
+        ? catalogById
+        : new Map(Object.entries(catalogById || {}));
+    const race = (opts && opts.race) || 'humain';
+    const gift = (opts && typeof opts.gift === 'number') ? opts.gift : (parseInt(opts && opts.gift, 10) || 0);
+    const naturalArmorSlashPierce = (race === 'mikyai' && gift === 0) ? 1 : 0;
+    const encReduction = (race === 'mikyai' && gift === 2) ? 1 : 0;
+    const derekMasterSmith = (race === 'derek' && gift === 2);
+
+    let totalWeight = 0;
+    let totalValueCe = 0;
+    let rawEncumbrancePa = 0;
+    let armorProtection = 0;
+    let armorName = '';
+    let armorCount = 0;
+    let shieldParade = 0;
+    let shieldName = '';
+    let shieldAbsorption = 0;
+    let fieldAbsorption = 0;
+    let fieldName = '';
+    let equippedWeaponsCount = 0;
+    let selfForgedApplied = false;
+
+    items.forEach(it => {
+        if (!it || !it.id) return;
+        const obj = byId.get(it.id);
+        if (!obj) return;
+        const qty = Math.max(1, parseInt(it.qty, 10) || 1);
+        totalWeight += (Number(obj.poids_livres) || 0) * qty;
+        totalValueCe += (Number(obj.prix_ce) || 0) * qty;
+        if (!it.equipped) return;
+
+        rawEncumbrancePa += Number(obj.encombrement_pa) || 0;
+        if (WEAPON_CATS.has(obj.categorie)) equippedWeaponsCount++;
+
+        if (obj.emplacement === 'armure') {
+            armorCount++;
+            let prot = Number(obj.protection) || 0;
+            if (derekMasterSmith && it.selfForged) {
+                prot += 1;
+                selfForgedApplied = true;
+            }
+            if (prot >= armorProtection) {
+                armorProtection = prot;
+                armorName = obj.nom || '';
+            }
+        } else if (obj.emplacement === 'bouclier') {
+            const par = Number(obj.bonus_parade) || 0;
+            if (par >= shieldParade) {
+                shieldParade = par;
+                shieldName = obj.nom || '';
+            }
+            shieldAbsorption += Number(obj.absorption) || 0;
+        } else if (obj.emplacement === 'champ') {
+            const abs = Number(obj.absorption) || 0;
+            if (abs >= fieldAbsorption) {
+                fieldAbsorption = abs;
+                fieldName = obj.nom || '';
+            }
+        }
+    });
+
+    const encumbrancePa = Math.max(0, rawEncumbrancePa - encReduction);
+    return {
+        totalWeight: Math.round(totalWeight * 10) / 10,
+        totalValueCe: Math.round(totalValueCe),
+        armorProtection,
+        armorName,
+        multipleArmors: armorCount > 1,
+        naturalArmorSlashPierce,
+        shieldParade,
+        shieldName,
+        totalAbsorption: shieldAbsorption + fieldAbsorption,
+        fieldName,
+        rawEncumbrancePa,
+        encumbrancePa,
+        encReductionApplied: rawEncumbrancePa > 0 && encReduction > 0,
+        selfForgedApplied,
+        equippedWeaponsCount
+    };
+}
+function buildKitItems(preset) {
+    if (!preset || !Array.isArray(preset.items)) return [];
+    return preset.items
+        .filter(it => it && it.id)
+        .map(it => ({
+            id: String(it.id),
+            qty: Math.max(1, parseInt(it.qty, 10) || 1),
+            equipped: !!it.equipe,
+            selfForged: false
+        }));
+}
+window.CodexEquipHelpers = { computeEquipmentMetrics, buildKitItems };
+
+// =========================================================================
+// CODEX V0.8+ HELPERS — MODE « JEU EN COURS » & COMBAT LIVE (Livre I §4 · Livre VI §23-24)
+// =========================================================================
+const LIVE_BODY_ZONES = [
+    { id: 'head', label: 'Tête / Cou', effect: 'Étourdi (−1 ec sur tous les jets)', escalate: 'Sonné 1 tour (À Terre, aucune action)' },
+    { id: 'torso', label: 'Torse / Dos', effect: 'Déstabilisé (−2 ec, rampant +1 PA/case)', escalate: 'Cumulable avec les autres états' },
+    { id: 'lArm', label: 'Bras gauche', effect: 'Désarçonné / arme lâchée (ou −2 ec)', escalate: 'Membre inutilisable jusqu’à soin' },
+    { id: 'rArm', label: 'Bras droit', effect: 'Désarçonné / arme lâchée (ou −2 ec)', escalate: 'Membre inutilisable jusqu’à soin' },
+    { id: 'lLeg', label: 'Jambe gauche', effect: 'À Terre + Ralenti (+1 PA/case)', escalate: 'Immobilisé jusqu’à soin' },
+    { id: 'rLeg', label: 'Jambe droite', effect: 'À Terre + Ralenti (+1 PA/case)', escalate: 'Immobilisé jusqu’à soin' }
+];
+const LIVE_STATUS_PREJUDICIAL = [
+    'À Terre', 'Affaibli', 'Assourdi', 'Aveugle', 'Canon Entravé',
+    'Confus', 'Déstabilisé', 'Dissimulé', 'Étourdi', 'Immobilisé',
+    'Inconscient', 'Insensible', 'Paralysé', 'Paniqué', 'Ralenti',
+    'Sonné', 'Somnolent', 'Souffrant', 'Surpris'
+];
+const LIVE_STATUS_BENEFICIAL = [
+    'Accéléré', 'Camouflé', 'Concentré', 'En transe',
+    'Fortifié', 'Invisible', 'Survolté'
+];
+const LIVE_STATUS_DOT = ['Saignement', 'En Feu', 'Empoisonné', 'Asphyxie'];
+
+function cloneLiveState(raw) {
+    const zIn = (raw && raw.zones && typeof raw.zones === 'object') ? raw.zones : {};
+    const zones = {
+        head: Math.max(0, parseInt(zIn.head, 10) || 0),
+        torso: Math.max(0, parseInt(zIn.torso, 10) || 0),
+        lArm: Math.max(0, parseInt(zIn.lArm, 10) || 0),
+        rArm: Math.max(0, parseInt(zIn.rArm, 10) || 0),
+        lLeg: Math.max(0, parseInt(zIn.lLeg, 10) || 0),
+        rLeg: Math.max(0, parseInt(zIn.rLeg, 10) || 0)
+    };
+    const dots = {};
+    if (raw && raw.dots && typeof raw.dots === 'object' && !Array.isArray(raw.dots)) {
+        for (const name of LIVE_STATUS_DOT) {
+            const v = Math.max(0, parseInt(raw.dots[name], 10) || 0);
+            if (v > 0) dots[name] = v;
+        }
+    }
+    const statuses = Array.isArray(raw && raw.statuses)
+        ? Array.from(new Set(raw.statuses.map(s => String(s || '').trim()).filter(Boolean)))
+        : [];
+    const turnLog = Array.isArray(raw && raw.turnLog)
+        ? raw.turnLog.map(x => String(x || '')).filter(Boolean).slice(0, 8)
+        : [];
+    return {
+        pa: Math.max(0, parseInt(raw && raw.pa, 10) || 0),
+        pe: Math.max(0, parseInt(raw && raw.pe, 10) || 0),
+        miracle: Math.max(0, parseInt(raw && raw.miracle, 10) || 0),
+        absorption: Math.max(0, parseInt(raw && raw.absorption, 10) || 0),
+        freeReaction: raw && raw.freeReaction !== undefined ? !!raw.freeReaction : true,
+        zones,
+        statuses,
+        dots,
+        turnLog
+    };
+}
+
+function defaultLiveState(paBase, mirBase, absMax) {
+    return cloneLiveState({
+        pa: paBase,
+        pe: 0,
+        miracle: mirBase,
+        absorption: absMax,
+        freeReaction: true,
+        zones: {},
+        statuses: [],
+        dots: {},
+        turnLog: []
+    });
+}
+
+function evaluateLiveBody(zones, capBase, maxBase, statuses) {
+    const cap = Math.max(1, parseInt(capBase, 10) || 1);
+    const lethal = Math.max(1, parseInt(maxBase, 10) || 1);
+    let total = 0;
+    const traumaZones = [];
+    for (let i = 0; i < LIVE_BODY_ZONES.length; i++) {
+        const z = LIVE_BODY_ZONES[i];
+        const dmg = Math.max(0, parseInt((zones && zones[z.id]) || 0, 10) || 0);
+        total += dmg;
+        if (dmg >= cap) {
+            const excess = Math.max(0, dmg - cap);
+            traumaZones.push({
+                id: z.id,
+                label: z.label,
+                dmg,
+                excess,
+                shockDiff: 3 + excess,
+                effect: z.effect,
+                escalate: z.escalate
+            });
+        }
+    }
+    const isLethal = total >= lethal;
+    const hasUnconscious = Array.isArray(statuses) && statuses.includes('Inconscient');
+    let healthLabel = 'Indemne';
+    if (isLethal || hasUnconscious) healthLabel = 'Hors combat';
+    else if (traumaZones.length > 0 || total >= lethal * 0.65) healthLabel = 'Critique';
+    else if (total >= Math.max(2, Math.ceil(lethal * 0.25))) healthLabel = 'Blessé';
+    else if (total > 0) healthLabel = 'Égratigné';
+    return {
+        cap,
+        lethal,
+        total,
+        totalDamage: total,
+        traumaZones,
+        isLethal,
+        lethalReached: isLethal,
+        healthLabel
+    };
+}
+
+function tickLiveTurnStart(live, stats) {
+    const next = cloneLiveState(live);
+    const paBase = Math.max(1, parseInt(stats && stats.paBase, 10) || 1);
+    const capBase = Math.max(1, parseInt(stats && stats.capBase, 10) || 1);
+    const logs = [];
+    let dotDamage = 0;
+    let torsoShockDiff = 0;
+
+    for (let i = 0; i < LIVE_STATUS_DOT.length; i++) {
+        const name = LIVE_STATUS_DOT[i];
+        const val = Math.max(0, parseInt(next.dots[name], 10) || 0);
+        if (val > 0) {
+            dotDamage += val;
+            next.zones.torso += val;
+            const nextVal = val - 1;
+            if (nextVal > 0) next.dots[name] = nextVal;
+            else delete next.dots[name];
+            logs.push(`${name} : +${val} dmg Torse (passe à ${nextVal})`);
+        }
+    }
+    if (dotDamage > 0 && next.zones.torso >= capBase) {
+        torsoShockDiff = 3 + Math.max(0, next.zones.torso - capBase);
+        logs.push(`Torse ≥ CAP (${next.zones.torso}/${capBase}) → Choc diff ${torsoShockDiff}`);
+    }
+
+    if (next.statuses.includes('Accéléré') && next.statuses.includes('Ralenti')) {
+        next.statuses = next.statuses.filter(s => s !== 'Accéléré' && s !== 'Ralenti');
+        logs.push('Annulation mutuelle : Accéléré ↔ Ralenti');
+    }
+
+    if (next.statuses.includes('Paralysé') || next.statuses.includes('Inconscient') || next.statuses.includes('Sonné')) {
+        next.pa = 0;
+        logs.push('Paralysé / Inconscient / Sonné : 0 PA ce tour');
+    } else {
+        let pa = paBase;
+        if (next.statuses.includes('Accéléré')) { pa += 2; logs.push('Accéléré : +2 PA'); }
+        if (next.statuses.includes('Étourdi')) { pa = Math.max(0, pa - 1); logs.push('Étourdi : −1 PA'); }
+        next.pa = pa;
+        logs.push('PA rechargés à ' + pa);
+    }
+
+    next.freeReaction = true;
+    next.turnLog = logs.concat(next.turnLog).slice(0, 8);
+    return { live: next, dotDamage, logs, paRestored: next.pa, torsoShockDiff };
+}
+
+function takeLiveBreath(live) {
+    const next = cloneLiveState(live);
+    if (next.pa < 1) return { ok: false, reason: 'Pas assez de PA (1 PA requis pour reprendre son souffle).', live: next };
+    if (next.pe <= 0) return { ok: false, reason: 'Essoufflement déjà à 0 PE.', live: next };
+    next.pa -= 1;
+    next.pe -= 1;
+    next.turnLog = ['Reprise de souffle : −1 PA → −1 PE (Livre I §4.2)'].concat(next.turnLog).slice(0, 8);
+    return { ok: true, live: next };
+}
+
+window.CodexLiveHelpers = {
+    LIVE_BODY_ZONES,
+    LIVE_STATUS_PREJUDICIAL,
+    LIVE_STATUS_BENEFICIAL,
+    LIVE_STATUS_DOT,
+    defaultLiveState,
+    evaluateLiveBody,
+    tickLiveTurnStart,
+    takeLiveBreath
+};
+
+// =========================================================================
+// CODEX CORE ENGINE — FORMULES PJ, 35 DONS & VALIDATEUR PUR (PJ-027)
+// =========================================================================
+const RACE_DATA = {
+    humain: { label: 'Humain', sensMin: 3, magie: 'Impossible à Limitée', note: 'Polyvalent, sens min 3',
+        gifts: ['Endurance Coloniale', 'Touche-à-tout', 'Instinct de Survie', 'Réseau Colonial', 'Sang-Froid'],
+        giftNotes: ['+1 point de réserve d\u2019Essoufflement (au-delà de ta Constitution) ; ignore le climat léger (Livre II §8.1).', '+1 Bagage à la création (compétence non-magique).', '+2 Nature & Survie ; +1 Observation.', '+2 Communication (négocier, interroger) en zone civilisée ; 1 contact par station.', '1×/session : annule 1 Essoufflement ou ignore un échec de moral/peur.'] },
+    derek: { label: 'Derek', sensMin: 3, magie: 'Limitée', note: 'Robuste des profondeurs, sens min 3',
+        gifts: ['Ossature Dense', 'Sang des Profondeurs', 'Maître-Fondeur', 'Sens de la Pierre', 'Gueule de Granit'],
+        giftNotes: ['+2 Encaissement ; -1 dégâts contondants et chutes.', 'Vision nocturne ; +2 Constitution vs froid, -2 dégâts de froid ; Aveugle 1 tour en entrant dans une lumière vive.', '+2 Forger (Artisanat) ; armure forgée par soi +1 protection.', 'Sent le danger de la roche à ~30 m (gaz, éboulement, poches) ; +2 Nature & Survie en souterrain.', '+2 Constitution vs gaz et poisons des mines ; apnée 4× CON tours.'] },
+    taurien: { label: 'Taurien', sensMin: 3, magie: 'Normale', note: 'Sylvestre, affinité élémentaire, sens min 3',
+        gifts: ['Accord Sylvestre', 'Grâce Féline', 'Sens des Flux', 'Pas Feuillu', 'Sève Vive'],
+        giftNotes: ['-1 PA et +1 Magie Élémentale (terre/eau/vent/feu).', '+1 esquive en milieu naturel ; -2 dégâts de chute.', 'Sent eau/vie/magie à ~50 m (Observation) ; +2 Observation en nature, -2 en milieu pollué/artificiel.', '+2 discrétion en nature ; ignore les terrains difficiles naturels.', '1×/jour au contact du sol naturel : purge 1 Essoufflement ou 1 résiduel de 2 ou moins.'] },
+    cleien: { label: 'Cléien', sensMin: 4, magie: 'Inhérente', note: 'Hypersensible arcanique, sens min 4',
+        gifts: ['Sang-Chaud de Cléia', 'Résonance Arcanique', 'Fille du désert', 'Frugalité Cleyane', 'Silhouette Mineure'],
+        giftNotes: ['-2 dégâts feu, résiduel En Feu -1 ; -1 Encaissement, +1 dégât de froid subi.', '+1 aux jets de Magie ; chaque réussite en Magie coche 2 cases de progression ; réussite critique en Magie coûte +1 Essoufflement.', '+2 Nature & Survie en aride ; -2 en clos/artificiel.', 'Besoins en eau/nourriture réduits de moitié ; +2 Constitution contre la privation.', '+1 en Discrétion et Esquive contre taille humaine et plus ; -1 dégât à Mains Nues et contact.'] },
+    mikyai: { label: 'Mikyai', sensMin: 3, magie: 'Impossible à Limitée', note: 'Écailles renforcées, sens min 3',
+        gifts: ['Écailles de Karkjiue', 'Régénération Karkjiue', 'Technicien-Guerrier', 'Armes Naturelles', 'Queue Préhensile'],
+        giftNotes: ['+1 Armure naturelle contre tranchant/perforant ; +2 Encaissement ; +1 dégât froid subi.', '1×/combat : -1 valeur d\u2019un résiduel posé ; stoppe un Saignement de valeur 1 sans soin.', '+2 Armes Lourdes et r\u00e9paration imp\u00e9riale ; ignore 1 point d\u2019encombrement.', 'Griffes et crocs (2 dégâts, jamais désarmé) ; +1 Athlétisme pour grimper.', '3e main (5 kg max, pas d\u2019attaque) ; +1 Athl\u00e9tisme pour grimper/nager.'] },
+    vardien: { label: 'Vardien / Frontalier', sensMin: 3, magie: 'Variable', note: 'Volonté d\u2019acier des bordures, sens min 3',
+        gifts: ['Trempe des Bordures', 'Gueule des Mines', 'Système Récup', 'Ne Lâche Rien', 'Contrebandier'],
+        giftNotes: ['+2 Intimidation, pour intimider comme pour résister ; +1 aux épreuves de moral et de peur.', '+2 Système Immunitaire (toxines, gaz, radiations faibles) ; réduit de 1 la valeur des résiduels Empoisonné et Asphyxie.', '+2 pour bricoler, récupérer et saboter ; réparations à moitié prix.', '1×/session : au Seuil Létal (CON × 5) sur un coup qui ne dépasse pas ton Encaissement, reste conscient et agis 1 tour en Dernier Souffle, sans son coût d\u2019Essoufflement.', '+2 Discrétion pour faux papiers et douanes ; 1 contact marché noir par zone.'] },
+    nain: { label: 'Nain', sensMin: 3, magie: 'Limitée à Normale', note: 'Forgeron des crêtes, sens min 3',
+        gifts: ['Mémoire des Cages', 'Sang des Forges', 'Oreille de la Surfréquence', 'Pas des Crêtes', 'Longue Mémoire'],
+        giftNotes: ['-2 dégâts explosions et éboulements ; +2 Constitution contre projections et ondes de choc.', '+2 Constitution contre chaleur et fumées ; -1 dégât de feu ; ignore le climat chaud léger.', 'Sent la nytharite en résonance à ~50 m (Observation) ; +2 Observation arcanotech dissimulée/en panne/piégée.', '+2 Athlétisme en montagne ; ignore terrains escarpés, neige et glace.', '+2 Académie (histoire, métallurgie, généalogies) ; 1 contact érudit ou artisan par cité naine.'] }
+};
+const RACE_ALIASES = {};
+function resolveRace(r) { return RACE_DATA[r] ? r : (RACE_ALIASES[r] || 'humain'); }
+
+const ATTR_LABELS = { for: 'Force (FOR)', agi: 'Agilité (AGI)', con: 'Constitution (CON)', rap: 'Rapidité (RAP)', int: 'Intelligence (INT)', cha: 'Charisme (CHA)', ins: 'Instinct (INS)', mag: 'Magie (MAG)' };
+const CORE7 = ['for', 'agi', 'con', 'rap', 'int', 'cha', 'ins'];
+const CORE8 = ['for', 'agi', 'con', 'rap', 'int', 'cha', 'ins', 'mag'];
+const DIE_LADDER = ['1d2', '1d4', '1d6', '1d8', '1d10', '1d12', '2d6', '2d8', '2d10', '2d12', '2d12+10'];
+
+function dieForValue(v) {
+    const M = CodexData.l2 && CodexData.l2.mecaniques;
+    if (M && M.crans_base) {
+        for (const r of M.crans_base) {
+            if (v <= r.tranche[1]) return normDe(r.de_sans_entrainement);
+        }
+        const last = M.crans_base[M.crans_base.length - 1];
+        return normDe(last.de_sans_entrainement);
+    }
+    if (v <= 2) return '1d2'; if (v <= 4) return '1d4'; if (v <= 6) return '1d6'; if (v <= 8) return '1d8'; return '1d10';
+}
+
+function stepDie(die, steps) {
+    let i = DIE_LADDER.indexOf(die);
+    if (i < 0) i = 0;
+    return DIE_LADDER[Math.min(DIE_LADDER.length - 1, i + Math.max(0, steps))];
+}
+
+function baseCrans(score) {
+    if (score >= 9) return 4;
+    if (score >= 7) return 3;
+    if (score >= 5) return 2;
+    if (score >= 3) return 1;
+    return 0;
+}
+
+function skillBaseScore(attrList, ext) {
+    const nums = (attrList || []).map(k => ext[k]).filter(v => typeof v === 'number' && !isNaN(v));
+    if (!nums.length) return 0;
+    return Math.ceil(nums.reduce((a, b) => a + b, 0) / nums.length);
+}
+
+function giftMechanics(race, gi) {
+    const r = resolveRace(race);
+    const idx = Math.max(0, parseInt(gi, 10) || 0);
+    if ((r === 'derek' && idx === 0) || (r === 'mikyai' && idx === 0)) return { pa: 0, cap: 2, ess: 0, bagage: 0 };
+    if (r === 'cleien' && idx === 0) return { pa: 0, cap: -1, ess: 0, bagage: 0 };
+    if (r === 'taurien' && idx === 0) return { pa: -1, cap: 0, ess: 0, bagage: 0 };
+    if (r === 'humain' && idx === 0) return { pa: 0, cap: 0, ess: 1, bagage: 0 };
+    if (r === 'humain' && idx === 1) return { pa: 0, cap: 0, ess: 0, bagage: 1 };
+    return { pa: 0, cap: 0, ess: 0, bagage: 0 };
+}
+
+function computeBagagePure(race, giftIdx, pureRoll) {
+    const mech = giftMechanics(race, giftIdx);
+    return Math.min(5, 3 + mech.bagage + (pureRoll ? 1 : 0));
+}
+
+function computeDerivedPj(eff, race, giftIdx, profile) {
+    const safe = {};
+    for (const k of CORE8) safe[k] = parseInt(eff && eff[k], 10) || (k === 'mag' ? 0 : 1);
+    const paAttrs = safe.mag > 0 ? CORE8 : CORE7;
+    const minCore = Math.min(...paAttrs.map(k => safe[k]));
+    const mech = giftMechanics(race, giftIdx);
+    const paBase = Math.max(1, Math.max(safe.agi, safe.int) + safe.rap + minCore + mech.pa);
+    const capBase = Math.max(1, safe.con * 2 + mech.cap);
+    const maxBase = safe.con * 5;
+    const essBase = safe.con + mech.ess;
+    const initVals = [['RAP', safe.rap], ['AGI', safe.agi], ['INT', safe.int]];
+    initVals.sort((a, b) => b[1] - a[1]);
+    const initiative = dieForValue(initVals[0][1]) + ' (' + initVals[0][0] + ' ' + initVals[0][1] + ')';
+    const miracle = (profile === 'sbire') ? 0 : 1;
+    return { eff: safe, mech, minCore, paBase, capBase, maxBase, essBase, initiative, miracle };
+}
+
+function validateSheetBudget(opts) {
+    const o = opts || {};
+    const sheetMode = o.sheetMode === 'evolution' ? 'evolution' : 'creation';
+    const profile = o.profile || 'hero';
+    const race = resolveRace(o.race || 'humain');
+    const giftIdx = Math.max(0, parseInt(o.giftIdx, 10) || 0);
+    const mech = giftMechanics(race, giftIdx);
+    const pureHistoryRoll = !!o.pureHistoryRoll;
+    const bagage = (o.bagage !== undefined) ? o.bagage : computeBagagePure(race, giftIdx, pureHistoryRoll);
+    const eff = o.eff || {};
+    const pillarMajor = o.pillarMajor || 'for';
+    const pillarMinor = o.pillarMinor || 'con';
+
+    const errors = [];
+    let budgetTotal = 0;
+    const ptsUsed = CORE8.reduce((s, k) => s + (parseInt(eff[k], 10) || 0), 0);
+    let expected = '';
+
+    if (sheetMode === 'evolution') {
+        expected = 'Mode Évolution en jeu : attributs 1–10 (N ➔ N+1 = (N+1) XP), entraînements libres (5 XP / 10 croisé), cases 4–6 débloquées dès 2d6 (Livre I §5 & Livre II §6.1).';
+    } else if (profile === 'sbire') {
+        budgetTotal = 11;
+        expected = 'Sbire : 11 pts sur les 8 caractéristiques (Magie 0–3, autres 1–3).';
+        for (const k of CORE7) {
+            if (eff[k] < 1 || eff[k] > 3) errors.push(ATTR_LABELS[k] + ' doit être entre 1 et 3 (sbire).');
+        }
+        if (eff.mag < 0 || eff.mag > 3) errors.push('Magie (MAG) doit être entre 0 et 3 (sbire).');
+        if (ptsUsed !== budgetTotal) errors.push('Total : ' + ptsUsed + '/' + budgetTotal + ' pts (écart ' + (ptsUsed - budgetTotal > 0 ? '+' : '') + (ptsUsed - budgetTotal) + ').');
+    } else {
+        const isHero = (profile === 'hero');
+        const pilMajVal = isHero ? 5 : 4, pilMinVal = 4;
+        const secBudget = 12;
+        budgetTotal = pilMajVal + pilMinVal + secBudget;
+        const others = CORE8.filter(k => k !== pillarMajor && k !== pillarMinor);
+        expected = (isHero ? 'Héros PJ : pilier ' + pillarMajor.toUpperCase() + ' = 5, pilier ' + pillarMinor.toUpperCase() + ' = 4, puis exactement 12 pts dans les 6 autres (1–3 chacun, Magie 0–3).'
+                          : 'Élite : piliers ' + pillarMajor.toUpperCase() + ' = 4 et ' + pillarMinor.toUpperCase() + ' = 4, puis exactement 12 pts dans les 6 autres (1–3 chacun, Magie 0–3).');
+        if (pillarMajor === pillarMinor) errors.push('Les deux piliers doivent être deux attributs différents.');
+        if (eff[pillarMajor] !== pilMajVal) errors.push('Pilier majeur ' + pillarMajor.toUpperCase() + ' : attendu ' + pilMajVal + ', actuel ' + eff[pillarMajor] + '.');
+        if (eff[pillarMinor] !== pilMinVal) errors.push('Pilier mineur ' + pillarMinor.toUpperCase() + ' : attendu ' + pilMinVal + ', actuel ' + eff[pillarMinor] + '.');
+        for (const k of others) {
+            const lo = (k === 'mag') ? 0 : 1;
+            if (eff[k] < lo || eff[k] > 3) errors.push(ATTR_LABELS[k] + ' (secondaire) doit être entre ' + lo + ' et 3 à la création, actuel ' + eff[k] + '.');
+        }
+        const othersSum = others.reduce((s, k) => s + (parseInt(eff[k], 10) || 0), 0);
+        if (othersSum !== secBudget) errors.push('Secondaires : ' + othersSum + '/' + secBudget + ' pts (écart ' + (othersSum - secBudget > 0 ? '+' : '') + (othersSum - secBudget) + ').');
+    }
+
+    const checkedCount = parseInt(o.checkedCount, 10) || 0;
+    const arcaneChecked = parseInt(o.arcaneChecked, 10) || 0;
+    const arcaneSpecsCount = parseInt(o.arcaneSpecsCount, 10) || 0;
+    if ((eff.mag || 0) <= 0 && arcaneChecked > 0) {
+        errors.push('Voie arcanique entraînée avec Magie à 0 : décochez les voies arcaniques ou placez au moins 1 pt en Magie (Livre IV §18).');
+    }
+    if ((eff.mag || 0) <= 0 && arcaneSpecsCount > 0) {
+        errors.push('Spécialisation(s) arcanique(s) sur la fiche avec Magie à 0 : placez au moins 1 pt en Magie ou retirez-les (Livre IV §18–19).');
+    }
+
+    const extSens = { ...eff, vision: parseInt(o.vision, 10) || 3, ouie: parseInt(o.ouie, 10) || 3 };
+    const over3Checks = Array.isArray(o.over3Checks) ? o.over3Checks : [];
+    for (const sk of over3Checks) {
+        if (!sk) continue;
+        let sScore = (sk.sScore !== undefined) ? sk.sScore : skillBaseScore(sk.attrs || [], extSens);
+        if (sk.mag && extSens.mag > 0) sScore = Math.max(sScore, extSens.mag);
+        if (baseCrans(sScore) + 3 < 6) {
+            errors.push((sk.name || 'Compétence') + ' : cases 4–6 cochées sans prérequis 2d6 (base ≥ 5 requise avec 3 entraînements, Livre II §6.1).');
+        }
+    }
+
+    if (sheetMode === 'creation') {
+        if (checkedCount > bagage) {
+            errors.push('Bagage de création dépassé : ' + checkedCount + '/' + bagage + ' cases cochées (décochez ' + (checkedCount - bagage) + ' case(s), Livre I Étape 6).');
+        }
+        if (mech.bagage > 0 && arcaneChecked > Math.max(0, bagage - mech.bagage)) {
+            errors.push('Le +1 Bagage du don Humain Touche-à-tout doit porter sur une compétence non-magique (Livre I §2.2).');
+        }
+        if (pureHistoryRoll && o.metierValue === '0') {
+            errors.push('Tirage historique pur (+1 Bagage) : exige Enfance (d6) et Métier (d8) tirés au hasard (Livre I Étape 6 / Livre VII §26).');
+        }
+    }
+
+    return {
+        valid: errors.length === 0,
+        errors,
+        budgetTotal,
+        ptsUsed,
+        ptsRemaining: budgetTotal - ptsUsed,
+        expected
+    };
+}
+
+window.CodexSheetCore = {
+    CORE7,
+    CORE8,
+    ATTR_LABELS,
+    DIE_LADDER,
+    RACE_DATA,
+    RACE_ALIASES,
+    resolveRace,
+    dieForValue,
+    stepDie,
+    baseCrans,
+    skillBaseScore,
+    giftMechanics,
+    computeBagage: computeBagagePure,
+    computeDerivedPj,
+    validateSheetBudget
+};
 
 async function bootTools() {
     if (__toolsBooted) return;
@@ -90,6 +803,10 @@ function initCharacterSheet() {
     const visionInput = document.getElementById('csVision');
     const ouieInput = document.getElementById('csOuie');
     const pureHistoryRollCheck = document.getElementById('csPureHistoryRoll');
+    const modeCreationBtn = document.getElementById('csModeCreation');
+    const modeEvolutionBtn = document.getElementById('csModeEvolution');
+    let sheetMode = 'creation';
+    let sheetExtras = {};
 
     const attrInputs = {
         for: document.getElementById('attrFor'),
@@ -114,38 +831,8 @@ function initCharacterSheet() {
 
     if (!raceSelect || !attrInputs.for) return;
 
-    // DONNÉES CANON (Livre I §2.2) : aucune espèce ne modifie les attributs.
-    // Chaque espèce donne : sens min, affinité Magie et 1 DON RACIAL choisi parmi 5.
-    const RACE_DATA = {
-        humain: { label: 'Humain', sensMin: 3, magie: 'Impossible à Limitée', note: 'Polyvalent, sens min 3',
-            gifts: ['Endurance Coloniale', 'Touche-à-tout', 'Instinct de Survie', 'Réseau Colonial', 'Sang-Froid'],
-            giftNotes: ['+1 point de réserve d\u2019Essoufflement (au-delà de ta Constitution) ; ignore le climat léger (Livre II §8.1).', '+1 Bagage à la création (compétence non-magique).', '+2 Nature & Survie ; +1 Observation.', '+2 Communication (négocier, interroger) en zone civilisée ; 1 contact par station.', '1×/session : annule 1 Essoufflement ou ignore un échec de moral/peur.'] },
-        derek: { label: 'Derek', sensMin: 3, magie: 'Limitée', note: 'Robuste des profondeurs, sens min 3',
-            gifts: ['Ossature Dense', 'Sang des Profondeurs', 'Maître-Fondeur', 'Sens de la Pierre', 'Gueule de Granit'],
-            giftNotes: ['+2 Encaissement ; -1 dégâts contondants et chutes.', 'Vision nocturne ; +2 Constitution vs froid, -2 dégâts de froid ; Aveugle 1 tour en entrant dans une lumière vive.', '+2 Forger (Artisanat) ; armure forgée par soi +1 protection.', 'Sent le danger de la roche à ~30 m (gaz, éboulement, poches) ; +2 Nature & Survie en souterrain.', '+2 Constitution vs gaz et poisons des mines ; apnée 4× CON tours.'] },
-        taurien: { label: 'Taurien', sensMin: 3, magie: 'Normale', note: 'Sylvestre, affinité élémentaire, sens min 3',
-            gifts: ['Accord Sylvestre', 'Grâce Féline', 'Sens des Flux', 'Pas Feuillu', 'Sève Vive'],
-            giftNotes: ['-1 PA et +1 Magie Élémentale (terre/eau/vent/feu).', '+1 esquive en milieu naturel ; -2 dégâts de chute.', 'Sent eau/vie/magie à ~50 m (Observation) ; +2 Observation en nature, -2 en milieu pollué/artificiel.', '+2 discrétion en nature ; ignore les terrains difficiles naturels.', '1×/jour au contact du sol naturel : purge 1 Essoufflement ou 1 résiduel de 2 ou moins.'] },
-        cleien: { label: 'Cléien', sensMin: 4, magie: 'Inhérente', note: 'Hypersensible arcanique, sens min 4',
-            gifts: ['Sang-Chaud de Cléia', 'Résonance Arcanique', 'Fille du désert', 'Frugalité Cleyane', 'Silhouette Mineure'],
-            giftNotes: ['-2 dégâts feu, résiduel En Feu -1 ; -1 Encaissement, +1 dégât de froid subi.', '+1 aux jets de Magie ; chaque réussite en Magie coche 2 cases de progression ; réussite critique en Magie coûte +1 Essoufflement.', '+2 Nature & Survie en aride ; -2 en clos/artificiel.', 'Besoins en eau/nourriture réduits de moitié ; +2 Constitution contre la privation.', '+1 en Discrétion et Esquive contre taille humaine et plus ; -1 dégât à Mains Nues et contact.'] },
-        mikyai: { label: 'Mikyai', sensMin: 3, magie: 'Impossible à Limitée', note: 'Écailles renforcées, sens min 3',
-            gifts: ['Écailles de Karkjiue', 'Régénération Karkjiue', 'Technicien-Guerrier', 'Armes Naturelles', 'Queue Préhensile'],
-            giftNotes: ['+1 Armure naturelle contre tranchant/perforant ; +2 Encaissement ; +1 dégât froid subi.', '1×/combat : -1 valeur d\u2019un résiduel posé ; stoppe un Saignement de valeur 1 sans soin.', '+2 Armes Lourdes et r\u00e9paration imp\u00e9riale ; ignore 1 point d\u2019encombrement.', 'Griffes et crocs (2 dégâts, jamais désarmé) ; +1 Athlétisme pour grimper.', '3e main (5 kg max, pas d\u2019attaque) ; +1 Athl\u00e9tisme pour grimper/nager.'] },
-        vardien: { label: 'Vardien / Frontalier', sensMin: 3, magie: 'Variable', note: 'Volonté d\u2019acier des bordures, sens min 3',
-            gifts: ['Trempe des Bordures', 'Gueule des Mines', 'Système Récup', 'Ne Lâche Rien', 'Contrebandier'],
-            giftNotes: ['+2 Intimidation, pour intimider comme pour résister ; +1 aux épreuves de moral et de peur.', '+2 Système Immunitaire (toxines, gaz, radiations faibles) ; réduit de 1 la valeur des résiduels Empoisonné et Asphyxie.', '+2 pour bricoler, récupérer et saboter ; réparations à moitié prix.', '1×/session : au Seuil Létal (CON × 5) sur un coup qui ne dépasse pas ton Encaissement, reste conscient et agis 1 tour en Dernier Souffle, sans son coût d\u2019Essoufflement.', '+2 Discrétion pour faux papiers et douanes ; 1 contact marché noir par zone.'] },
-        nain: { label: 'Nain', sensMin: 3, magie: 'Limitée à Normale', note: 'Forgeron des crêtes, sens min 3',
-            gifts: ['Mémoire des Cages', 'Sang des Forges', 'Oreille de la Surfréquence', 'Pas des Crêtes', 'Longue Mémoire'],
-            giftNotes: ['-2 dégâts explosions et éboulements ; +2 Constitution contre projections et ondes de choc.', '+2 Constitution contre chaleur et fumées ; -1 dégât de feu ; ignore le climat chaud léger.', 'Sent la nytharite en résonance à ~50 m (Observation) ; +2 Observation arcanotech dissimulée/en panne/piégée.', '+2 Athlétisme en montagne ; ignore terrains escarpés, neige et glace.', '+2 Académie (histoire, métallurgie, généalogies) ; 1 contact érudit ou artisan par cité naine.'] }
-    };
-    // RP-073 : 'nain' est désormais une vraie espèce (les sauvegardes normales stockent 'derek', inchangées).
-    const RACE_ALIASES = {};
-    function resolveRace(r) { return RACE_DATA[r] ? r : (RACE_ALIASES[r] || 'humain'); }
-
-    const ATTR_LABELS = { for: 'Force (FOR)', agi: 'Agilité (AGI)', con: 'Constitution (CON)', rap: 'Rapidité (RAP)', int: 'Intelligence (INT)', cha: 'Charisme (CHA)', ins: 'Instinct (INS)', mag: 'Magie (MAG)' };
-    const CORE7 = ['for', 'agi', 'con', 'rap', 'int', 'cha', 'ins'];
-    const CORE8 = ['for', 'agi', 'con', 'rap', 'int', 'cha', 'ins', 'mag'];
+    // DONNÉES CANON (Livre I §2.2) : RACE_DATA / RACE_ALIASES / resolveRace / CORE7 / CORE8
+    // sont définis au niveau module et exposés sur window.CodexSheetCore.
 
     // Tables d'historique (Livre VII, chap. 26-29) — libellés courts pour le créateur.
     const EPOQUES_ENFANCE = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5'];
@@ -279,27 +966,7 @@ function initCharacterSheet() {
     }
     const EVENEMENTS = [{n:'Frôlé la mort',d:'1×/session : ignore 1 échec de Choc Traumatique (Encaissement) ou annule 1 Essoufflement ; cauchemars.'},{n:'Dette de vie',d:'+2 pour protéger un allié ; créancier rappelable.'},{n:'Trahison subie',d:'Relance un jet intuition ; traître actif.'},{n:'Long exil',d:'+2 Nature & Survie en terrain inconnu ; −2 premier contact.'},{n:'Contact 5e Force',d:'1 question fermée au MJ ; repérable par sens magiques.'},{n:'Miracle inexpliqué',d:'Ignore 1 échec moral/peur ; un culte s’intéresse à toi.'},{n:'Guerre intérieure',d:'+2 sang-froid (violence) ; fracas = test Intuition ou +1 Essoufflement.'},{n:'Crime impuni',d:'+2 Discrétion ou Subterfuge Manuel pour couvrir ses traces ; un témoin existe.'},{n:'Mentor perdu',d:'+2 domaine du mentor ; promesse à honorer.'},{n:'Écho temporel',d:'1 question fermée (danger) ; +1 Essoufflement/usage.'},{n:'Ruine & misère',d:'+2 improviser avec rien (Artisanat / Connaissance, Subterfuge Manuel) ; −2 contact huppé.'},{n:'Gloire locale',d:'+2 Communication (zone exploit) ; rival jaloux.'}];
 
-    // Échelle Livre II §6.1 : valeur d'attribut -> dé sans entraînement.
-    // Source : data/livre_2.json (crans_base), repli seuils codés.
-    function dieForValue(v) {
-        const M = CodexData.l2 && CodexData.l2.mecaniques;
-        if (M && M.crans_base) {
-            for (const r of M.crans_base) {
-                if (v <= r.tranche[1]) return normDe(r.de_sans_entrainement);
-            }
-            const last = M.crans_base[M.crans_base.length - 1];
-            return normDe(last.de_sans_entrainement);
-        }
-        if (v <= 2) return '1d2'; if (v <= 4) return '1d4'; if (v <= 6) return '1d6'; if (v <= 8) return '1d8'; return '1d10';
-    }
-
-    // Palier d'entraînement (Livre I Étape 6) : +1 palier = +1 cran sur l'échelle complète (Livre II §6.1).
-    const DIE_LADDER = ['1d2', '1d4', '1d6', '1d8', '1d10', '1d12'];
-    function stepDie(die, steps) {
-        let i = DIE_LADDER.indexOf(die);
-        if (i < 0) i = 0;
-        return DIE_LADDER[Math.min(DIE_LADDER.length - 1, i + Math.max(0, steps))];
-    }
+    // Échelle Livre II §6.1 : dieForValue, DIE_LADDER, stepDie définis au niveau module (CodexSheetCore).
 
     // Surcouche Codex JSON (RP-074/082) : écrase les miroirs par le canon
     // quand les JSON ont chargé (gardes de cardinalité : sinon repli).
@@ -408,7 +1075,10 @@ function initCharacterSheet() {
             const k = el.getAttribute('data-attr-die');
             if (!k || eff[k] === undefined) return;
             if (k === 'mag') {
-                el.textContent = eff.mag >= 5 ? 'Éveillé' : (eff.mag > 0 ? 'Éveil partiel' : 'Dormante');
+                el.textContent = eff.mag > 0 ? (dieForValue(eff.mag) + ' · Éveillé') : 'Non éveillée';
+                el.title = eff.mag > 0
+                    ? 'Dé de Magie sans entraînement (Livre II §6.1 · éveillé à la 5e Force)'
+                    : 'Magie à 0 : personnage non éveillé (Livre I §3)';
             } else {
                 el.textContent = dieForValue(eff[k]);
             }
@@ -433,11 +1103,7 @@ function initCharacterSheet() {
     // Score de base canon d'une compétence (Livre III §11.1, calcul_rang_base) :
     // moyenne de ses attributs associés, arrondie vers le haut ; un seul
     // attribut = sa valeur. 'vision'/'ouie' = sens 1d6 (Observation, Écoute, Ballistique).
-    function skillBaseScore(attrList, ext) {
-        const nums = attrList.map(k => ext[k]).filter(v => typeof v === 'number' && !isNaN(v));
-        if (!nums.length) return 0;
-        return Math.ceil(nums.reduce((a, b) => a + b, 0) / nums.length);
-    }
+    // Moyenne arrondie au supérieur des attributs gouverneurs (skillBaseScore au niveau module).
 
     // Infos canon d'une compétence depuis sa première case (data-attrs).
     function skillBaseInfo(skillName) {
@@ -451,7 +1117,10 @@ function initCharacterSheet() {
         };
     }
 
-    // Badges de dés par compétence (créateur) : dé de base → dé entraîné.
+    const ATTACK_SKILLS = new Set(['skMainsNues', 'skManiement', 'skPercantes', 'skTir', 'skMagieElem', 'skMagiePrimale', 'skMagieEsprit']);
+
+    // Badges de dés par compétence (créateur) : dé de base → dé entraîné,
+    // cases 4–6 (2d6+) et indicateur 2e attaque (Livre I §4 / Livre II §6.1).
     function refreshSkillDice(eff) {
         const ext = { ...eff };
         ext.vision = parseInt(visionInput.value) || 3;
@@ -462,14 +1131,19 @@ function initCharacterSheet() {
             if (!byBase[base]) {
                 const raw = cb.getAttribute('data-attrs') || cb.getAttribute('data-attr') || '';
                 byBase[base] = {
+                    name: cb.getAttribute('data-skill') || base,
                     boxes: [],
+                    allBoxes: [],
                     attrs: raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
                     mag: cb.hasAttribute('data-mag'),
                     arcane: cb.hasAttribute('data-arcane')
                 };
             }
+            byBase[base].allBoxes.push(cb);
             if (cb.checked) byBase[base].boxes.push(cb);
         });
+        const idx2d6 = DIE_LADDER.indexOf('2d6');
+        const atk2Skills = [];
         for (const base in byBase) {
             const el = document.querySelector('.skill-die[data-skillref="' + base + '"]');
             if (!el) continue;
@@ -478,6 +1152,13 @@ function initCharacterSheet() {
             if (g.arcane && eff.mag <= 0) {
                 el.textContent = '— (MAG 0)';
                 el.className = 'pill-badge skill-die cyan';
+                g.allBoxes.forEach(cb => {
+                    const m = cb.id.match(/-(\d+)$/);
+                    if (m && parseInt(m[1], 10) > 3) {
+                        cb.style.opacity = '0.45';
+                        cb.title = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+                    }
+                });
                 if (el.parentElement) {
                     el.parentElement.style.flexWrap = 'wrap';
                     let effEl = el.parentElement.querySelector('.skill-effort[data-effortref="' + base + '"]');
@@ -489,6 +1170,10 @@ function initCharacterSheet() {
                     effEl.textContent = '—';
                     effEl.className = 'pill-badge skill-effort cyan';
                     effEl.title = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+                    const oldRange = el.parentElement.querySelector('.skill-range[data-rangeref="' + base + '"]');
+                    if (oldRange) oldRange.remove();
+                    const oldAtk2 = el.parentElement.querySelector('.skill-atk2[data-atk2ref="' + base + '"]');
+                    if (oldAtk2) oldAtk2.remove();
                 }
                 continue;
             }
@@ -496,9 +1181,20 @@ function initCharacterSheet() {
             // Corps Augmenté (Livre III §12.1) : en offensif, un éveillé retient
             // le meilleur entre sa MAG et la moyenne FOR/AGI.
             if (g.mag && ext.mag > 0) score = Math.max(score, ext.mag);
+            const canUnlock46 = baseCrans(score) + 3 >= 6;
+            g.allBoxes.forEach(cb => {
+                const m = cb.id.match(/-(\d+)$/);
+                if (m && parseInt(m[1], 10) > 3) {
+                    cb.style.opacity = canUnlock46 ? '' : '0.45';
+                    cb.title = canUnlock46
+                        ? 'Cases 4-6 débloquées (palier 2d6+ atteint — Livre II §6.1).'
+                        : 'Cases 4-6 verrouillées : atteins 2d6 avec 3 entraînements pour les débloquer (Livre II §6.1).';
+                }
+            });
             const baseDie = dieForValue(score);
+            const finalDie = stepDie(baseDie, lvl);
             const effortMax = 1 + lvl;
-            el.textContent = stepDie(baseDie, lvl);
+            el.textContent = finalDie;
             el.className = 'pill-badge skill-die ' + (lvl > 0 ? 'amber' : 'cyan');
             if (el.parentElement) {
                 el.parentElement.style.flexWrap = 'wrap';
@@ -511,23 +1207,45 @@ function initCharacterSheet() {
                 effEl.textContent = 'max +' + effortMax;
                 effEl.className = 'pill-badge skill-effort ' + (lvl > 0 ? 'emerald' : 'cyan');
                 effEl.title = 'Effort max par jet : +' + effortMax + ' (1 + ' + lvl + ' entr. ; PA, PE, Progression, Survolté, En transe inclus — Livre II §6)';
+                let anchorAfterEff = effEl;
+                let rangeEl = el.parentElement.querySelector('.skill-range[data-rangeref="' + base + '"]');
+                if (g.arcane && eff.mag > 0) {
+                    const rCases = computeSpellRange(eff.mag, lvl);
+                    if (!rangeEl) {
+                        rangeEl = document.createElement('span');
+                        rangeEl.setAttribute('data-rangeref', base);
+                        rangeEl.className = 'pill-badge cyan skill-range';
+                        effEl.after(rangeEl);
+                    }
+                    rangeEl.textContent = 'portée ' + rCases + ' c.';
+                    rangeEl.title = 'Portée de base : ' + eff.mag + ' + (' + eff.mag + ' × ' + lvl + ') = ' + rCases + ' cases (Livre IV §18.1 ; −1 palier de dé par tranche supplémentaire de ' + eff.mag + ' cases).';
+                    anchorAfterEff = rangeEl;
+                } else if (rangeEl) {
+                    rangeEl.remove();
+                }
+                const isEliteAtk = ATTACK_SKILLS.has(base) && idx2d6 >= 0 && DIE_LADDER.indexOf(finalDie) >= idx2d6;
+                let atk2El = el.parentElement.querySelector('.skill-atk2[data-atk2ref="' + base + '"]');
+                if (isEliteAtk) {
+                    if (!atk2El) {
+                        atk2El = document.createElement('span');
+                        atk2El.setAttribute('data-atk2ref', base);
+                        atk2El.className = 'pill-badge amber skill-atk2';
+                        atk2El.textContent = '2e atq';
+                        atk2El.title = 'Palier 2d6+ atteint : 2e attaque par tour débloquée (Livre I §4 / Livre II §6.1).';
+                        anchorAfterEff.after(atk2El);
+                    }
+                    atk2Skills.push(g.name + ' (' + finalDie + ')');
+                } else if (atk2El) {
+                    atk2El.remove();
+                }
             }
         }
+        return atk2Skills;
     }
 
-    // Bonus mécaniques directs de certains dons raciaux + calcul du Bagage (Livre I Étape 6).
-    function giftMechanics(race, gi) {
-        if ((race === 'derek' && gi === 0) || (race === 'mikyai' && gi === 0)) return { pa: 0, cap: 2, ess: 0, bagage: 0 };
-        if (race === 'cleien' && gi === 0) return { pa: 0, cap: -1, ess: 0, bagage: 0 };
-        if (race === 'taurien' && gi === 0) return { pa: -1, cap: 0, ess: 0, bagage: 0 };
-        if (race === 'humain' && gi === 0) return { pa: 0, cap: 0, ess: 1, bagage: 0 };
-        if (race === 'humain' && gi === 1) return { pa: 0, cap: 0, ess: 0, bagage: 1 };
-        return { pa: 0, cap: 0, ess: 0, bagage: 0 };
-    }
+    // giftMechanics défini au niveau module (CodexSheetCore).
     function computeBagage(race, giftIdx) {
-        const mech = giftMechanics(race, giftIdx);
-        const pureRoll = (pureHistoryRollCheck && pureHistoryRollCheck.checked) ? 1 : 0;
-        return Math.min(5, 3 + mech.bagage + pureRoll);
+        return computeBagagePure(race, giftIdx, !!(pureHistoryRollCheck && pureHistoryRollCheck.checked));
     }
 
     function currentRace() { return resolveRace(raceSelect.value); }
@@ -651,7 +1369,8 @@ function initCharacterSheet() {
         attachDescDropdown(enfanceSelect, 'csDdEnfance', () =>
             currentEnfances().map((e, i) => ({ value: String(i + 1), label: (i + 1) + '. ' + e.n, desc: e.d })));
         attachDescDropdown(metierSelect, 'csDdMetier', () =>
-            currentMetiers().map((m, i) => ({ value: String(i + 1), label: (i + 1) + '. ' + m.n, desc: m.d })));
+            [{ value: '0', label: 'Aucun (optionnel)', desc: 'Aucun métier (optionnel — Livre VII §26).' }]
+                .concat(currentMetiers().map((m, i) => ({ value: String(i + 1), label: (i + 1) + '. ' + m.n, desc: m.d }))));
         attachDescDropdown(evenementSelect, 'csDdEvenement', () =>
             [{ value: '0', label: 'Aucun (optionnel)', desc: 'Pas d\u2019événement marquant.' }]
                 .concat(EVENEMENTS.map((e, i) => ({ value: String(i + 1), label: (i + 1) + '. ' + e.n, desc: e.d }))));
@@ -709,13 +1428,17 @@ function initCharacterSheet() {
             if (!raw) return null;
             const parsed = JSON.parse(raw);
             if (!parsed || !Array.isArray(parsed.tabs)) return null;
+            parsed.tabs.forEach(t => {
+                if (t && t.data && typeof t.data === 'object') t.data = migrateSheetData(t.data);
+            });
             return parsed;
         } catch (e) { return null; }
     }
     // Fiche canon de Roger (Livre I §6) : base d'un nouvel onglet / réinitialisation.
     function buildDefaultData(name) {
         return {
-            v: 2,
+            v: 3,
+            mode: 'creation',
             _rev: 1,
             name: name || 'Nouveau héros',
             age: '27',
@@ -846,7 +1569,9 @@ function initCharacterSheet() {
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const body = await res.json();
-        return Array.isArray(body.tabs) ? body.tabs.filter(sanitizeTab) : [];
+        return Array.isArray(body.tabs)
+            ? body.tabs.filter(sanitizeTab).map(t => ({ ...t, data: migrateSheetData(t.data) }))
+            : [];
     }
     async function pushRosterToServer() {
         cloudTimer = null;
@@ -1179,12 +1904,45 @@ function initCharacterSheet() {
         renderTabs();
     }
 
-    // Garde-fous création (Livre I §3) : les steppers ne peuvent pas sortir
-    // des fourchettes légales — piliers verrouillés sur leur cible
-    // (majeur 5 Héros / 4 Élite, mineur 4), secondaires 1-3 (Magie 0-3),
-    // sbire 1-3 (Magie 0-3).
+    function setSheetMode(mode, opts) {
+        const next = (mode === 'evolution') ? 'evolution' : 'creation';
+        sheetMode = next;
+        if (modeCreationBtn) {
+            modeCreationBtn.classList.toggle('primary', next === 'creation');
+            modeCreationBtn.classList.toggle('secondary', next !== 'creation');
+            modeCreationBtn.setAttribute('aria-pressed', next === 'creation' ? 'true' : 'false');
+        }
+        if (modeEvolutionBtn) {
+            modeEvolutionBtn.classList.toggle('primary', next === 'evolution');
+            modeEvolutionBtn.classList.toggle('secondary', next !== 'evolution');
+            modeEvolutionBtn.setAttribute('aria-pressed', next === 'evolution' ? 'true' : 'false');
+        }
+        if (opts && opts.silent) return;
+        if (next === 'creation') applyPillarTargets();
+        updateCharacterCalculations();
+        flushSync();
+    }
+
+    // Garde-fous création (Livre I §3) : en mode Création, les steppers restent dans
+    // les fourchettes légales ; en mode Évolution en jeu, toutes les caractéristiques
+    // évoluent librement jusqu'à 10 (Magie 0–10, autres 1–10).
     function clampCreationRanges() {
         if (!profileSelect) return;
+        if (sheetMode === 'evolution') {
+            for (const k of CORE7) {
+                const el = attrInputs[k];
+                if (!el) continue;
+                el.min = 1; el.max = 10;
+                if (+el.value > 10) el.value = 10;
+                if (+el.value < 1) el.value = 1;
+            }
+            if (attrInputs.mag) {
+                attrInputs.mag.min = 0; attrInputs.mag.max = 10;
+                if (+attrInputs.mag.value > 10) attrInputs.mag.value = 10;
+                if (+attrInputs.mag.value < 0) attrInputs.mag.value = 0;
+            }
+            return;
+        }
         const profile = profileSelect.value;
         if (profile === 'sbire') {
             for (const k of CORE7) {
@@ -1221,10 +1979,24 @@ function initCharacterSheet() {
         }
     }
 
+    function syncPillarsVisibility(hidePillars) {
+        const majGrp = pillarMajorSelect ? pillarMajorSelect.closest('.tool-form-group') : null;
+        const minGrp = pillarMinorSelect ? pillarMinorSelect.closest('.tool-form-group') : null;
+        const swapBtn = document.getElementById('csBtnSwapPillars');
+        for (const el of [majGrp, swapBtn, minGrp]) {
+            if (el) el.style.display = hidePillars ? 'none' : '';
+        }
+        if (pillarsRow) {
+            pillarsRow.style.display = '';
+            pillarsRow.style.gridTemplateColumns = hidePillars ? '1fr' : '';
+        }
+    }
+
     function updateCharacterCalculations() {
         clampCreationRanges();
         const race = currentRace();
         const profile = profileSelect.value;
+        syncPillarsVisibility(profile === 'sbire' || sheetMode === 'evolution');
         const rdata = RACE_DATA[race];
         const giftIdx = giftSelect ? (parseInt(giftSelect.value) || 0) : 0;
 
@@ -1247,17 +2019,10 @@ function initCharacterSheet() {
         const eff = {};
         for (const k of CORE8) eff[k] = vals[k];
 
-        // PA : Min sur les caractéristiques actives (Magie exclue si elle vaut 0).
-        const paAttrs = eff.mag > 0 ? CORE8 : CORE7;
-        const minCore = Math.min(...paAttrs.map(k => eff[k]));
-
         // Dérivés (Livre I §4) + bonus mécaniques du don racial + Bagage de création.
-        const mech = giftMechanics(race, giftIdx);
+        const derived = computeDerivedPj(eff, race, giftIdx, profile);
+        const { mech, minCore, paBase, capBase, maxBase, essBase } = derived;
         const bagage = computeBagage(race, giftIdx);
-        const paBase = Math.max(1, Math.max(eff.agi, eff.int) + eff.rap + minCore + mech.pa);
-        const capBase = Math.max(1, eff.con * 2 + mech.cap);
-        const maxBase = eff.con * 5;
-        const essBase = eff.con + mech.ess;
 
         if (vitals.pa) vitals.pa.textContent = paBase;
         if (vitals.cap) vitals.cap.textContent = capBase;
@@ -1272,12 +2037,24 @@ function initCharacterSheet() {
         if (initEl) initEl.textContent = dieForValue(initVals[0][1]) + ' (' + initVals[0][0] + ' ' + initVals[0][1] + ')';
         const miracleEl = document.getElementById('vitalMiracle');
         if (miracleEl) miracleEl.textContent = (profile === 'sbire') ? '0 (Sbire)' : '1 (PJ)';
+        const miracleBox = document.getElementById('csMiracleBox');
+        if (miracleBox) miracleBox.textContent = (profile === 'sbire') ? '0 (Sbire)' : '1 Point Initial';
 
         // Dés d'attributs intégrés à chaque caractéristique (Livre II §6.1), sans entraînement.
         refreshAttrDiceBadges(eff);
 
-        // Badges de dés par compétence (avec paliers d'entraînement).
-        refreshSkillDice(eff);
+        // Badges de dés par compétence (avec paliers d'entraînement, 2d6+ et 2e attaque).
+        const atk2Skills = refreshSkillDice(eff);
+        const atkEl = document.getElementById('vitalAtkQuota');
+        if (atkEl) {
+            if (atk2Skills.length > 0) {
+                atkEl.textContent = '2 / tour (2d6+)';
+                atkEl.title = '2e attaque par tour débloquée avec : ' + atk2Skills.join(', ') + ' (Livre I §4 / Livre II §6.1).';
+            } else {
+                atkEl.textContent = '1 / tour';
+                atkEl.title = '1 seule attaque par tour tant qu\u2019aucune compétence d\u2019attaque n\u2019atteint 2d6+ (Livre I §4).';
+            }
+        }
 
         // Effort max par jet (1 + entraînements de la compétence — Livre II §6).
         const skillLvls = getSkillLevels();
@@ -1290,46 +2067,65 @@ function initCharacterSheet() {
             vitals.effortMax.title = 'Plafond PA+PE+bonus par jet (1 + entraînements, Livre II §6) — ' + parts.join(' | ');
         }
 
-        // ---- Validation du budget (Livre I §3 — budget unique, Magie incluse) ----
-        const errors = [];
-        const pillarMajor = pillarMajorSelect ? pillarMajorSelect.value : 'for';
-        const pillarMinor = pillarMinorSelect ? pillarMinorSelect.value : 'con';
-        let budgetTotal = 0, ptsUsed = 0, expected = '';
-
-        if (profile === 'sbire') {
-            budgetTotal = 11; // Livre I §3 : 11 pts sur les 8 caractéristiques (Magie 0–3, autres 1–3).
-            ptsUsed = CORE8.reduce((s, k) => s + eff[k], 0);
-            expected = 'Sbire : 11 pts sur les 8 caractéristiques (Magie 0–3, autres 1–3).';
-            for (const k of CORE7) {
-                if (eff[k] < 1 || eff[k] > 3) errors.push(ATTR_LABELS[k] + ' doit être entre 1 et 3 (sbire).');
+        // Portée des sorts (MAG + MAG × E — Livre IV §18.1 / RP-137).
+        const spellRangeEl = document.getElementById('vitalSpellRange');
+        if (spellRangeEl) {
+            if (eff.mag <= 0) {
+                spellRangeEl.textContent = '— (MAG 0)';
+                spellRangeEl.title = 'Personnage non éveillé (MAG = 0).';
+            } else {
+                const rElem = computeSpellRange(eff.mag, skillLvls['Magie Élémentale'] || 0);
+                const rPrim = computeSpellRange(eff.mag, skillLvls['Magie Primale'] || 0);
+                const rEsp = computeSpellRange(eff.mag, skillLvls["Magie de l'Esprit"] || 0);
+                const rMin = Math.min(rElem, rPrim, rEsp);
+                const rMax = Math.max(rElem, rPrim, rEsp);
+                spellRangeEl.textContent = (rMin === rMax) ? (rMin + ' cases') : (rMin + '–' + rMax + ' cases');
+                spellRangeEl.title = `Élémentale : ${rElem} c. | Primale : ${rPrim} c. | Esprit : ${rEsp} c. (MAG + MAG×E, Livre IV §18.1)`;
             }
-            if (eff.mag < 0 || eff.mag > 3) errors.push('Magie (MAG) doit être entre 0 et 3 (sbire).');
-            if (ptsUsed !== budgetTotal) errors.push('Total : ' + ptsUsed + '/' + budgetTotal + ' pts (écart ' + (ptsUsed - budgetTotal > 0 ? '+' : '') + (ptsUsed - budgetTotal) + ').');
-        } else {
-            const isHero = (profile === 'hero');
-            const pilMajVal = isHero ? 5 : 4, pilMinVal = 4;
-            const secBudget = 12;
-            budgetTotal = pilMajVal + pilMinVal + secBudget;
-            const others = CORE8.filter(k => k !== pillarMajor && k !== pillarMinor);
-            ptsUsed = CORE8.reduce((s, k) => s + eff[k], 0);
-            expected = (isHero ? 'Héros PJ : pilier ' + pillarMajor.toUpperCase() + ' = 5, pilier ' + pillarMinor.toUpperCase() + ' = 4, puis exactement 12 pts dans les 6 autres (1–3 chacun, Magie 0–3).'
-                              : 'Élite : piliers ' + pillarMajor.toUpperCase() + ' = 4 et ' + pillarMinor.toUpperCase() + ' = 4, puis exactement 12 pts dans les 6 autres (1–3 chacun, Magie 0–3).');
-            if (pillarMajor === pillarMinor) errors.push('Les deux piliers doivent être deux attributs différents.');
-            if (eff[pillarMajor] !== pilMajVal) errors.push('Pilier majeur ' + pillarMajor.toUpperCase() + ' : attendu ' + pilMajVal + ', actuel ' + eff[pillarMajor] + '.');
-            if (eff[pillarMinor] !== pilMinVal) errors.push('Pilier mineur ' + pillarMinor.toUpperCase() + ' : attendu ' + pilMinVal + ', actuel ' + eff[pillarMinor] + '.');
-            for (const k of others) {
-                const lo = (k === 'mag') ? 0 : 1;
-                if (eff[k] < lo || eff[k] > 3) errors.push(ATTR_LABELS[k] + ' (secondaire) doit être entre ' + lo + ' et 3 à la création, actuel ' + eff[k] + '.');
-            }
-            const othersSum = others.reduce((s, k) => s + eff[k], 0);
-            if (othersSum !== secBudget) errors.push('Secondaires : ' + othersSum + '/' + secBudget + ' pts (écart ' + (othersSum - secBudget > 0 ? '+' : '') + (othersSum - secBudget) + ').');
         }
 
-        const ptsRemaining = budgetTotal - ptsUsed;
+        // ---- Validation (mode Création : budget fermé Livre I §3 ; mode Évolution : règles de jeu) ----
+        const pillarMajor = pillarMajorSelect ? pillarMajorSelect.value : 'for';
+        const pillarMinor = pillarMinorSelect ? pillarMinorSelect.value : 'con';
+        const checkedCount = document.querySelectorAll('.skill-check:checked').length;
+        const arcaneChecked = document.querySelectorAll('.skill-check[data-arcane]:checked').length;
+        const arcaneSpecsAcquired = (sheetExtras.specializations && Array.isArray(sheetExtras.specializations.arcane)) ? sheetExtras.specializations.arcane : [];
+        const over3Checks = [];
+        for (const [sName, sLvl] of Object.entries(skillLvls)) {
+            if (sLvl > 3) {
+                const sInfo = skillBaseInfo(sName);
+                over3Checks.push({ name: sName, attrs: sInfo.attrs, mag: sInfo.mag });
+            }
+        }
+        const vRes = validateSheetBudget({
+            sheetMode,
+            profile,
+            race,
+            giftIdx,
+            eff,
+            pillarMajor,
+            pillarMinor,
+            vision: parseInt(visionInput.value) || 3,
+            ouie: parseInt(ouieInput.value) || 3,
+            bagage,
+            pureHistoryRoll: !!(pureHistoryRollCheck && pureHistoryRollCheck.checked),
+            metierValue: metierSelect ? metierSelect.value : '1',
+            checkedCount,
+            arcaneChecked,
+            arcaneSpecsCount: arcaneSpecsAcquired.length,
+            over3Checks
+        });
+        const { errors, budgetTotal, ptsUsed, ptsRemaining, expected } = vRes;
         if (vitals.ptsLeft) {
-            vitals.ptsLeft.textContent = (errors.length === 0)
-                ? 'Fiche valide — Total ' + ptsUsed + '/' + budgetTotal
-                : (ptsRemaining + ' pt(s) d\u2019écart (Total ' + ptsUsed + '/' + budgetTotal + ')');
+            if (sheetMode === 'evolution') {
+                vitals.ptsLeft.textContent = (errors.length === 0)
+                    ? 'Mode Évolution — Total ' + ptsUsed + ' pts'
+                    : ('Mode Évolution — ' + errors.length + ' erreur(s)');
+            } else {
+                vitals.ptsLeft.textContent = (errors.length === 0)
+                    ? 'Fiche valide — Total ' + ptsUsed + '/' + budgetTotal
+                    : (ptsRemaining + ' pt(s) d\u2019écart (Total ' + ptsUsed + '/' + budgetTotal + ')');
+            }
             vitals.ptsLeft.style.color = (errors.length === 0) ? '#34d399' : 'var(--vital-ruby)';
         }
         const validMsg = document.getElementById('csValidationMsg');
@@ -1342,7 +2138,9 @@ function initCharacterSheet() {
             if (errors.length === 0) {
                 const ok = document.createElement('div');
                 ok.style.cssText = 'font-size:0.8rem;color:#34d399;font-weight:700;';
-                ok.textContent = '✓ Budget conforme au Livre I §3. Pensez au don racial + historique (Livre VII).';
+                ok.textContent = (sheetMode === 'evolution')
+                    ? '✓ Fiche conforme aux règles d\u2019évolution (Livre I §5 & Livre II §6.1).'
+                    : '✓ Budget conforme au Livre I §3. Pensez au don racial + historique (Livre VII).';
                 validMsg.appendChild(ok);
             } else {
                 const ul = document.createElement('ul');
@@ -1362,7 +2160,7 @@ function initCharacterSheet() {
             const metEp = currentMetierEpoque();
             const metList = currentMetiers();
             if (enfanceSelect && enfList[parseInt(enfanceSelect.value) - 1]) rows.push(['Enfance [' + ep + ']', enfList[parseInt(enfanceSelect.value) - 1]]);
-            if (metierSelect && metList[parseInt(metierSelect.value) - 1]) rows.push(['Métier [' + metEp + ']', metList[parseInt(metierSelect.value) - 1]]);
+            if (metierSelect && metierSelect.value !== '0' && metList[parseInt(metierSelect.value) - 1]) rows.push(['Métier [' + metEp + ']', metList[parseInt(metierSelect.value) - 1]]);
             if (evenementSelect && evenementSelect.value !== '0' && EVENEMENTS[parseInt(evenementSelect.value) - 1]) rows.push(['Événement', EVENEMENTS[parseInt(evenementSelect.value) - 1]]);
             for (const [label, entry] of rows) {
                 const div = document.createElement('div');
@@ -1379,6 +2177,14 @@ function initCharacterSheet() {
         updateSkillsLimit(bagage);
         refreshStepperTitles();
         refreshFicheTechs();
+        refreshFicheMartialSpecs(skillLvls);
+        refreshFicheSpells(eff, skillLvls);
+        refreshFicheArcaneSpecs(eff);
+        refreshFicheProgression(eff, skillLvls);
+        const eqMetrics = refreshFicheEquipment(race, giftIdx);
+        const mirBase = (profile === 'sbire') ? 0 : 1;
+        const absMax = (eqMetrics && eqMetrics.totalAbsorption) || 0;
+        refreshFicheLive({ paBase, capBase, maxBase, essBase, mirBase, absMax, race, giftIdx });
         scheduleSync();
     }
 
@@ -1402,6 +2208,17 @@ function initCharacterSheet() {
         normalizeSkillBoxes();
         const checkboxes = document.querySelectorAll('.skill-check:checked');
         const countSpan = document.getElementById('trainedSkillsChecked');
+        if (sheetMode === 'evolution') {
+            if (countSpan) {
+                countSpan.textContent = `${checkboxes.length} entr. (Bagage ${maxTrained})`;
+                countSpan.style.color = 'var(--arcane-cyan)';
+            }
+            document.querySelectorAll('.skill-check:not(:checked)').forEach(cb => {
+                const m = cb.id.match(/-(\d+)$/);
+                if (!m || parseInt(m[1], 10) <= 3) cb.removeAttribute('title');
+            });
+            return;
+        }
         if (countSpan) countSpan.textContent = `${checkboxes.length} / ${maxTrained}`;
         if (checkboxes.length > maxTrained && countSpan) {
             countSpan.style.color = 'var(--vital-ruby)';
@@ -1413,6 +2230,8 @@ function initCharacterSheet() {
             ? 'Bagage de création plein : ' + checkboxes.length + '/' + maxTrained + ' (fixé à la création, jamais farmable en jeu). Décoche 1 case ailleurs pour en cocher ici.'
             : '';
         document.querySelectorAll('.skill-check:not(:checked)').forEach(cb => {
+            const m = cb.id.match(/-(\d+)$/);
+            if (m && parseInt(m[1], 10) > 3) return;
             if (fullMsg) cb.title = fullMsg;
             else cb.removeAttribute('title');
         });
@@ -1422,6 +2241,7 @@ function initCharacterSheet() {
     // l'ancien pilier (budget total conservé), force la cible du nouveau
     // (majeur = 5 Héros / 4 Élite, mineur = 4) puis recalcule tout.
     function applyPillarTargets() {
+        if (sheetMode === 'evolution') return;
         if (!pillarMajorSelect || !pillarMinorSelect) return;
         if (profileSelect && profileSelect.value === 'sbire') return;
         const isHero = !profileSelect || profileSelect.value === 'hero';
@@ -1544,6 +2364,1542 @@ function initCharacterSheet() {
         refreshFicheTechs();
     }
 
+    // ---- SPÉCIALISATIONS MARTIALES & PROFANES (PJ-016, PJ-017) ----
+    const martialSkillSel = document.getElementById('csMartialSpecSkill');
+    const martialOnlyTrainedChk = document.getElementById('csMartialSpecOnlyTrained');
+    const martialSearchInp = document.getElementById('csMartialSpecSearch');
+    const martialSpecSel = document.getElementById('csMartialSpecSelect');
+    const martialAddBtn = document.getElementById('csMartialSpecAdd');
+    const martialPreviewEl = document.getElementById('csMartialSpecPreview');
+
+    function getMartialSpecsList() {
+        return (sheetExtras.specializations && Array.isArray(sheetExtras.specializations.martial))
+            ? sheetExtras.specializations.martial : [];
+    }
+    function setMartialSpecsList(arr) {
+        if (!sheetExtras.specializations || typeof sheetExtras.specializations !== 'object') {
+            sheetExtras.specializations = {};
+        }
+        sheetExtras.specializations.martial = arr;
+    }
+    function getMartialCatalog() {
+        const list = CodexData.l3 && CodexData.l3.mecaniques && CodexData.l3.mecaniques.specialisations;
+        return Array.isArray(list) ? list : [];
+    }
+    function populateMartialSkillFilter() {
+        if (!martialSkillSel || martialSkillSel.options.length > 1) return;
+        const seen = new Set();
+        document.querySelectorAll('.skill-check').forEach(cb => {
+            if (cb.hasAttribute('data-arcane')) return;
+            const n = cb.getAttribute('data-skill') || '';
+            if (n && !seen.has(n)) {
+                seen.add(n);
+                const opt = document.createElement('option');
+                opt.value = n;
+                opt.textContent = n;
+                martialSkillSel.appendChild(opt);
+            }
+        });
+    }
+    function updateMartialSpecPreview(trainedSet) {
+        if (!martialPreviewEl || !martialSpecSel) return;
+        const catalog = getMartialCatalog();
+        if (!catalog.length) {
+            martialPreviewEl.textContent = 'Catalogue des 198 spécialisations indisponible hors serveur (data/livre_3.json non chargé).';
+            return;
+        }
+        const nom = martialSpecSel.value;
+        const spec = catalog.find(s => s.nom === nom);
+        if (!spec) {
+            martialPreviewEl.textContent = 'Aucune spécialisation disponible pour ce filtre.';
+            return;
+        }
+        const acquired = new Set(getMartialSpecsList());
+        const tSet = trainedSet || new Set(Object.keys(getSkillLevels()));
+        const pr = evaluateMartialSpecPrereqs(spec, tSet, acquired);
+        const skTxt = pr.skills.join(' / ') + (pr.skillTrained ? ' ✓' : ' (non entraînée)');
+        const parTxt = pr.parentName ? ('Parente : ' + pr.parentName + (pr.parentOk ? ' ✓' : ' ⚠ requise')) : 'Racine (sans parente)';
+        martialPreviewEl.textContent = `[${skTxt} · ${spec.type || '—'} · ${parTxt}] ${spec.effets || ''}`;
+    }
+    function refreshMartialSpecCatalog(trainedSet) {
+        if (!martialSpecSel) return;
+        populateMartialSkillFilter();
+        const catalog = getMartialCatalog();
+        const skillFilter = martialSkillSel ? martialSkillSel.value : '';
+        const onlyTrained = !!(martialOnlyTrainedChk && martialOnlyTrainedChk.checked);
+        const q = martialSearchInp ? martialSearchInp.value.trim().toLowerCase() : '';
+        const acquired = new Set(getMartialSpecsList());
+        const tSet = trainedSet || new Set(Object.keys(getSkillLevels()));
+        const prevVal = martialSpecSel.value;
+        const filtered = catalog.filter(s => {
+            if (acquired.has(s.nom)) return false;
+            const pr = evaluateMartialSpecPrereqs(s, tSet, acquired);
+            if (skillFilter && !pr.skills.includes(skillFilter)) return false;
+            if (onlyTrained && !pr.skillTrained) return false;
+            if (q) {
+                const hay = (s.nom + ' ' + (s.source || '') + ' ' + (s.effets || '') + ' ' + (s.type || '') + ' ' + (s.parente || '')).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+        martialSpecSel.innerHTML = '';
+        filtered.forEach(s => {
+            const pr = evaluateMartialSpecPrereqs(s, tSet, acquired);
+            const opt = document.createElement('option');
+            opt.value = s.nom;
+            const mark = pr.ok ? '' : (!pr.skillTrained ? ' [comp. non entr.]' : ' [parente requise]');
+            opt.textContent = `${s.nom} (${pr.skills[0] || s.source})${mark}`;
+            martialSpecSel.appendChild(opt);
+        });
+        if (prevVal && filtered.some(s => s.nom === prevVal)) martialSpecSel.value = prevVal;
+        if (martialAddBtn) martialAddBtn.disabled = !martialSpecSel.value;
+        updateMartialSpecPreview(tSet);
+    }
+    function refreshFicheMartialSpecs(skillLvls) {
+        const trainedSet = new Set(Object.keys(skillLvls || getSkillLevels()));
+        refreshMartialSpecCatalog(trainedSet);
+        const listEl = document.getElementById('csMartialSpecList');
+        const countEl = document.getElementById('csMartialSpecCount');
+        if (!listEl) return;
+        const acquired = getMartialSpecsList();
+        const acquiredSet = new Set(acquired);
+        const catalog = getMartialCatalog();
+        const byNom = new Map(catalog.map(s => [s.nom, s]));
+        if (countEl) {
+            countEl.textContent = acquired.length + ' spé. acquise' + (acquired.length > 1 ? 's' : '');
+            countEl.className = 'pill-badge ' + (acquired.length ? 'amber' : 'cyan');
+        }
+        listEl.innerHTML = '';
+        if (!acquired.length) {
+            const li = document.createElement('li');
+            const em = document.createElement('em');
+            em.textContent = 'Aucune spécialisation martiale ou profane acquise.';
+            li.appendChild(em);
+            listEl.appendChild(li);
+            return;
+        }
+        acquired.forEach((nom, idx) => {
+            const spec = byNom.get(nom);
+            const li = document.createElement('li');
+            li.style.display = 'flex';
+            li.style.justifyContent = 'space-between';
+            li.style.alignItems = 'flex-start';
+            li.style.gap = '8px';
+            const body = document.createElement('div');
+            const b = document.createElement('strong');
+            b.textContent = nom;
+            body.appendChild(b);
+            if (spec) {
+                const pr = evaluateMartialSpecPrereqs(spec, trainedSet, acquiredSet);
+                const skTxt = pr.skills.join(' / ') + (pr.skillTrained ? ' ✓' : ' ⚠ (non entraînée)');
+                const parTxt = pr.parentName
+                    ? ('parente : ' + pr.parentName + (pr.parentOk ? ' ✓' : ' ⚠ (requise)'))
+                    : 'racine';
+                body.appendChild(document.createTextNode(` — ${skTxt} · ${spec.type || '—'} · ${parTxt}`));
+                if (spec.effets) {
+                    const sub = document.createElement('div');
+                    sub.style.cssText = 'font-size:0.75rem;color:var(--text-secondary);margin-top:2px;';
+                    sub.textContent = spec.effets;
+                    body.appendChild(sub);
+                }
+            }
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tool-btn secondary';
+            delBtn.style.cssText = 'padding:2px 8px;font-size:0.75rem;flex:0 0 auto;';
+            delBtn.textContent = '×';
+            delBtn.title = 'Retirer cette spécialisation';
+            delBtn.addEventListener('click', () => {
+                const next = getMartialSpecsList().slice();
+                next.splice(idx, 1);
+                setMartialSpecsList(next);
+                updateCharacterCalculations();
+                flushSync();
+            });
+            li.appendChild(body);
+            li.appendChild(delBtn);
+            listEl.appendChild(li);
+        });
+    }
+    if (martialSkillSel) martialSkillSel.addEventListener('change', () => refreshMartialSpecCatalog());
+    if (martialOnlyTrainedChk) martialOnlyTrainedChk.addEventListener('change', () => refreshMartialSpecCatalog());
+    if (martialSearchInp) martialSearchInp.addEventListener('input', () => refreshMartialSpecCatalog());
+    if (martialSpecSel) martialSpecSel.addEventListener('change', () => updateMartialSpecPreview());
+    if (martialAddBtn) {
+        martialAddBtn.addEventListener('click', () => {
+            const nom = martialSpecSel ? martialSpecSel.value : '';
+            if (!nom) return;
+            const cur = getMartialSpecsList().slice();
+            if (!cur.includes(nom)) {
+                const catalog = getMartialCatalog();
+                const spec = catalog.find(s => s.nom === nom);
+                const pr = spec ? evaluateMartialSpecPrereqs(spec, new Set(Object.keys(getSkillLevels())), new Set(cur)) : { ok: true };
+                cur.push(nom);
+                setMartialSpecsList(cur);
+                updateCharacterCalculations();
+                flushSync();
+                if (!pr.ok) {
+                    const warn = !pr.skillTrained ? 'compétence liée non entraînée' : ('parente requise : ' + pr.parentName);
+                    showToast('Spécialisation ajoutée (' + warn + ') : ' + nom);
+                } else {
+                    showToast('Spécialisation ajoutée : ' + nom);
+                }
+            }
+        });
+    }
+
+    // ---- GRIMOIRE ARCANIQUE : SORTS FORGÉS (PJ-011) & 330 SPÉCIALISATIONS (PJ-012) ----
+    function getSheetSpells() {
+        return Array.isArray(sheetExtras.spells) ? sheetExtras.spells : [];
+    }
+    function getArcaneSpecsList() {
+        return (sheetExtras.specializations && Array.isArray(sheetExtras.specializations.arcane))
+            ? sheetExtras.specializations.arcane : [];
+    }
+    function setArcaneSpecsList(arr) {
+        if (!sheetExtras.specializations || typeof sheetExtras.specializations !== 'object') {
+            sheetExtras.specializations = {};
+        }
+        sheetExtras.specializations.arcane = arr;
+    }
+    function getArcaneCatalog() {
+        const list = CodexData.l4 && CodexData.l4.mecaniques && CodexData.l4.mecaniques.specialisations_arcanes;
+        return Array.isArray(list) ? list : [];
+    }
+    function spellRangeForVoie(voie, eff, skillLvls) {
+        const v = String(voie || '');
+        if (!v.toLowerCase().startsWith('magie')) return null;
+        if (!eff || eff.mag <= 0) return 0;
+        if (v === 'Magie Élémentale') return computeSpellRange(eff.mag, skillLvls['Magie Élémentale'] || 0);
+        if (v === 'Magie Primale') return computeSpellRange(eff.mag, skillLvls['Magie Primale'] || 0);
+        if (v === "Magie de l'Esprit") return computeSpellRange(eff.mag, skillLvls["Magie de l'Esprit"] || 0);
+        const bestE = Math.max(skillLvls['Magie Élémentale'] || 0, skillLvls['Magie Primale'] || 0, skillLvls["Magie de l'Esprit"] || 0);
+        return computeSpellRange(eff.mag, bestE);
+    }
+    function refreshFicheSpells(eff, skillLvls) {
+        const listEl = document.getElementById('csSpellList');
+        const countEl = document.getElementById('csSpellCount');
+        if (!listEl) return;
+        const spells = getSheetSpells();
+        if (countEl) {
+            countEl.textContent = spells.length + ' sort' + (spells.length > 1 ? 's' : '') + ' forgé' + (spells.length > 1 ? 's' : '');
+            countEl.className = 'pill-badge ' + (spells.length ? 'amber' : 'cyan');
+        }
+        listEl.innerHTML = '';
+        if (!spells.length) {
+            const li = document.createElement('li');
+            const em = document.createElement('em');
+            em.textContent = 'Aucun sort enregistré — forge-en un dans l’Atelier (Livre IX chap. 34).';
+            li.appendChild(em);
+            listEl.appendChild(li);
+            return;
+        }
+        spells.forEach((sp, idx) => {
+            const li = document.createElement('li');
+            li.style.display = 'flex';
+            li.style.justifyContent = 'space-between';
+            li.style.alignItems = 'flex-start';
+            li.style.gap = '8px';
+            const body = document.createElement('div');
+            const b = document.createElement('strong');
+            b.textContent = sp.name || 'Sort sans nom';
+            body.appendChild(b);
+            const meta = [];
+            meta.push((sp.xp || 0) + ' XP / ' + (sp.pa || 0) + ' PA');
+            if (sp.isReaction) meta.push('Réaction');
+            if (sp.voie) meta.push(sp.voie);
+            const r = spellRangeForVoie(sp.voie, eff, skillLvls || {});
+            if (r !== null) meta.push(r > 0 ? ('portée ' + r + ' c.') : 'MAG 0 — inactif');
+            body.appendChild(document.createTextNode(' — ' + meta.join(' · ')));
+            if (Array.isArray(sp.effects) && sp.effects.length) {
+                const sub = document.createElement('div');
+                sub.style.cssText = 'font-size:0.75rem;color:var(--text-secondary);margin-top:2px;';
+                sub.textContent = sp.effects.join(' ; ');
+                body.appendChild(sub);
+            }
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tool-btn secondary';
+            delBtn.style.cssText = 'padding:2px 8px;font-size:0.75rem;flex:0 0 auto;';
+            delBtn.textContent = '×';
+            delBtn.title = 'Retirer ce sort de la fiche';
+            delBtn.addEventListener('click', () => {
+                const cur = getSheetSpells().slice();
+                cur.splice(idx, 1);
+                sheetExtras.spells = cur;
+                updateCharacterCalculations();
+                flushSync();
+            });
+            li.appendChild(body);
+            li.appendChild(delBtn);
+            listEl.appendChild(li);
+        });
+    }
+
+    const arcaneVoieSel = document.getElementById('csArcaneSpecVoie');
+    const arcaneSearchInp = document.getElementById('csArcaneSpecSearch');
+    const arcaneSpecSel = document.getElementById('csArcaneSpecSelect');
+    const arcaneAddBtn = document.getElementById('csArcaneSpecAdd');
+    const arcanePreviewEl = document.getElementById('csArcaneSpecPreview');
+    const arcaneLockEl = document.getElementById('csArcaneSpecLock');
+
+    function updateArcaneSpecPreview() {
+        if (!arcanePreviewEl || !arcaneSpecSel) return;
+        const catalog = getArcaneCatalog();
+        if (!catalog.length) {
+            arcanePreviewEl.textContent = 'Catalogue des 330 spécialisations indisponible hors serveur (data/livre_4.json non chargé).';
+            return;
+        }
+        const nom = arcaneSpecSel.value;
+        const spec = catalog.find(s => s.nom === nom);
+        if (!spec) {
+            arcanePreviewEl.textContent = 'Aucune spécialisation disponible pour ce filtre.';
+            return;
+        }
+        const pa = inferArcaneSpecPa(spec);
+        const par = spec.parente ? ('Parente : ' + spec.parente) : 'Racine (sans parente)';
+        arcanePreviewEl.textContent = `[${normalizeArcaneVoie(spec.source)} · ${spec.type || '—'} · ${pa} · ${par}] ${spec.effets || ''}`;
+    }
+
+    function refreshArcaneSpecCatalog() {
+        if (!arcaneSpecSel) return;
+        const catalog = getArcaneCatalog();
+        const voieFilter = arcaneVoieSel ? arcaneVoieSel.value : '';
+        const q = arcaneSearchInp ? arcaneSearchInp.value.trim().toLowerCase() : '';
+        const acquired = new Set(getArcaneSpecsList());
+        const prevVal = arcaneSpecSel.value;
+        const filtered = catalog.filter(s => {
+            if (acquired.has(s.nom)) return false;
+            const v = normalizeArcaneVoie(s.source);
+            if (voieFilter && v !== voieFilter) return false;
+            if (q) {
+                const hay = (s.nom + ' ' + (s.effets || '') + ' ' + (s.type || '') + ' ' + (s.parente || '')).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+        arcaneSpecSel.innerHTML = '';
+        filtered.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s.nom;
+            opt.textContent = `${s.nom} (${normalizeArcaneVoie(s.source).replace('Magie ', '')} · ${inferArcaneSpecPa(s)})`;
+            arcaneSpecSel.appendChild(opt);
+        });
+        if (prevVal && filtered.some(s => s.nom === prevVal)) arcaneSpecSel.value = prevVal;
+        updateArcaneSpecPreview();
+    }
+
+    function refreshFicheArcaneSpecs(eff) {
+        refreshArcaneSpecCatalog();
+        const listEl = document.getElementById('csArcaneSpecList');
+        const countEl = document.getElementById('csArcaneSpecCount');
+        const isLocked = !eff || eff.mag <= 0;
+        if (arcaneLockEl) arcaneLockEl.style.display = isLocked ? '' : 'none';
+        if (arcaneAddBtn) arcaneAddBtn.disabled = isLocked || !arcaneSpecSel || !arcaneSpecSel.value;
+        if (!listEl) return;
+        const acquired = getArcaneSpecsList();
+        const acquiredSet = new Set(acquired);
+        const catalog = getArcaneCatalog();
+        const byNom = new Map(catalog.map(s => [s.nom, s]));
+        if (countEl) {
+            countEl.textContent = acquired.length + ' spé. arcanique' + (acquired.length > 1 ? 's' : '');
+            countEl.className = 'pill-badge ' + (acquired.length ? 'amber' : 'cyan');
+        }
+        listEl.innerHTML = '';
+        if (!acquired.length) {
+            const li = document.createElement('li');
+            const em = document.createElement('em');
+            em.textContent = 'Aucune spécialisation arcanique acquise.';
+            li.appendChild(em);
+            listEl.appendChild(li);
+            return;
+        }
+        acquired.forEach((nom, idx) => {
+            const spec = byNom.get(nom);
+            const li = document.createElement('li');
+            li.style.display = 'flex';
+            li.style.justifyContent = 'space-between';
+            li.style.alignItems = 'flex-start';
+            li.style.gap = '8px';
+            if (isLocked) li.style.opacity = '0.62';
+            const body = document.createElement('div');
+            const b = document.createElement('strong');
+            b.textContent = nom;
+            body.appendChild(b);
+            if (spec) {
+                const pa = inferArcaneSpecPa(spec);
+                const voie = normalizeArcaneVoie(spec.source);
+                const parTxt = spec.parente
+                    ? ('parente : ' + spec.parente + (acquiredSet.has(spec.parente) ? ' ✓' : ' ⚠ (requise)'))
+                    : 'racine';
+                body.appendChild(document.createTextNode(` — ${voie} · ${pa} · ${spec.type || '—'} · ${parTxt}`));
+                if (spec.effets) {
+                    const sub = document.createElement('div');
+                    sub.style.cssText = 'font-size:0.75rem;color:var(--text-secondary);margin-top:2px;';
+                    sub.textContent = spec.effets;
+                    body.appendChild(sub);
+                }
+            }
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'tool-btn secondary';
+            delBtn.style.cssText = 'padding:2px 8px;font-size:0.75rem;flex:0 0 auto;';
+            delBtn.textContent = '×';
+            delBtn.title = 'Retirer cette spécialisation';
+            delBtn.addEventListener('click', () => {
+                const next = getArcaneSpecsList().slice();
+                next.splice(idx, 1);
+                setArcaneSpecsList(next);
+                updateCharacterCalculations();
+                flushSync();
+            });
+            li.appendChild(body);
+            li.appendChild(delBtn);
+            listEl.appendChild(li);
+        });
+    }
+
+    if (arcaneVoieSel) arcaneVoieSel.addEventListener('change', refreshArcaneSpecCatalog);
+    if (arcaneSearchInp) arcaneSearchInp.addEventListener('input', refreshArcaneSpecCatalog);
+    if (arcaneSpecSel) arcaneSpecSel.addEventListener('change', updateArcaneSpecPreview);
+    if (arcaneAddBtn) {
+        arcaneAddBtn.addEventListener('click', () => {
+            const magNow = parseInt(attrInputs.mag ? attrInputs.mag.value : '0', 10) || 0;
+            if (magNow <= 0) {
+                showStepBlockTip(arcaneAddBtn, 'Place au moins 1 point en Magie (MAG) pour acquérir une spécialisation arcanique (Livre IV §18).');
+                return;
+            }
+            const nom = arcaneSpecSel ? arcaneSpecSel.value : '';
+            if (!nom) return;
+            const cur = getArcaneSpecsList().slice();
+            if (!cur.includes(nom)) {
+                cur.push(nom);
+                setArcaneSpecsList(cur);
+                updateCharacterCalculations();
+                flushSync();
+                showToast('Spécialisation arcanique ajoutée : ' + nom);
+            }
+        });
+    }
+
+    window.CodexSheetArcana = {
+        getActiveName() {
+            const tab = getActiveTab();
+            return (nameInput && nameInput.value.trim()) || (tab && tabDisplayName(tab)) || 'Personnage actif';
+        },
+        addSpell(spell) {
+            if (!spell || !spell.name) return false;
+            const cur = getSheetSpells().slice();
+            const entry = {
+                id: 'sp_' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+                name: String(spell.name).trim(),
+                voie: String(spell.voie || 'Magie (5e Force)'),
+                categories: Array.isArray(spell.categories) ? spell.categories.slice() : [],
+                isReaction: !!spell.isReaction,
+                pa: parseInt(spell.pa, 10) || 0,
+                xp: parseInt(spell.xp, 10) || 0,
+                desc: String(spell.desc || ''),
+                effects: Array.isArray(spell.effects) ? spell.effects.slice() : []
+            };
+            cur.push(entry);
+            sheetExtras.spells = cur;
+            updateCharacterCalculations();
+            flushSync();
+            return true;
+        }
+    };
+
+    // ---- PROGRESSION ORGANIQUE, PISTES & XP (PJ-013, PJ-014, PJ-015) ----
+    const xpFreeBadge = document.getElementById('csXpFreeBadge');
+    const xpLinkedBadge = document.getElementById('csXpLinkedBadge');
+    const xpTotalBadge = document.getElementById('csXpTotalBadge');
+    const xpFreeInput = document.getElementById('csXpFreeInput');
+    const xpTotalInput = document.getElementById('csXpTotalInput');
+    const progSkillSel = document.getElementById('csProgSkillSelect');
+    const progTickBtn = document.getElementById('csProgTickBtn');
+    const progUntickBtn = document.getElementById('csProgUntickBtn');
+    const progAddLinkedBtn = document.getElementById('csProgAddLinkedBtn');
+    const progActiveList = document.getElementById('csProgActiveList');
+    const xpBuyTypeSel = document.getElementById('csXpBuyType');
+    const xpBuyTargetSel = document.getElementById('csXpBuyTarget');
+    const xpBuyPowerCost = document.getElementById('csXpBuyPowerCost');
+    const xpBuyNote = document.getElementById('csXpBuyNote');
+    const xpBuyBtn = document.getElementById('csXpBuyBtn');
+    const xpBuyPreview = document.getElementById('csXpBuyPreview');
+    const xpLogList = document.getElementById('csXpLogList');
+    const xpLogClearBtn = document.getElementById('csXpLogClear');
+
+    function ensureXpState() {
+        if (!sheetExtras.xp || typeof sheetExtras.xp !== 'object') {
+            sheetExtras.xp = { free: 0, total: 0, log: [] };
+        }
+        sheetExtras.xp.free = Math.max(0, parseInt(sheetExtras.xp.free, 10) || 0);
+        sheetExtras.xp.total = Math.max(0, parseInt(sheetExtras.xp.total, 10) || 0);
+        if (!Array.isArray(sheetExtras.xp.log)) sheetExtras.xp.log = [];
+        return sheetExtras.xp;
+    }
+    function ensureProgressState() {
+        if (!sheetExtras.progress || typeof sheetExtras.progress !== 'object') {
+            sheetExtras.progress = {};
+        }
+        return sheetExtras.progress;
+    }
+    function getAllSkillsMeta(eff) {
+        const ext = { ...eff };
+        ext.vision = parseInt(visionInput ? visionInput.value : '3', 10) || 3;
+        ext.ouie = parseInt(ouieInput ? ouieInput.value : '3', 10) || 3;
+        const map = new Map();
+        document.querySelectorAll('.skill-check').forEach(cb => {
+            const idBase = cb.id.replace(/-\d$/, '');
+            if (map.has(idBase)) return;
+            const name = cb.getAttribute('data-skill') || idBase;
+            const raw = cb.getAttribute('data-attrs') || cb.getAttribute('data-attr') || '';
+            const attrs = raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+            const mag = cb.hasAttribute('data-mag');
+            const arcane = cb.hasAttribute('data-arcane');
+            let score = skillBaseScore(attrs, ext);
+            if (mag && ext.mag > 0) score = Math.max(score, ext.mag);
+            if (arcane && ext.mag <= 0) score = Math.max(1, ext.int || 1);
+            score = Math.max(1, score);
+            map.set(idBase, { idBase, name, attrs, mag, arcane, score, locked: arcane && ext.mag <= 0 });
+        });
+        return Array.from(map.values());
+    }
+    function currentEffSnapshot() {
+        const eff = {};
+        for (const k of CORE8) {
+            eff[k] = parseInt(attrInputs[k] ? attrInputs[k].value : '0', 10) || 0;
+        }
+        return eff;
+    }
+    function computePurchaseContext(eff, skillLvls) {
+        const metaList = getAllSkillsMeta(eff);
+        const byName = new Map(metaList.map(m => [m.name, m]));
+        const prog = ensureProgressState();
+        const xp = ensureXpState();
+        const type = xpBuyTypeSel ? xpBuyTypeSel.value : 'training';
+        const target = xpBuyTargetSel ? xpBuyTargetSel.value : '';
+        let normalCost = 0;
+        let label = '';
+        let eligibleNames = [];
+        let blockMsg = '';
+
+        if (type === 'attr') {
+            const k = target || 'for';
+            const cur = eff[k] !== undefined ? eff[k] : 1;
+            normalCost = cur + 1;
+            label = 'Attribut ' + k.toUpperCase() + ' (' + cur + ' → ' + (cur + 1) + ')';
+            if (cur >= 10) blockMsg = 'Attribut déjà au plafond absolu (10).';
+            eligibleNames = metaList.filter(m => m.attrs.includes(k) || (k === 'mag' && m.arcane)).map(m => m.name);
+        } else if (type === 'training') {
+            const m = byName.get(target) || metaList[0];
+            if (m) {
+                const lvl = skillLvls[m.name] || 0;
+                normalCost = 5;
+                label = '+1 Entraînement : ' + m.name + ' (' + lvl + ' → ' + (lvl + 1) + ')';
+                if (m.locked) blockMsg = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+                else if (lvl >= 6) blockMsg = 'Maximum absolu atteint (6 entraînements).';
+                else if (lvl >= 3 && baseCrans(m.score) + 3 < 6) blockMsg = 'Cases 4–6 verrouillées tant que le dé n’atteint pas 2d6 (Livre II §6.1).';
+                eligibleNames = [m.name];
+            }
+        } else if (type === 'spec') {
+            const m = byName.get(target) || metaList[0];
+            if (m) {
+                normalCost = 5;
+                const note = (xpBuyNote && xpBuyNote.value.trim()) ? (' — ' + xpBuyNote.value.trim()) : '';
+                label = 'Spécialisation (' + m.name + ')' + note;
+                if (m.locked) blockMsg = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+                eligibleNames = [m.name];
+            }
+        } else if (type === 'power') {
+            const m = byName.get(target) || metaList[0];
+            normalCost = Math.max(1, parseInt(xpBuyPowerCost ? xpBuyPowerCost.value : '3', 10) || 1);
+            const note = (xpBuyNote && xpBuyNote.value.trim()) ? (' — ' + xpBuyNote.value.trim()) : '';
+            label = 'Sort / Technique (' + (m ? m.name : 'Général') + ')' + note;
+            if (m && m.locked) blockMsg = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+            if (m) eligibleNames = [m.name];
+        }
+
+        const eligSet = new Set(eligibleNames);
+        const eligibleLinked = {};
+        const otherLinked = {};
+        for (const [sName, st] of Object.entries(prog)) {
+            const amt = Math.max(0, parseInt(st && st.linkedXp, 10) || 0);
+            if (amt <= 0) continue;
+            if (eligSet.has(sName)) eligibleLinked[sName] = amt;
+            else otherLinked[sName] = amt;
+        }
+        const plan = computeXpPurchasePlan(normalCost, eligibleLinked, xp.free, otherLinked);
+        return { type, target, normalCost, label, blockMsg, plan, byName };
+    }
+    function refreshBuyTargetOptions(eff, skillLvls) {
+        if (!xpBuyTargetSel) return;
+        const type = xpBuyTypeSel ? xpBuyTypeSel.value : 'training';
+        if (xpBuyPowerCost) xpBuyPowerCost.style.display = (type === 'power') ? '' : 'none';
+        const prev = xpBuyTargetSel.value;
+        xpBuyTargetSel.innerHTML = '';
+        if (type === 'attr') {
+            for (const k of CORE8) {
+                const cur = eff[k] !== undefined ? eff[k] : 1;
+                const opt = document.createElement('option');
+                opt.value = k;
+                opt.textContent = `${ATTR_LABELS[k]} : ${cur} → ${Math.min(10, cur + 1)} (${cur >= 10 ? 'MAX' : (cur + 1) + ' XP'})`;
+                xpBuyTargetSel.appendChild(opt);
+            }
+        } else {
+            const metaList = getAllSkillsMeta(eff);
+            metaList.forEach(m => {
+                const opt = document.createElement('option');
+                opt.value = m.name;
+                if (type === 'training') {
+                    const lvl = skillLvls[m.name] || 0;
+                    opt.textContent = `${m.name} (+${lvl} → +${Math.min(6, lvl + 1)})`;
+                } else {
+                    opt.textContent = m.name;
+                }
+                xpBuyTargetSel.appendChild(opt);
+            });
+        }
+        if (prev && Array.from(xpBuyTargetSel.options).some(o => o.value === prev)) {
+            xpBuyTargetSel.value = prev;
+        }
+    }
+    function refreshBuyPreviewOnly() {
+        const eff = currentEffSnapshot();
+        const skillLvls = getSkillLevels();
+        const ctx = computePurchaseContext(eff, skillLvls);
+        if (!xpBuyPreview) return;
+        if (ctx.blockMsg) {
+            xpBuyPreview.style.color = 'var(--vital-ruby)';
+            xpBuyPreview.textContent = ctx.blockMsg;
+            if (xpBuyBtn) xpBuyBtn.disabled = true;
+            return;
+        }
+        const p = ctx.plan;
+        const parts = [];
+        const lSum = Object.values(p.spentLinked).reduce((s, v) => s + v, 0);
+        if (lSum > 0) parts.push(lSum + ' lié(s) 1:1');
+        if (p.spentFree > 0) parts.push(p.spentFree + ' libre(s) 1:1');
+        if (p.crossedUsed > 0) parts.push(p.crossedUsed + ' croisé(s) 2:1');
+        if (p.ok) {
+            xpBuyPreview.style.color = '#34d399';
+            xpBuyPreview.textContent = `Coût normal : ${p.normalCost} XP → Plan : ${parts.join(' + ')} (total prélevé : ${p.totalSpent} XP ; +${p.normalCost} XP Total).`;
+            if (xpBuyBtn) xpBuyBtn.disabled = false;
+        } else {
+            xpBuyPreview.style.color = 'var(--vital-ruby)';
+            xpBuyPreview.textContent = `Coût normal : ${p.normalCost} XP — XP insuffisant (manque ${p.remaining} XP lié/libre ou ${p.remaining * 2} XP croisé).`;
+            if (xpBuyBtn) xpBuyBtn.disabled = true;
+        }
+    }
+    function isCleienArcaneDouble(skillMeta) {
+        const race = currentRace();
+        const giftIdx = giftSelect ? (parseInt(giftSelect.value, 10) || 0) : 0;
+        return race === 'cleien' && giftIdx === 1 && !!(skillMeta && skillMeta.arcane);
+    }
+    function refreshFicheProgression(eff, skillLvls) {
+        if (!document.getElementById('csXpBox')) return;
+        const xp = ensureXpState();
+        const prog = ensureProgressState();
+        const metaList = getAllSkillsMeta(eff);
+        const byName = new Map(metaList.map(m => [m.name, m]));
+
+        const totalLinked = Object.values(prog).reduce((s, st) => s + Math.max(0, parseInt(st && st.linkedXp, 10) || 0), 0);
+        if (xpFreeBadge) xpFreeBadge.textContent = xp.free + ' XP libre';
+        if (xpLinkedBadge) xpLinkedBadge.textContent = totalLinked + ' XP lié';
+        if (xpTotalBadge) xpTotalBadge.textContent = 'XP Total : ' + xp.total;
+        if (xpFreeInput && document.activeElement !== xpFreeInput) xpFreeInput.value = String(xp.free);
+        if (xpTotalInput && document.activeElement !== xpTotalInput) xpTotalInput.value = String(xp.total);
+
+        if (progSkillSel) {
+            const prev = progSkillSel.value;
+            progSkillSel.innerHTML = '';
+            metaList.forEach(m => {
+                const st = prog[m.name] || { ticks: 0, linkedXp: 0 };
+                const cap = computeProgressCap(m.score);
+                const opt = document.createElement('option');
+                opt.value = m.name;
+                opt.textContent = `${m.name} (base ${m.score} · ${st.ticks || 0}/${m.score} cases · ${st.linkedXp || 0}/${cap} XP)${m.locked ? ' [MAG 0]' : ''}`;
+                progSkillSel.appendChild(opt);
+            });
+            if (prev && byName.has(prev)) progSkillSel.value = prev;
+            const selMeta = byName.get(progSkillSel.value);
+            if (progTickBtn) {
+                progTickBtn.textContent = isCleienArcaneDouble(selMeta) ? '+2 Réussite (Cléien)' : '+1 Réussite';
+            }
+        }
+
+        if (progActiveList) {
+            progActiveList.innerHTML = '';
+            const selectedName = progSkillSel ? progSkillSel.value : '';
+            const shown = metaList.filter(m => {
+                const st = prog[m.name];
+                return m.name === selectedName || (st && ((st.ticks || 0) > 0 || (st.linkedXp || 0) > 0));
+            });
+            if (!shown.length) {
+                const li = document.createElement('li');
+                li.innerHTML = '<em>Aucune piste entamée.</em>';
+                progActiveList.appendChild(li);
+            } else {
+                shown.forEach(m => {
+                    const st = prog[m.name] || { ticks: 0, linkedXp: 0 };
+                    const ticks = Math.max(0, parseInt(st.ticks, 10) || 0);
+                    const linkedXp = Math.max(0, parseInt(st.linkedXp, 10) || 0);
+                    const cap = computeProgressCap(m.score);
+                    const isCapped = linkedXp >= cap;
+                    const boxes = [];
+                    for (let i = 0; i < m.score; i++) boxes.push(i < ticks ? '■' : '□');
+                    const li = document.createElement('li');
+                    li.style.display = 'flex';
+                    li.style.justifyContent = 'space-between';
+                    li.style.alignItems = 'center';
+                    li.style.gap = '8px';
+                    li.style.flexWrap = 'wrap';
+                    const left = document.createElement('div');
+                    const b = document.createElement('strong');
+                    b.textContent = m.name;
+                    left.appendChild(b);
+                    left.appendChild(document.createTextNode(` — [${boxes.join('')}] ${ticks}/${m.score} · réserve `));
+                    const capSpan = document.createElement('span');
+                    capSpan.style.fontWeight = '700';
+                    capSpan.style.color = isCapped ? 'var(--vital-ruby)' : 'var(--arcane-cyan)';
+                    capSpan.textContent = `${linkedXp}/${cap} XP liés${isCapped ? ' (PLAFOND)' : ''}`;
+                    left.appendChild(capSpan);
+
+                    const btns = document.createElement('div');
+                    btns.style.display = 'inline-flex';
+                    btns.style.gap = '4px';
+                    const bPlus = document.createElement('button');
+                    bPlus.type = 'button';
+                    bPlus.className = 'tool-btn secondary';
+                    bPlus.style.cssText = 'padding:2px 8px;font-size:0.74rem;';
+                    bPlus.textContent = isCleienArcaneDouble(m) ? '+2' : '+1';
+                    bPlus.title = 'Cocher une réussite à enjeu';
+                    bPlus.addEventListener('click', () => {
+                        const pObj = ensureProgressState();
+                        const res = tickSkillProgress(pObj[m.name], m.score, isCleienArcaneDouble(m) ? 2 : 1);
+                        pObj[m.name] = { ticks: res.ticks, linkedXp: res.linkedXp };
+                        updateCharacterCalculations();
+                        flushSync();
+                        if (res.capped && res.gained === 0) showToast(m.name + ' : plafond ' + cap + ' XP liés atteint (aucune conversion).');
+                        else if (res.gained > 0) showToast(m.name + ' : piste pleine (+' + res.gained + ' XP lié) !');
+                    });
+                    const bMinus = document.createElement('button');
+                    bMinus.type = 'button';
+                    bMinus.className = 'tool-btn secondary';
+                    bMinus.style.cssText = 'padding:2px 8px;font-size:0.74rem;';
+                    bMinus.textContent = '−1';
+                    bMinus.title = 'Retirer 1 case (ou 1 XP lié si piste à 0)';
+                    bMinus.addEventListener('click', () => {
+                        const pObj = ensureProgressState();
+                        const cur = pObj[m.name] || { ticks: 0, linkedXp: 0 };
+                        if ((cur.ticks || 0) > 0) cur.ticks--;
+                        else if ((cur.linkedXp || 0) > 0) cur.linkedXp--;
+                        if (!cur.ticks && !cur.linkedXp) delete pObj[m.name];
+                        else pObj[m.name] = cur;
+                        updateCharacterCalculations();
+                        flushSync();
+                    });
+                    btns.appendChild(bPlus);
+                    btns.appendChild(bMinus);
+                    li.appendChild(left);
+                    li.appendChild(btns);
+                    progActiveList.appendChild(li);
+                });
+            }
+        }
+
+        refreshBuyTargetOptions(eff, skillLvls);
+        refreshBuyPreviewOnly();
+
+        if (xpLogList) {
+            xpLogList.innerHTML = '';
+            if (!xp.log.length) {
+                const li = document.createElement('li');
+                li.innerHTML = '<em>Aucun achat XP enregistré.</em>';
+                xpLogList.appendChild(li);
+            } else {
+                xp.log.slice(0, 12).forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = `[${item.at || '—'}] ${item.label} — ${item.normalCost} XP Total (${item.detail || item.totalSpent + ' XP'})`;
+                    xpLogList.appendChild(li);
+                });
+            }
+        }
+    }
+
+    if (xpFreeInput) {
+        xpFreeInput.addEventListener('change', () => {
+            const xp = ensureXpState();
+            xp.free = Math.max(0, parseInt(xpFreeInput.value, 10) || 0);
+            updateCharacterCalculations();
+            flushSync();
+        });
+    }
+    if (xpTotalInput) {
+        xpTotalInput.addEventListener('change', () => {
+            const xp = ensureXpState();
+            xp.total = Math.max(0, parseInt(xpTotalInput.value, 10) || 0);
+            updateCharacterCalculations();
+            flushSync();
+        });
+    }
+    [['csXpFreeSub', -1], ['csXpFreeAdd1', 1], ['csXpFreeAdd2', 2], ['csXpFreeAdd5', 5]].forEach(([id, delta]) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => {
+            const xp = ensureXpState();
+            xp.free = Math.max(0, xp.free + delta);
+            updateCharacterCalculations();
+            flushSync();
+        });
+    });
+    if (progSkillSel) progSkillSel.addEventListener('change', () => refreshFicheProgression(currentEffSnapshot(), getSkillLevels()));
+    if (progTickBtn) {
+        progTickBtn.addEventListener('click', () => {
+            if (!progSkillSel || !progSkillSel.value) return;
+            const eff = currentEffSnapshot();
+            const meta = getAllSkillsMeta(eff).find(m => m.name === progSkillSel.value);
+            if (!meta) return;
+            const pObj = ensureProgressState();
+            const step = isCleienArcaneDouble(meta) ? 2 : 1;
+            const cap = computeProgressCap(meta.score);
+            const res = tickSkillProgress(pObj[meta.name], meta.score, step);
+            pObj[meta.name] = { ticks: res.ticks, linkedXp: res.linkedXp };
+            updateCharacterCalculations();
+            flushSync();
+            if (res.capped && res.gained === 0) showToast(meta.name + ' : plafond ' + cap + ' XP liés atteint (aucune conversion).');
+            else if (res.gained > 0) showToast(meta.name + ' : piste pleine (+' + res.gained + ' XP lié) !');
+        });
+    }
+    if (progUntickBtn) {
+        progUntickBtn.addEventListener('click', () => {
+            if (!progSkillSel || !progSkillSel.value) return;
+            const pObj = ensureProgressState();
+            const cur = pObj[progSkillSel.value] || { ticks: 0, linkedXp: 0 };
+            if ((cur.ticks || 0) > 0) cur.ticks--;
+            else if ((cur.linkedXp || 0) > 0) cur.linkedXp--;
+            if (!cur.ticks && !cur.linkedXp) delete pObj[progSkillSel.value];
+            else pObj[progSkillSel.value] = cur;
+            updateCharacterCalculations();
+            flushSync();
+        });
+    }
+    if (progAddLinkedBtn) {
+        progAddLinkedBtn.addEventListener('click', () => {
+            if (!progSkillSel || !progSkillSel.value) return;
+            const eff = currentEffSnapshot();
+            const meta = getAllSkillsMeta(eff).find(m => m.name === progSkillSel.value);
+            if (!meta) return;
+            const cap = computeProgressCap(meta.score);
+            const pObj = ensureProgressState();
+            const cur = pObj[meta.name] || { ticks: 0, linkedXp: 0 };
+            if ((cur.linkedXp || 0) >= cap) {
+                showToast(meta.name + ' : plafond de réserve atteint (' + cap + ' XP liés, Livre I §5.2).');
+                return;
+            }
+            cur.linkedXp = (cur.linkedXp || 0) + 1;
+            if (cur.linkedXp >= cap) cur.ticks = 0;
+            pObj[meta.name] = cur;
+            updateCharacterCalculations();
+            flushSync();
+        });
+    }
+    if (xpBuyTypeSel) {
+        xpBuyTypeSel.addEventListener('change', () => {
+            refreshBuyTargetOptions(currentEffSnapshot(), getSkillLevels());
+            refreshBuyPreviewOnly();
+        });
+    }
+    if (xpBuyTargetSel) xpBuyTargetSel.addEventListener('change', refreshBuyPreviewOnly);
+    if (xpBuyPowerCost) xpBuyPowerCost.addEventListener('input', refreshBuyPreviewOnly);
+    if (xpBuyNote) xpBuyNote.addEventListener('input', refreshBuyPreviewOnly);
+    if (xpBuyBtn) {
+        xpBuyBtn.addEventListener('click', () => {
+            const eff = currentEffSnapshot();
+            const skillLvls = getSkillLevels();
+            const ctx = computePurchaseContext(eff, skillLvls);
+            if (ctx.blockMsg) { showToast(ctx.blockMsg); return; }
+            if (!ctx.plan.ok) { showToast('XP insuffisant pour cet achat.'); return; }
+            applyXpPurchasePlan(ensureProgressState(), ensureXpState(), ctx.plan, ctx.label);
+            if (ctx.type === 'attr' && attrInputs[ctx.target]) {
+                if (sheetMode !== 'evolution') setSheetMode('evolution', { silent: true });
+                attrInputs[ctx.target].value = Math.min(10, (parseInt(attrInputs[ctx.target].value, 10) || 1) + 1);
+            } else if (ctx.type === 'training') {
+                const m = ctx.byName.get(ctx.target);
+                if (m) {
+                    if (sheetMode !== 'evolution') setSheetMode('evolution', { silent: true });
+                    const lvl = skillLvls[m.name] || 0;
+                    const nextBox = document.getElementById(m.idBase + '-' + (lvl + 1));
+                    if (nextBox) nextBox.checked = true;
+                }
+            }
+            if (xpBuyNote) xpBuyNote.value = '';
+            updateCharacterCalculations();
+            flushSync();
+            showToast('Achat appliqué : ' + ctx.label);
+        });
+    }
+    if (xpLogClearBtn) {
+        xpLogClearBtn.addEventListener('click', () => {
+            const xp = ensureXpState();
+            xp.log = [];
+            updateCharacterCalculations();
+            flushSync();
+        });
+    }
+
+    // ---- ÉQUIPEMENT, ARMURES, ENCOMBREMENT & KITS E0–E5 (PJ-018, PJ-019, PJ-020) ----
+    const equipProtBadge = document.getElementById('csEquipProtBadge');
+    const equipEncBadge = document.getElementById('csEquipEncBadge');
+    const equipWeightBadge = document.getElementById('csEquipWeightBadge');
+    const equipKitEpoqueSel = document.getElementById('csEquipKitEpoque');
+    const equipKitApplyBtn = document.getElementById('csEquipKitApply');
+    const equipKitPreview = document.getElementById('csEquipKitPreview');
+    const equipCatSel = document.getElementById('csEquipCatFilter');
+    const equipSearchInp = document.getElementById('csEquipSearch');
+    const equipSelect = document.getElementById('csEquipSelect');
+    const equipAddBtn = document.getElementById('csEquipAdd');
+    const equipPreviewEl = document.getElementById('csEquipPreview');
+    const equipListEl = document.getElementById('csEquipList');
+    const vitalArmorEl = document.getElementById('vitalArmor');
+
+    function ensureEquipState() {
+        if (!sheetExtras.equipment || typeof sheetExtras.equipment !== 'object') {
+            sheetExtras.equipment = { items: [] };
+        }
+        if (!Array.isArray(sheetExtras.equipment.items)) sheetExtras.equipment.items = [];
+        return sheetExtras.equipment;
+    }
+    function getObjectsCatalog() {
+        const list = CodexData.obj && CodexData.obj.objets;
+        return Array.isArray(list) ? list : [];
+    }
+    function getObjectsCategories() {
+        const list = CodexData.obj && CodexData.obj.categories;
+        return Array.isArray(list) ? list : [];
+    }
+    function getObjectsKits() {
+        const list = CodexData.obj && CodexData.obj.presets_kit;
+        return Array.isArray(list) ? list : [];
+    }
+    function populateEquipCategoryFilter() {
+        if (!equipCatSel || equipCatSel.options.length > 1) return;
+        getObjectsCategories().forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = `${c.code} · ${c.nom}`;
+            equipCatSel.appendChild(opt);
+        });
+    }
+    function updateEquipKitPreview() {
+        if (!equipKitPreview || !equipKitEpoqueSel) return;
+        const kits = getObjectsKits();
+        if (!kits.length) {
+            equipKitPreview.textContent = 'Catalogue Appendice C indisponible hors serveur (data/appendice_objets.json non chargé).';
+            return;
+        }
+        const ep = equipKitEpoqueSel.value || 'E2';
+        const kit = kits.find(k => k.epoque === ep);
+        equipKitPreview.textContent = kit ? `${kit.nom} — ${kit.desc}` : '';
+    }
+    function updateEquipSelectPreview() {
+        if (!equipPreviewEl || !equipSelect) return;
+        const catalog = getObjectsCatalog();
+        if (!catalog.length) {
+            equipPreviewEl.textContent = 'Catalogue des 140 objets indisponible hors serveur (data/appendice_objets.json non chargé).';
+            return;
+        }
+        const obj = catalog.find(o => o.id === equipSelect.value);
+        if (!obj) {
+            equipPreviewEl.textContent = 'Aucun objet trouvé pour ce filtre.';
+            return;
+        }
+        const specs = [obj.epoque_label || ''];
+        if (obj.dlph) specs.push(obj.dlph);
+        if (obj.protection) specs.push('Prot ' + obj.protection);
+        if (obj.encombrement_pa) specs.push('Enc +' + obj.encombrement_pa + ' PA');
+        if (obj.bonus_parade) specs.push('Parade +' + obj.bonus_parade);
+        if (obj.absorption) specs.push('Champ ' + obj.absorption);
+        if (obj.prix_label) specs.push(obj.prix_label);
+        equipPreviewEl.textContent = `[${specs.filter(Boolean).join(' · ')}] ${obj.resume || ''}`;
+    }
+    function refreshEquipCatalog() {
+        if (!equipSelect) return;
+        populateEquipCategoryFilter();
+        const catalog = getObjectsCatalog();
+        const catFilter = equipCatSel ? equipCatSel.value : '';
+        const q = equipSearchInp ? equipSearchInp.value.trim().toLowerCase() : '';
+        const prev = equipSelect.value;
+        const filtered = catalog.filter(o => {
+            if (catFilter && o.categorie !== catFilter) return false;
+            if (q) {
+                const hay = (o.nom + ' ' + (o.sous_categorie || '') + ' ' + (o.dlph || '') + ' ' + (o.resume || '') + ' ' + (o.epoque_label || '')).toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
+            return true;
+        });
+        equipSelect.innerHTML = '';
+        filtered.forEach(o => {
+            const opt = document.createElement('option');
+            opt.value = o.id;
+            const tag = o.protection ? `Prot ${o.protection}` : (o.degats_texte || o.poids_label || o.epoque_label || '');
+            opt.textContent = `${o.nom}${tag ? ' (' + tag + ')' : ''}`;
+            equipSelect.appendChild(opt);
+        });
+        if (prev && filtered.some(o => o.id === prev)) equipSelect.value = prev;
+        if (equipAddBtn) equipAddBtn.disabled = !equipSelect.value;
+        updateEquipSelectPreview();
+        updateEquipKitPreview();
+    }
+    function refreshFicheEquipment(race, giftIdx) {
+        refreshEquipCatalog();
+        const eq = ensureEquipState();
+        const catalog = getObjectsCatalog();
+        const byId = new Map(catalog.map(o => [o.id, o]));
+        const m = computeEquipmentMetrics(eq.items, byId, { race, gift: giftIdx });
+
+        const protParts = ['Prot ' + m.armorProtection];
+        if (m.naturalArmorSlashPierce > 0) protParts.push('+' + m.naturalArmorSlashPierce + ' nat.');
+        if (m.shieldParade > 0) protParts.push('Par +' + m.shieldParade);
+        if (m.totalAbsorption > 0) protParts.push('Abs ' + m.totalAbsorption);
+
+        if (equipProtBadge) equipProtBadge.textContent = protParts.join(' · ');
+        if (equipEncBadge) {
+            equipEncBadge.textContent = 'Encombrement +' + m.encumbrancePa + ' PA' + (m.encReductionApplied ? ' (−1 Mikyai)' : '');
+            equipEncBadge.className = 'pill-badge ' + (m.encumbrancePa > 0 ? 'ruby' : 'cyan');
+        }
+        if (equipWeightBadge) equipWeightBadge.textContent = `${m.totalWeight} L · ${m.totalValueCe.toLocaleString('fr-FR')} CE`;
+        if (vitalArmorEl) {
+            vitalArmorEl.textContent = `Prot ${m.armorProtection} · +${m.encumbrancePa} PA`;
+            const tips = [
+                'Armure : ' + (m.armorName ? `${m.armorName} (Prot ${m.armorProtection}${m.selfForgedApplied ? ', +1 Maître-Fondeur' : ''})` : 'Aucune'),
+                'Bouclier : ' + (m.shieldName ? `${m.shieldName} (+${m.shieldParade} parade)` : 'Aucun'),
+                'Champ / Absorption : ' + m.totalAbsorption,
+                'Armure naturelle Mikyai (tranch./perf.) : +' + m.naturalArmorSlashPierce,
+                `Encombrement brut +${m.rawEncumbrancePa} PA → net +${m.encumbrancePa} PA${m.encReductionApplied ? ' (Technicien-Guerrier −1)' : ''}`,
+                `Poids total : ${m.totalWeight} L · Valeur : ${m.totalValueCe.toLocaleString('fr-FR')} CE`
+            ];
+            vitalArmorEl.title = tips.join(' | ');
+        }
+
+        if (!equipListEl) return m;
+        equipListEl.innerHTML = '';
+        if (!eq.items.length) {
+            const li = document.createElement('li');
+            li.innerHTML = '<em>Aucun équipement — applique un Kit de départ ou ajoute des objets ci-dessus.</em>';
+            equipListEl.appendChild(li);
+            return m;
+        }
+        const isDerekSmith = (race === 'derek' && giftIdx === 2);
+        eq.items.forEach((it, idx) => {
+            const obj = byId.get(it.id);
+            const li = document.createElement('li');
+            li.style.display = 'flex';
+            li.style.justifyContent = 'space-between';
+            li.style.alignItems = 'center';
+            li.style.gap = '8px';
+            li.style.flexWrap = 'wrap';
+            if (!it.equipped) li.style.opacity = '0.72';
+
+            const left = document.createElement('div');
+            left.style.display = 'flex';
+            left.style.alignItems = 'center';
+            left.style.gap = '6px';
+            left.style.flexWrap = 'wrap';
+
+            const eqChk = document.createElement('input');
+            eqChk.type = 'checkbox';
+            eqChk.checked = !!it.equipped;
+            eqChk.title = 'Équipé / porté en main';
+            eqChk.addEventListener('change', () => {
+                const cur = ensureEquipState();
+                const targetItem = cur.items[idx];
+                if (!targetItem) return;
+                targetItem.equipped = eqChk.checked;
+                if (eqChk.checked && obj && obj.emplacement === 'armure') {
+                    // 1 seule armure corporelle portée à la fois (Livre VIII §32.1).
+                    cur.items.forEach((other, j) => {
+                        if (j === idx || !other.equipped) return;
+                        const oObj = byId.get(other.id);
+                        if (oObj && oObj.emplacement === 'armure') other.equipped = false;
+                    });
+                }
+                updateCharacterCalculations();
+                flushSync();
+            });
+            left.appendChild(eqChk);
+
+            const b = document.createElement('strong');
+            b.textContent = (obj ? obj.nom : it.id) + (it.qty > 1 ? ' ×' + it.qty : '');
+            left.appendChild(b);
+
+            if (obj) {
+                const details = [];
+                if (obj.dlph) details.push(obj.dlph);
+                if (obj.protection) details.push('Prot ' + (obj.protection + (isDerekSmith && it.equipped && it.selfForged ? 1 : 0)));
+                if (obj.encombrement_pa) details.push('Enc +' + obj.encombrement_pa + ' PA');
+                if (obj.bonus_parade) details.push('Par +' + obj.bonus_parade);
+                if (obj.absorption) details.push('Abs ' + obj.absorption);
+                if (obj.poids_label) details.push(obj.poids_label);
+                if (details.length) left.appendChild(document.createTextNode(' — ' + details.join(' · ')));
+            }
+
+            if (isDerekSmith && obj && obj.emplacement === 'armure' && it.equipped) {
+                const sfLabel = document.createElement('label');
+                sfLabel.style.cssText = 'display:inline-flex;align-items:center;gap:3px;font-size:0.74rem;color:var(--temporal-amber);cursor:pointer;';
+                const sfChk = document.createElement('input');
+                sfChk.type = 'checkbox';
+                sfChk.checked = !!it.selfForged;
+                sfChk.addEventListener('change', () => {
+                    it.selfForged = sfChk.checked;
+                    updateCharacterCalculations();
+                    flushSync();
+                });
+                sfLabel.appendChild(sfChk);
+                sfLabel.appendChild(document.createTextNode('Forgée par soi (+1 Prot)'));
+                left.appendChild(sfLabel);
+            }
+
+            const btns = document.createElement('div');
+            btns.style.display = 'inline-flex';
+            btns.style.gap = '4px';
+            const mkSmallBtn = (txt, title, fn) => {
+                const bt = document.createElement('button');
+                bt.type = 'button';
+                bt.className = 'tool-btn secondary';
+                bt.style.cssText = 'padding:2px 8px;font-size:0.74rem;';
+                bt.textContent = txt;
+                bt.title = title;
+                bt.addEventListener('click', fn);
+                btns.appendChild(bt);
+            };
+            mkSmallBtn('−', 'Réduire la quantité', () => {
+                const cur = ensureEquipState();
+                if (it.qty > 1) it.qty--;
+                else cur.items.splice(idx, 1);
+                updateCharacterCalculations();
+                flushSync();
+            });
+            mkSmallBtn('+', 'Augmenter la quantité', () => {
+                it.qty = (it.qty || 1) + 1;
+                updateCharacterCalculations();
+                flushSync();
+            });
+            mkSmallBtn('×', 'Retirer cet objet', () => {
+                ensureEquipState().items.splice(idx, 1);
+                updateCharacterCalculations();
+                flushSync();
+            });
+
+            li.appendChild(left);
+            li.appendChild(btns);
+            equipListEl.appendChild(li);
+        });
+        return m;
+    }
+
+    if (equipCatSel) equipCatSel.addEventListener('change', refreshEquipCatalog);
+    if (equipSearchInp) equipSearchInp.addEventListener('input', refreshEquipCatalog);
+    if (equipSelect) equipSelect.addEventListener('change', updateEquipSelectPreview);
+    if (equipKitEpoqueSel) equipKitEpoqueSel.addEventListener('change', updateEquipKitPreview);
+
+    if (equipAddBtn) {
+        equipAddBtn.addEventListener('click', () => {
+            const id = equipSelect ? equipSelect.value : '';
+            if (!id) return;
+            const catalog = getObjectsCatalog();
+            const obj = catalog.find(o => o.id === id);
+            if (!obj) return;
+            const eq = ensureEquipState();
+            const existing = eq.items.find(x => x.id === id);
+            if (existing) {
+                existing.qty = (existing.qty || 1) + 1;
+            } else {
+                const byId = new Map(catalog.map(o => [o.id, o]));
+                const hasArmor = eq.items.some(x => x.equipped && byId.get(x.id) && byId.get(x.id).emplacement === 'armure');
+                const autoEquip = WEAPON_CATS.has(obj.categorie) || (obj.emplacement === 'armure' && !hasArmor) || obj.emplacement === 'bouclier' || obj.emplacement === 'champ';
+                eq.items.push({ id, qty: 1, equipped: autoEquip, selfForged: false });
+            }
+            updateCharacterCalculations();
+            flushSync();
+            showToast('Objet ajouté : ' + obj.nom);
+        });
+    }
+    if (equipKitApplyBtn) {
+        equipKitApplyBtn.addEventListener('click', () => {
+            const kits = getObjectsKits();
+            const ep = equipKitEpoqueSel ? equipKitEpoqueSel.value : 'E2';
+            const kit = kits.find(k => k.epoque === ep);
+            if (!kit) { showToast('Kit introuvable pour ' + ep + '.'); return; }
+            const eq = ensureEquipState();
+            if (eq.items.length > 0 && !confirm('Remplacer l’équipement actuel par « ' + kit.nom + ' » ?')) {
+                return;
+            }
+            eq.items = buildKitItems(kit);
+            updateCharacterCalculations();
+            flushSync();
+            showToast('Kit appliqué : ' + kit.nom);
+        });
+    }
+
+    // ---- Mode « Jeu en cours » & Combat Live (Livre I §4 · Livre VI §23-24) ----
+    const liveJumpBtn = document.getElementById('csBtnLiveJump');
+    const liveBoxEl = document.getElementById('csLiveBox');
+    const liveHealthBadgeEl = document.getElementById('csLiveHealthBadge');
+    const liveStartTurnBtn = document.getElementById('csLiveStartTurnBtn');
+    const liveResetCombatBtn = document.getElementById('csLiveResetCombatBtn');
+    const livePaSubBtn = document.getElementById('csLivePaSub');
+    const livePaValEl = document.getElementById('csLivePaVal');
+    const livePaAddBtn = document.getElementById('csLivePaAdd');
+    const liveFreeReactChk = document.getElementById('csLiveFreeReact');
+    const livePeSubBtn = document.getElementById('csLivePeSub');
+    const livePeValEl = document.getElementById('csLivePeVal');
+    const livePeAddBtn = document.getElementById('csLivePeAdd');
+    const liveBreathBtn = document.getElementById('csLiveBreathBtn');
+    const liveMirSubBtn = document.getElementById('csLiveMirSub');
+    const liveMirValEl = document.getElementById('csLiveMirVal');
+    const liveMirAddBtn = document.getElementById('csLiveMirAdd');
+    const liveAbsSubBtn = document.getElementById('csLiveAbsSub');
+    const liveAbsValEl = document.getElementById('csLiveAbsVal');
+    const liveAbsAddBtn = document.getElementById('csLiveAbsAdd');
+    const liveAbsResetBtn = document.getElementById('csLiveAbsReset');
+    const liveZonesGridEl = document.getElementById('csLiveZonesGrid');
+    const liveDamageSummaryEl = document.getElementById('csLiveDamageSummary');
+    const liveHealAllBtn = document.getElementById('csLiveHealAllBtn');
+    const liveDotsBarEl = document.getElementById('csLiveDotsBar');
+    const liveStatusSelectEl = document.getElementById('csLiveStatusSelect');
+    const liveStatusAddBtn = document.getElementById('csLiveStatusAdd');
+    const liveStatusPillsEl = document.getElementById('csLiveStatusPills');
+    const liveTurnLogEl = document.getElementById('csLiveTurnLog');
+
+    let lastLiveMetrics = { paBase: 7, capBase: 8, maxBase: 20, essBase: 4, mirBase: 1, absMax: 0, race: 'humain', giftIdx: 0 };
+
+    function ensureLiveState(metrics) {
+        const m = metrics || lastLiveMetrics;
+        if (!sheetExtras.live || typeof sheetExtras.live !== 'object' || Array.isArray(sheetExtras.live)) {
+            sheetExtras.live = defaultLiveState(m.paBase, m.mirBase, m.absMax);
+        } else {
+            sheetExtras.live = cloneLiveState(sheetExtras.live);
+        }
+        return sheetExtras.live;
+    }
+
+    function populateLiveStatusSelect() {
+        if (!liveStatusSelectEl || liveStatusSelectEl.options.length > 0) return;
+        const addGroup = (label, items) => {
+            const og = document.createElement('optgroup');
+            og.label = label;
+            items.forEach(name => {
+                const opt = document.createElement('option');
+                opt.value = name;
+                opt.textContent = name;
+                og.appendChild(opt);
+            });
+            liveStatusSelectEl.appendChild(og);
+        };
+        addGroup('États préjudiciables (' + LIVE_STATUS_PREJUDICIAL.length + ')', LIVE_STATUS_PREJUDICIAL);
+        addGroup('États bénéfiques (' + LIVE_STATUS_BENEFICIAL.length + ')', LIVE_STATUS_BENEFICIAL);
+    }
+
+    function refreshFicheLive(metrics) {
+        if (metrics) lastLiveMetrics = { ...metrics };
+        const m = lastLiveMetrics;
+        populateLiveStatusSelect();
+        const live = ensureLiveState(m);
+        const ev = evaluateLiveBody(live.zones, m.capBase, m.maxBase, live.statuses);
+
+        if (liveHealthBadgeEl) {
+            liveHealthBadgeEl.textContent = 'État : ' + ev.healthLabel;
+            let cls = 'emerald';
+            if (ev.healthLabel === 'Hors combat' || ev.healthLabel === 'Critique') cls = 'ruby';
+            else if (ev.healthLabel === 'Blessé') cls = 'amber';
+            else if (ev.healthLabel === 'Égratigné') cls = 'cyan';
+            liveHealthBadgeEl.className = 'pill-badge ' + cls;
+        }
+        if (livePaValEl) livePaValEl.textContent = `${live.pa} / ${m.paBase}`;
+        if (liveFreeReactChk) liveFreeReactChk.checked = !!live.freeReaction;
+        if (livePeValEl) {
+            livePeValEl.textContent = `${live.pe} / ${m.essBase}`;
+            livePeValEl.style.color = live.pe > m.essBase ? 'var(--vital-ruby)' : '';
+        }
+        if (liveMirValEl) liveMirValEl.textContent = `${live.miracle} / ${m.mirBase}`;
+        if (liveAbsValEl) liveAbsValEl.textContent = `${live.absorption} / ${m.absMax}`;
+
+        if (liveDamageSummaryEl) {
+            const isVardienResilient = (m.race === 'vardien' && m.giftIdx === 3);
+            let txt = `Total : ${ev.total} / ${ev.lethal} MAX (CAP ${ev.cap})`;
+            if (ev.isLethal) {
+                txt = `⚠ SEUIL LÉTAL ! ` + txt;
+                if (isVardienResilient) {
+                    txt += ` — Don Vardien « Ne Lâche Rien » : 1×/session, reste conscient et agis 1 tour en Dernier Souffle si le coup ≤ CAP (${ev.cap})`;
+                }
+                liveDamageSummaryEl.style.color = 'var(--vital-ruby)';
+            } else {
+                liveDamageSummaryEl.style.color = ev.traumaZones.length > 0 ? 'var(--temporal-amber)' : 'var(--text-secondary)';
+            }
+            liveDamageSummaryEl.textContent = txt;
+        }
+
+        if (liveZonesGridEl) {
+            liveZonesGridEl.innerHTML = '';
+            const traumaById = new Map(ev.traumaZones.map(tz => [tz.id, tz]));
+            LIVE_BODY_ZONES.forEach(z => {
+                const dmg = live.zones[z.id] || 0;
+                const tz = traumaById.get(z.id);
+                const card = document.createElement('div');
+                card.style.cssText = 'padding:8px 10px;border-radius:6px;background:var(--bg-card, rgba(255,255,255,0.03));border:1px solid ' +
+                    (tz ? 'var(--vital-ruby, #ef4444)' : 'var(--border-subtle)') + ';';
+
+                const top = document.createElement('div');
+                top.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;';
+                const title = document.createElement('strong');
+                title.style.fontSize = '0.78rem';
+                title.textContent = z.label;
+                const ctrl = document.createElement('div');
+                ctrl.style.cssText = 'display:inline-flex;align-items:center;gap:4px;';
+                const bSub = document.createElement('button');
+                bSub.type = 'button';
+                bSub.className = 'tool-btn secondary';
+                bSub.style.cssText = 'padding:1px 7px;font-size:0.74rem;';
+                bSub.textContent = '−1';
+                bSub.addEventListener('click', () => {
+                    const cur = ensureLiveState();
+                    cur.zones[z.id] = Math.max(0, (cur.zones[z.id] || 0) - 1);
+                    refreshFicheLive();
+                    flushSync();
+                });
+                const valSpan = document.createElement('span');
+                valSpan.style.cssText = 'font-family:var(--font-mono);font-size:0.78rem;font-weight:700;min-width:42px;text-align:center;';
+                valSpan.textContent = `${dmg} / ${ev.cap}`;
+                if (tz) valSpan.style.color = 'var(--vital-ruby, #ef4444)';
+                const bAdd = document.createElement('button');
+                bAdd.type = 'button';
+                bAdd.className = 'tool-btn secondary';
+                bAdd.style.cssText = 'padding:1px 7px;font-size:0.74rem;';
+                bAdd.textContent = '+1';
+                bAdd.addEventListener('click', () => {
+                    const cur = ensureLiveState();
+                    cur.zones[z.id] = (cur.zones[z.id] || 0) + 1;
+                    refreshFicheLive();
+                    flushSync();
+                });
+                ctrl.appendChild(bSub);
+                ctrl.appendChild(valSpan);
+                ctrl.appendChild(bAdd);
+                top.appendChild(title);
+                top.appendChild(ctrl);
+                card.appendChild(top);
+
+                const sub = document.createElement('div');
+                sub.style.fontSize = '0.7rem';
+                if (tz) {
+                    sub.style.color = 'var(--vital-ruby, #ef4444)';
+                    sub.textContent = `⚠ CHOC diff ${tz.shockDiff} — ${tz.effect} (${tz.escalate})`;
+                } else {
+                    sub.style.color = 'var(--text-secondary)';
+                    sub.textContent = z.effect;
+                }
+                card.appendChild(sub);
+                liveZonesGridEl.appendChild(card);
+            });
+        }
+
+        if (liveDotsBarEl) {
+            liveDotsBarEl.innerHTML = '';
+            LIVE_STATUS_DOT.forEach(dotName => {
+                const v = Math.max(0, parseInt(live.dots[dotName], 10) || 0);
+                const box = document.createElement('div');
+                box.style.cssText = 'display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:0.74rem;border:1px solid ' +
+                    (v > 0 ? 'var(--vital-ruby, #ef4444)' : 'var(--border-subtle)') + ';background:var(--bg-card, rgba(255,255,255,0.03));';
+                const bSub = document.createElement('button');
+                bSub.type = 'button';
+                bSub.className = 'tool-btn secondary';
+                bSub.style.cssText = 'padding:0 5px;font-size:0.72rem;';
+                bSub.textContent = '−';
+                bSub.addEventListener('click', () => {
+                    const cur = ensureLiveState();
+                    const nv = Math.max(0, (cur.dots[dotName] || 0) - 1);
+                    if (nv > 0) cur.dots[dotName] = nv;
+                    else delete cur.dots[dotName];
+                    refreshFicheLive();
+                    flushSync();
+                });
+                const lbl = document.createElement('span');
+                lbl.textContent = `${dotName} : ${v}`;
+                if (v > 0) lbl.style.fontWeight = '700';
+                const bAdd = document.createElement('button');
+                bAdd.type = 'button';
+                bAdd.className = 'tool-btn secondary';
+                bAdd.style.cssText = 'padding:0 5px;font-size:0.72rem;';
+                bAdd.textContent = '+';
+                bAdd.addEventListener('click', () => {
+                    const cur = ensureLiveState();
+                    cur.dots[dotName] = (cur.dots[dotName] || 0) + 1;
+                    refreshFicheLive();
+                    flushSync();
+                });
+                box.appendChild(bSub);
+                box.appendChild(lbl);
+                box.appendChild(bAdd);
+                liveDotsBarEl.appendChild(box);
+            });
+        }
+
+        if (liveStatusPillsEl) {
+            liveStatusPillsEl.innerHTML = '';
+            if (!live.statuses.length) {
+                const em = document.createElement('em');
+                em.style.cssText = 'font-size:0.74rem;color:var(--text-secondary);';
+                em.textContent = 'Aucun état actif.';
+                liveStatusPillsEl.appendChild(em);
+            } else {
+                live.statuses.forEach(stName => {
+                    const isBenef = LIVE_STATUS_BENEFICIAL.includes(stName);
+                    const pill = document.createElement('span');
+                    pill.className = 'pill-badge ' + (isBenef ? 'emerald' : 'ruby');
+                    pill.style.cssText = 'display:inline-flex;align-items:center;gap:5px;font-size:0.74rem;';
+                    pill.appendChild(document.createTextNode(stName));
+                    const rm = document.createElement('button');
+                    rm.type = 'button';
+                    rm.textContent = '×';
+                    rm.title = 'Retirer cet état';
+                    rm.style.cssText = 'background:none;border:none;color:inherit;cursor:pointer;font-weight:700;padding:0 2px;';
+                    rm.addEventListener('click', () => {
+                        const cur = ensureLiveState();
+                        cur.statuses = cur.statuses.filter(s => s !== stName);
+                        refreshFicheLive();
+                        flushSync();
+                    });
+                    pill.appendChild(rm);
+                    liveStatusPillsEl.appendChild(pill);
+                });
+            }
+        }
+
+        if (liveTurnLogEl) {
+            if (!live.turnLog || !live.turnLog.length) {
+                liveTurnLogEl.textContent = '';
+            } else {
+                liveTurnLogEl.innerHTML = '<strong>Journal tour :</strong> ' + live.turnLog.slice(0, 4).map(l => {
+                    const span = document.createElement('span');
+                    span.textContent = l;
+                    return span.innerHTML;
+                }).join(' · ');
+            }
+        }
+    }
+
+    if (liveJumpBtn && liveBoxEl) {
+        liveJumpBtn.addEventListener('click', () => {
+            liveBoxEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
+    if (livePaSubBtn) livePaSubBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.pa = Math.max(0, cur.pa - 1);
+        refreshFicheLive();
+        flushSync();
+    });
+    if (livePaAddBtn) livePaAddBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.pa = cur.pa + 1;
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveFreeReactChk) liveFreeReactChk.addEventListener('change', () => {
+        ensureLiveState().freeReaction = !!liveFreeReactChk.checked;
+        refreshFicheLive();
+        flushSync();
+    });
+    if (livePeSubBtn) livePeSubBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.pe = Math.max(0, cur.pe - 1);
+        refreshFicheLive();
+        flushSync();
+    });
+    if (livePeAddBtn) livePeAddBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.pe += 1;
+        if (cur.pe > lastLiveMetrics.essBase) {
+            if (!cur.statuses.includes('À Terre')) cur.statuses.push('À Terre');
+            if (!cur.statuses.includes('Inconscient')) cur.statuses.push('Inconscient');
+            cur.turnLog = [`Essoufflement dépassé (${cur.pe}/${lastLiveMetrics.essBase} PE) : À Terre & Inconscient`].concat(cur.turnLog).slice(0, 8);
+            showToast(`⚠ Essoufflement dépassé (> ${lastLiveMetrics.essBase} PE, Livre I §4.2) : À Terre & Inconscient appliqués !`);
+        }
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveBreathBtn) liveBreathBtn.addEventListener('click', () => {
+        const res = takeLiveBreath(ensureLiveState());
+        if (!res.ok) { showToast(res.reason); return; }
+        sheetExtras.live = res.live;
+        refreshFicheLive();
+        flushSync();
+        showToast('Reprise de souffle : −1 PA → −1 PE (Livre I §4.2)');
+    });
+    if (liveMirSubBtn) liveMirSubBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.miracle = Math.max(0, cur.miracle - 1);
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveMirAddBtn) liveMirAddBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.miracle += 1;
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveAbsSubBtn) liveAbsSubBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.absorption = Math.max(0, cur.absorption - 1);
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveAbsAddBtn) liveAbsAddBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.absorption += 1;
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveAbsResetBtn) liveAbsResetBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        cur.absorption = lastLiveMetrics.absMax;
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveHealAllBtn) liveHealAllBtn.addEventListener('click', () => {
+        const cur = ensureLiveState();
+        for (const z of LIVE_BODY_ZONES) cur.zones[z.id] = 0;
+        cur.turnLog = ['Soin complet des 6 zones'].concat(cur.turnLog).slice(0, 8);
+        refreshFicheLive();
+        flushSync();
+        showToast('Toutes les zones de blessure ont été soignées.');
+    });
+    if (liveStatusAddBtn && liveStatusSelectEl) liveStatusAddBtn.addEventListener('click', () => {
+        const val = liveStatusSelectEl.value;
+        if (!val) return;
+        const cur = ensureLiveState();
+        if (!cur.statuses.includes(val)) cur.statuses.push(val);
+        refreshFicheLive();
+        flushSync();
+    });
+    if (liveStartTurnBtn) liveStartTurnBtn.addEventListener('click', () => {
+        const res = tickLiveTurnStart(ensureLiveState(), lastLiveMetrics);
+        sheetExtras.live = res.live;
+        refreshFicheLive();
+        flushSync();
+        if (res.dotDamage > 0) {
+            showToast(`Début de tour : +${res.dotDamage} dmg DOT sur le Torse, PA = ${res.paRestored}.`);
+        } else {
+            showToast(`Nouveau tour : PA rechargés à ${res.paRestored}.`);
+        }
+    });
+    if (liveResetCombatBtn) liveResetCombatBtn.addEventListener('click', () => {
+        sheetExtras.live = defaultLiveState(lastLiveMetrics.paBase, lastLiveMetrics.mirBase, lastLiveMetrics.absMax);
+        refreshFicheLive();
+        flushSync();
+        showToast('Scène réinitialisée (PA, Essoufflement, Absorption, Zones et États).');
+    });
+
     // Listes croisées : le majeur n'apparaît pas dans la droplist mineur et inversement.
     function rebuildPillarSelect(sel, excludeVal) {
         if (!sel) return;
@@ -1602,7 +3958,22 @@ function initCharacterSheet() {
             const prev = selectEl.dataset.prev;
             const cur = selectEl.value;
             if (prev && prev !== cur && attrInputs[prev] && attrInputs[cur]) {
-                attrInputs[prev].value = attrInputs[cur].value;
+                const curVal = parseInt(attrInputs[cur].value, 10) || 0;
+                if (cur === 'mag' && prev !== 'mag' && curVal === 0) {
+                    attrInputs[prev].value = 1;
+                    const majNow = pillarMajorSelect ? pillarMajorSelect.value : null;
+                    const minNow = pillarMinorSelect ? pillarMinorSelect.value : null;
+                    const candidates = CORE8
+                        .filter(k => k !== majNow && k !== minNow && k !== prev && attrInputs[k])
+                        .map(k => ({ k, v: parseInt(attrInputs[k].value, 10) || 0 }))
+                        .filter(x => x.v > 1)
+                        .sort((a, b) => b.v - a.v);
+                    if (candidates.length) {
+                        attrInputs[candidates[0].k].value = candidates[0].v - 1;
+                    }
+                } else {
+                    attrInputs[prev].value = attrInputs[cur].value;
+                }
             }
             refreshPillarOptions();
             syncPillarPrev();
@@ -1643,6 +4014,10 @@ function initCharacterSheet() {
 
     function stepBlockReason(input, step) {
         const key = Object.keys(attrInputs).find(k => attrInputs[k] === input);
+        if (sheetMode === 'evolution') {
+            if (step > 0) return 'Plafond absolu : 10 (Livre I §5.3).';
+            return key === 'mag' ? 'Minimum 0.' : 'Minimum 1.';
+        }
         const profile = profileSelect ? profileSelect.value : 'hero';
         const maj = pillarMajorSelect ? pillarMajorSelect.value : null;
         const min = pillarMinorSelect ? pillarMinorSelect.value : null;
@@ -1660,7 +4035,7 @@ function initCharacterSheet() {
     // est bloqué avec la même bulle d'avertissement (retire 1 pt ailleurs).
     // Magie incluse dans le budget unique (0 possible).
     function budgetBlockReason(key, step) {
-        if (step <= 0 || !key) return null;
+        if (sheetMode === 'evolution' || step <= 0 || !key) return null;
         const profile = profileSelect ? profileSelect.value : 'hero';
         const valOf = (k) => parseInt(attrInputs[k] ? attrInputs[k].value : '0') || 0;
         if (profile === 'sbire') {
@@ -1751,14 +4126,7 @@ function initCharacterSheet() {
         });
     })();
 
-    // Cran de base depuis un score (Livre II §6.1) : 1-2 +0, 3-4 +1, 5-6 +2, 7-8 +3, 9-10 +4.
-    function baseCrans(score) {
-        if (score >= 9) return 4;
-        if (score >= 7) return 3;
-        if (score >= 5) return 2;
-        if (score >= 3) return 1;
-        return 0;
-    }
+    // baseCrans défini au niveau module (CodexSheetCore).
 
     // Skill checkboxes (plafond = Bagage de création, Livre I Étape 6) : une case
     // cochée au-delà du quota est refusée avec la bulle d'avertissement.
@@ -1788,24 +4156,26 @@ function initCharacterSheet() {
                     }
                 }
             }
-            const giftIdxNow = giftSelect ? (parseInt(giftSelect.value) || 0) : 0;
-            const raceNow = currentRace();
-            const mechNow = giftMechanics(raceNow, giftIdxNow);
-            const bagageMax = computeBagage(raceNow, giftIdxNow);
-            if (cb.checked && document.querySelectorAll('.skill-check:checked').length > bagageMax) {
-                cb.checked = false;
-                const n = document.querySelectorAll('.skill-check:checked').length;
-                showStepBlockTip(cb, 'Bagage de création plein : ' + n + '/' + bagageMax + ' (fixé à la création, jamais farmable en jeu). Décoche 1 case ailleurs pour en cocher ici.');
-                updateSkillsLimit(bagageMax);
-                return;
-            }
-            if (cb.checked && cb.hasAttribute('data-arcane') && mechNow.bagage > 0) {
-                const arcaneChecked = document.querySelectorAll('.skill-check[data-arcane]:checked').length;
-                if (arcaneChecked > bagageMax - mechNow.bagage) {
+            if (sheetMode === 'creation') {
+                const giftIdxNow = giftSelect ? (parseInt(giftSelect.value) || 0) : 0;
+                const raceNow = currentRace();
+                const mechNow = giftMechanics(raceNow, giftIdxNow);
+                const bagageMax = computeBagage(raceNow, giftIdxNow);
+                if (cb.checked && document.querySelectorAll('.skill-check:checked').length > bagageMax) {
                     cb.checked = false;
-                    showStepBlockTip(cb, 'Le +1 Bagage du don Humain Touche-à-tout doit être placé sur une compétence non-magique (Livre I §2.2).');
+                    const n = document.querySelectorAll('.skill-check:checked').length;
+                    showStepBlockTip(cb, 'Bagage de création plein : ' + n + '/' + bagageMax + ' (fixé à la création, jamais farmable en jeu). Décoche 1 case ailleurs pour en cocher ici.');
                     updateSkillsLimit(bagageMax);
                     return;
+                }
+                if (cb.checked && cb.hasAttribute('data-arcane') && mechNow.bagage > 0) {
+                    const arcaneChecked = document.querySelectorAll('.skill-check[data-arcane]:checked').length;
+                    if (arcaneChecked > bagageMax - mechNow.bagage) {
+                        cb.checked = false;
+                        showStepBlockTip(cb, 'Le +1 Bagage du don Humain Touche-à-tout doit être placé sur une compétence non-magique (Livre I §2.2).');
+                        updateSkillsLimit(bagageMax);
+                        return;
+                    }
                 }
             }
             updateCharacterCalculations();
@@ -1872,6 +4242,7 @@ function initCharacterSheet() {
     if (enfanceEpoqueSelect) {
         enfanceEpoqueSelect.addEventListener('change', () => {
             rebuildEnfanceOptions(true);
+            if (equipKitEpoqueSel && !ensureEquipState().items.length) equipKitEpoqueSel.value = enfanceEpoqueSelect.value;
             updateCharacterCalculations();
             flushSync();
         });
@@ -1881,6 +4252,10 @@ function initCharacterSheet() {
         if (!metierSelect) return;
         const prev = preserveVal ? (metierSelect.value || '1') : null;
         metierSelect.innerHTML = '';
+        const none = document.createElement('option');
+        none.value = '0';
+        none.textContent = 'Aucun (optionnel)';
+        metierSelect.appendChild(none);
         currentMetiers().forEach((m, i) => {
             const opt = document.createElement('option');
             opt.value = String(i + 1);
@@ -1889,6 +4264,8 @@ function initCharacterSheet() {
         });
         if (prev && metierSelect.querySelector('option[value="' + prev + '"]')) {
             metierSelect.value = prev;
+        } else {
+            metierSelect.value = '1';
         }
         renderDescDropdowns();
     }
@@ -1937,7 +4314,8 @@ function initCharacterSheet() {
 
     function collectSheetData() {
         const data = {
-            v: 2,
+            v: 3,
+            mode: sheetMode,
             name: nameInput.value,
             age: ageInput ? ageInput.value : '',
             sexe: sexeSelect ? sexeSelect.value : '',
@@ -1962,12 +4340,25 @@ function initCharacterSheet() {
             data.attributes[k] = el.value;
         }
         data.skills = Array.from(document.querySelectorAll('.skill-check:checked')).map(cb => cb.id);
+        for (const ek of SHEET_V3_EXTRAS) {
+            if (sheetExtras[ek] && typeof sheetExtras[ek] === 'object') {
+                data[ek] = JSON.parse(JSON.stringify(sheetExtras[ek]));
+            }
+        }
         return data;
     }
 
     // opts.preserveFocused : ne jamais écraser le champ en cours d'édition
     // (voies distantes uniquement). La frappe locale gagne toujours.
-    function applySheetData(data, opts) {
+    function applySheetData(rawData, opts) {
+        const data = migrateSheetData(rawData);
+        sheetExtras = {};
+        for (const ek of SHEET_V3_EXTRAS) {
+            if (data[ek] && typeof data[ek] === 'object') {
+                sheetExtras[ek] = JSON.parse(JSON.stringify(data[ek]));
+            }
+        }
+        setSheetMode(data.mode, { silent: true });
         const focused = (opts && opts.preserveFocused) ? document.activeElement : null;
         function setVal(el, v) { if (el && el !== focused) el.value = v; }
         if (data.name !== undefined) setVal(nameInput, data.name);
@@ -2009,9 +4400,9 @@ function initCharacterSheet() {
                 rebuildMetierOptions(false);
             }
         }
-        if (data.metier) {
+        if (data.metier === 0 || data.metier) {
             const mn = parseInt(data.metier, 10);
-            setVal(metierSelect, (!isNaN(mn) && mn >= 1 && mn <= 8) ? String(mn) : '1');
+            setVal(metierSelect, (!isNaN(mn) && mn >= 0 && mn <= 8) ? String(mn) : '1');
         }
         if (data.evenement === 0 || data.evenement) setVal(evenementSelect, String(data.evenement));
         if (pureHistoryRollCheck && pureHistoryRollCheck !== focused) pureHistoryRollCheck.checked = !!data.pureHistoryRoll;
@@ -2033,29 +4424,93 @@ function initCharacterSheet() {
         const d = collectSheetData();
         const rdata = RACE_DATA[d.race];
         const skillLevels = getSkillLevels();
+        const extSummary = {};
+        for (const k of Object.keys(d.attributes)) extSummary[k] = +d.attributes[k] || 0;
         const trainedSkills = Object.entries(skillLevels).map(([name, lvl]) => {
             const info = skillBaseInfo(name);
-            const ext = {};
-            for (const k of Object.keys(d.attributes)) ext[k] = +d.attributes[k] || 0;
+            const ext = { ...extSummary };
             ext.vision = +d.vision || 3;
             ext.ouie = +d.ouie || 3;
             if (info.arcane && ext.mag <= 0) return `${name} +${lvl} (verrouillée : MAG 0)`;
             let score = skillBaseScore(info.attrs, ext);
             if (info.mag && ext.mag > 0) score = Math.max(score, ext.mag);
-            return `${name} +${lvl} (${stepDie(dieForValue(score), lvl)}, effort max +${1 + lvl})`;
+            const rangeSuffix = (info.arcane && ext.mag > 0) ? `, portée ${computeSpellRange(ext.mag, lvl)} c.` : '';
+            return `${name} +${lvl} (${stepDie(dieForValue(score), lvl)}, effort max +${1 + lvl}${rangeSuffix})`;
         }).join(', ') || 'Aucune';
+        const martialSpecsSummary = getMartialSpecsList();
+        const martialByNom = new Map(getMartialCatalog().map(s => [s.nom, s]));
+        const martialSpecLines = [];
+        if (martialSpecsSummary.length) {
+            martialSpecLines.push('-- SPÉCIALISATIONS MARTIALES & PROFANES (Livre III §14) --');
+            martialSpecsSummary.forEach(nom => {
+                const sp = martialByNom.get(nom);
+                martialSpecLines.push(sp ? `- ${nom} (${normalizeMartialSkills(sp.source).join(' / ')}) : ${sp.effets}` : `- ${nom}`);
+            });
+        }
+        const spellsSummary = getSheetSpells();
+        const arcaneSpecsSummary = getArcaneSpecsList();
+        const grimoireLines = [];
+        if (extSummary.mag > 0 || spellsSummary.length || arcaneSpecsSummary.length) {
+            grimoireLines.push('-- GRIMOIRE ARCANIQUE (Livre IV) --');
+            if (extSummary.mag > 0) {
+                grimoireLines.push(
+                    `Portée de base des sorts : Élémentale ${computeSpellRange(extSummary.mag, skillLevels['Magie Élémentale'] || 0)} c. | ` +
+                    `Primale ${computeSpellRange(extSummary.mag, skillLevels['Magie Primale'] || 0)} c. | ` +
+                    `Esprit ${computeSpellRange(extSummary.mag, skillLevels["Magie de l'Esprit"] || 0)} c.`
+                );
+            }
+            grimoireLines.push('Sorts forgés : ' + (spellsSummary.length
+                ? spellsSummary.map(s => `${s.name} (${s.xp} XP / ${s.pa} PA, ${s.voie})`).join(' ; ')
+                : 'Aucun'));
+            grimoireLines.push('Spécialisations arcaniques : ' + (arcaneSpecsSummary.length ? arcaneSpecsSummary.join(', ') : 'Aucune'));
+        }
+        const xpSummary = ensureXpState();
+        const progSummary = ensureProgressState();
+        const progLines = Object.entries(progSummary)
+            .filter(([, st]) => st && ((st.ticks || 0) > 0 || (st.linkedXp || 0) > 0))
+            .map(([n, st]) => `${n} (${st.ticks || 0} case(s), ${st.linkedXp || 0} XP lié(s))`);
+        const xpSummaryLines = [];
+        if (xpSummary.total > 0 || xpSummary.free > 0 || progLines.length) {
+            xpSummaryLines.push('-- PROGRESSION & XP (Livre I §5) --');
+            xpSummaryLines.push(`XP Total : ${xpSummary.total} | XP libre : ${xpSummary.free}`);
+            if (progLines.length) xpSummaryLines.push('Réserves & pistes : ' + progLines.join(' ; '));
+        }
+        const eqSummary = ensureEquipState();
+        const objByIdSummary = new Map(getObjectsCatalog().map(o => [o.id, o]));
+        const eqLines = [];
+        if (eqSummary.items.length) {
+            const mEq = computeEquipmentMetrics(eqSummary.items, objByIdSummary, { race: d.race, gift: d.gift });
+            eqLines.push('-- ÉQUIPEMENT & ARMURE (Livre VIII / Appendice C) --');
+            eqLines.push(`Armure : ${mEq.armorName || 'Aucune'} (Prot ${mEq.armorProtection}) | Bouclier : ${mEq.shieldName || 'Aucun'} (+${mEq.shieldParade}) | Absorption : ${mEq.totalAbsorption} | Encombrement : +${mEq.encumbrancePa} PA | Poids : ${mEq.totalWeight} L (${mEq.totalValueCe.toLocaleString('fr-FR')} CE)`);
+            eqLines.push('Objets : ' + eqSummary.items.map(it => {
+                const o = objByIdSummary.get(it.id);
+                return `${o ? o.nom : it.id}${it.qty > 1 ? ' ×' + it.qty : ''}${it.equipped ? ' [équipé]' : ''}`;
+            }).join(' ; '));
+        }
+        const liveSummary = ensureLiveState();
+        const liveEval = evaluateLiveBody(liveSummary.zones, parseInt(vitals.cap ? vitals.cap.textContent : 0, 10) || 8, parseInt(vitals.max ? vitals.max.textContent : 0, 10) || 20, liveSummary.statuses);
+        const dotListSummary = Object.entries(liveSummary.dots || {}).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${v}`);
+        const zoneDmgSummary = LIVE_BODY_ZONES.filter(z => (liveSummary.zones[z.id] || 0) > 0).map(z => `${z.label}: ${liveSummary.zones[z.id]}`);
+        const liveLines = [];
+        if (liveEval.total > 0 || liveSummary.pe > 0 || liveSummary.statuses.length || dotListSummary.length || liveSummary.pa !== lastLiveMetrics.paBase || !liveSummary.freeReaction) {
+            liveLines.push('-- ÉTAT EN JEU (Combat Live) --');
+            liveLines.push(`Santé : ${liveEval.healthLabel} (${liveEval.total}/${liveEval.lethal} MAX, CAP ${liveEval.cap}) | PA : ${liveSummary.pa}/${lastLiveMetrics.paBase}${liveSummary.freeReaction ? ' (+Réaction)' : ' (Réaction utilisée)'} | Essoufflement : ${liveSummary.pe}/${lastLiveMetrics.essBase} | Miracle : ${liveSummary.miracle} | Absorption : ${liveSummary.absorption}/${lastLiveMetrics.absMax}`);
+            if (zoneDmgSummary.length) liveLines.push('Blessures : ' + zoneDmgSummary.join(' ; '));
+            if (dotListSummary.length) liveLines.push('DOTs actifs : ' + dotListSummary.join(', '));
+            if (liveSummary.statuses.length) liveLines.push('États : ' + liveSummary.statuses.join(', '));
+        }
         const enfEp = d.enfanceEpoque || 'E2';
         const enfList = ENFANCES_PAR_EPOQUE[enfEp] || ENFANCES;
         const enfTxt = d.enfance ? ('[' + enfEp + '] ' + histTxt(enfList, d.enfance)) : '—';
         const metEp = d.metierEpoque || 'E2';
         const metList = METIERS_PAR_EPOQUE[metEp] || METIERS;
-        const metTxt = d.metier ? ('[' + metEp + '] ' + histTxt(metList, d.metier)) : '—';
+        const metTxt = (d.metier && d.metier !== '0') ? ('[' + metEp + '] ' + histTxt(metList, d.metier)) : 'Aucun';
         const eveTxt = (d.evenement && d.evenement !== '0') ? histTxt(EVENEMENTS, d.evenement) : 'Aucun';
-        return `=== FICHE DE PERSONNAGE RP (Codex v0.8.0) ===\n` +
+        return `=== FICHE DE PERSONNAGE RP (Codex v0.9.0) ===\n` +
             `Nom : ${d.name || 'Héros sans nom'}${d.age ? ' | Âge : ' + d.age : ''}${d.sexe ? ' | Sexe : ' + d.sexe : ''}\n` +
             `Espèce : ${rdata.label} | Don racial : ${rdata.gifts[d.gift]} (${rdata.giftNotes[d.gift]})\n` +
-            `Monde d'origine : ${d.monde || '—'} | Profil : ${profileSelect.options[profileSelect.selectedIndex].text}\n` +
-            `Piliers : ${d.pillarMajor.toUpperCase()} / ${d.pillarMinor.toUpperCase()}\n\n` +
+            `Monde d'origine : ${d.monde || '—'} | Profil : ${profileSelect.options[profileSelect.selectedIndex].text} | Mode : ${sheetMode === 'evolution' ? 'Évolution en jeu' : 'Création'}\n` +
+            (sheetMode === 'creation' && d.profile !== 'sbire' ? `Piliers : ${d.pillarMajor.toUpperCase()} / ${d.pillarMinor.toUpperCase()}\n\n` : '\n') +
             `-- ATTRIBUTS (dés sans entraînement, Livre II §6.1) --\n` +
             `FOR: ${d.attributes.for} (${dieForValue(+d.attributes.for)}) | AGI: ${d.attributes.agi} (${dieForValue(+d.attributes.agi)}) | CON: ${d.attributes.con} (${dieForValue(+d.attributes.con)}) | RAP: ${d.attributes.rap} (${dieForValue(+d.attributes.rap)})\n` +
             `INT: ${d.attributes.int} (${dieForValue(+d.attributes.int)}) | CHA: ${d.attributes.cha} (${dieForValue(+d.attributes.cha)}) | INS: ${d.attributes.ins} (${dieForValue(+d.attributes.ins)})\n` +
@@ -2064,10 +4519,15 @@ function initCharacterSheet() {
             `PA/tour : ${vitals.pa.textContent} (= Max(AGI,INT) + RAP + Min(attr. > 0) + don)\n` +
             `Encaissement : ${vitals.cap.textContent} (CON×2 + don) | Maximum Létal : ${vitals.max.textContent} (CON×5)\n` +
             `Essoufflement : ${vitals.ess.textContent} | Initiative : ${document.getElementById('vitalInit').textContent} | Miracle : ${document.getElementById('vitalMiracle').textContent}\n` +
-            `Effort max / jet : ${vitals.effortMax ? vitals.effortMax.textContent : '+1'} (1 + entraînements, PA+PE+bonus inclus)\n\n` +
+            `Attaques / tour : ${(document.getElementById('vitalAtkQuota') ? document.getElementById('vitalAtkQuota').textContent : '1 / tour')} | Effort max / jet : ${vitals.effortMax ? vitals.effortMax.textContent : '+1'} (1 + entraînements, PA+PE+bonus inclus)\n\n` +
             `-- HISTORIQUE (Livre VII, Étape 2) --\n` +
             `Enfance : ${enfTxt}\nMétier : ${metTxt}\nÉvénement : ${eveTxt}\nAncrage : ${d.ancrage || '—'}\n\n` +
             `Compétences Entraînées (Bagage de création = ${computeBagage(d.race, d.gift)}, +1 palier) :\n${trainedSkills}\n` +
+            (martialSpecLines.length ? '\n' + martialSpecLines.join('\n') + '\n' : '') +
+            (grimoireLines.length ? '\n' + grimoireLines.join('\n') + '\n' : '') +
+            (xpSummaryLines.length ? '\n' + xpSummaryLines.join('\n') + '\n' : '') +
+            (eqLines.length ? '\n' + eqLines.join('\n') + '\n' : '') +
+            (liveLines.length ? '\n' + liveLines.join('\n') + '\n' : '') +
             `==============================`;
     }
 
@@ -2184,6 +4644,8 @@ function initCharacterSheet() {
     if (btnReset) {
         btnReset.addEventListener('click', () => {
             if (confirm('Réinitialiser la fiche de personnage aux valeurs par défaut ?')) {
+                sheetExtras = {};
+                setSheetMode('creation', { silent: true });
                 nameInput.value = 'Roger de Vardis';
                 if (ageInput) ageInput.value = '27';
                 if (sexeSelect) sexeSelect.value = 'M';
@@ -2221,6 +4683,33 @@ function initCharacterSheet() {
         });
     }
 
+    // Toggle Création / Évolution en jeu (PJ-007).
+    if (modeCreationBtn) {
+        modeCreationBtn.addEventListener('click', () => {
+            if (sheetMode === 'creation') return;
+            const prof = profileSelect ? profileSelect.value : 'hero';
+            const maj = pillarMajorSelect ? pillarMajorSelect.value : 'for';
+            const min = pillarMinorSelect ? pillarMinorSelect.value : 'con';
+            const bag = computeBagage(currentRace(), giftSelect ? (parseInt(giftSelect.value) || 0) : 0);
+            const checkedN = document.querySelectorAll('.skill-check:checked').length;
+            const valOf = k => parseInt(attrInputs[k] ? attrInputs[k].value : '0', 10) || 0;
+            const outOfCreation = checkedN > bag || (prof === 'sbire'
+                ? CORE8.some(k => valOf(k) > 3) || CORE8.reduce((s, k) => s + valOf(k), 0) > 11
+                : (CORE8.some(k => k !== maj && k !== min && valOf(k) > 3) || CORE8.some(k => valOf(k) > 5)));
+            if (outOfCreation && !confirm('Revenir en mode Création ? Les attributs dépassant les bornes de départ seront recadrés sur les limites de création (piliers 5/4, secondaires 1–3).')) {
+                return;
+            }
+            setSheetMode('creation');
+        });
+    }
+    if (modeEvolutionBtn) {
+        modeEvolutionBtn.addEventListener('click', () => {
+            if (sheetMode === 'evolution') return;
+            setSheetMode('evolution');
+        });
+    }
+    setSheetMode('creation', { silent: true });
+
     // Peuplement initial des selects (piliers, dons, historique), puis premier calcul.
     populateStaticSelects();
     ensureAttrDiceBadges();
@@ -2228,10 +4717,6 @@ function initCharacterSheet() {
     updateGiftOptions(false);
     if (giftSelect) giftSelect.value = '3'; // Réseau Colonial : défaut = exemple Roger canon
     applyRogerDefaultSkills(); // Tir, Esquive, Médecine (écrasé par la sauvegarde éventuelle ci-dessous)
-    if (pillarsRow) pillarsRow.style.display = (profileSelect.value === 'sbire') ? 'none' : '';
-    profileSelect.addEventListener('change', () => {
-        if (pillarsRow) pillarsRow.style.display = (profileSelect.value === 'sbire') ? 'none' : '';
-    });
     clampSenses();
     // Hydratation initiale : roster multi-onglets (migration depuis la clé
     // mono-fiche). Le formulaire part de l'onglet actif partagé, pas des défauts.
@@ -2373,6 +4858,8 @@ function initSpellWorkshop() {
     const previewXp = document.getElementById('spCardXp');
     const previewList = document.getElementById('spCardEffectsList');
     const btnCopySpell = document.getElementById('spBtnCopy');
+    const btnSaveToSheet = document.getElementById('spBtnSaveToSheet');
+    let lastBuiltSpell = null;
 
     if (!spellName || !previewName) return;
 
@@ -2441,6 +4928,16 @@ function initSpellWorkshop() {
                 previewList.appendChild(li);
             }
         }
+        lastBuiltSpell = {
+            name: spellName.value.trim() || 'Sortilège Modulaire',
+            voie: spellAttr.value,
+            categories: catArray,
+            isReaction: isReaction,
+            pa: activationPa,
+            xp: totalXp,
+            desc: spellDesc.value.trim() || '',
+            effects: activeEffects.map(e => e.text)
+        };
     }
 
     // Bind listeners
@@ -2466,6 +4963,20 @@ function initSpellWorkshop() {
             navigator.clipboard.writeText(cardText).then(() => {
                 showToast('Carte de sortilège copiée dans le presse-papier !');
             });
+        });
+    }
+
+    if (btnSaveToSheet) {
+        btnSaveToSheet.addEventListener('click', () => {
+            if (!lastBuiltSpell || (lastBuiltSpell.pa <= 0 && lastBuiltSpell.xp <= 0)) {
+                showToast('Sélectionnez au moins un effet avant d’enregistrer le sort.');
+                return;
+            }
+            if (window.CodexSheetArcana && window.CodexSheetArcana.addSpell(lastBuiltSpell)) {
+                showToast('Sort enregistré sur « ' + window.CodexSheetArcana.getActiveName() + ' » !');
+            } else {
+                showToast('Fiche PJ indisponible sur cette page.');
+            }
         });
     }
 

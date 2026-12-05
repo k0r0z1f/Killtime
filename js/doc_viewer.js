@@ -12,7 +12,7 @@
             file: 'WHATS_NEW.md',
             navLabel: "What's New (Système RP)",
             badgeTag: 'Pilotage — Nouveautés',
-            badgeStatus: 'v0.8.0',
+            badgeStatus: 'v0.9.0',
             title: "What's New — Changelog Système RP & Codex",
             lead: 'Journal versionné (SemVer) des évolutions mécaniques et plateforme depuis la baseline 6f497f7 jusqu’à la version courante.'
         },

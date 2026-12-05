@@ -94,13 +94,47 @@
     return m ? parseInt(m[1], 10) : fallback;
   }
 
-  function spawnPjToken(pj, sceneId, existingTokenId) {
+  async function spawnPjToken(pj, sceneId, existingTokenId) {
     const data = (pj && pj.data) || {};
     const rules = window.CodexVTTRules;
-    const derived = rules ? rules.computeDerivedStats(data.attributes || {}, {
-      colonialEndurance: data.race === 'humain' && Number(data.gift) === 1
-    }) : { maxPa: 7, maxPe: 3, attrs: { con: 3 } };
-    const name = data.name || pj.label || 'Héros';
+    let objectsCatalog = [];
+    try {
+      const objJson = await loadJson('data/appendice_objets.json');
+      objectsCatalog = (objJson && (objJson.objects || objJson.objets)) || (Array.isArray(objJson) ? objJson : []);
+    } catch (e) {}
+
+    let td;
+    if (rules && typeof rules.sheetToTokenData === 'function') {
+      td = rules.sheetToTokenData(data, objectsCatalog);
+    } else {
+      const derived = rules ? rules.computeDerivedStats(data.attributes || {}, {
+        colonialEndurance: data.race === 'humain' && Number(data.gift) === 0
+      }) : { maxPa: 7, maxPe: 3, capBonus: 0, attrs: { con: 3 } };
+      td = {
+        name: data.name || pj.label || 'Héros',
+        con: derived.attrs.con,
+        capBonus: derived.capBonus || 0,
+        maxPa: derived.maxPa,
+        maxPe: derived.maxPe,
+        pa: derived.maxPa,
+        pe: 0,
+        armor: 0,
+        armorEnc: 0,
+        absorption: 0,
+        attrs: derived.attrs,
+        sheetMode: data.mode === 'evolution' ? 'evolution' : 'creation',
+        spellRange: '',
+        zones: { head: 0, torso: 0, lArm: 0, rArm: 0, lLeg: 0, rLeg: 0 },
+        statuses: [],
+        dots: {},
+        freeReactionUsed: false,
+        spells: [],
+        specializations: [],
+        inventory: []
+      };
+    }
+
+    const name = td.name || data.name || pj.label || 'Héros';
     if (existingTokenId) {
       window.CodexVTT.sendOp('vtt_token', {
         action: 'update',
@@ -109,10 +143,18 @@
         patch: {
           name,
           pjId: pj.id,
-          con: derived.attrs.con,
-          maxPa: derived.maxPa,
-          maxPe: derived.maxPe,
-          attrs: derived.attrs
+          con: td.con,
+          capBonus: td.capBonus,
+          maxPa: td.maxPa,
+          maxPe: td.maxPe,
+          armor: td.armor,
+          armorEnc: td.armorEnc,
+          absorption: td.absorption,
+          attrs: td.attrs,
+          sheetMode: td.sheetMode,
+          spellRange: td.spellRange,
+          spells: td.spells,
+          specializations: td.specializations
         }
       });
     } else {
@@ -124,12 +166,25 @@
           name,
           faction: 'pj',
           pjId: pj.id,
-          con: derived.attrs.con,
-          maxPa: derived.maxPa,
-          pa: derived.maxPa,
-          maxPe: derived.maxPe,
-          pe: 0,
-          attrs: derived.attrs,
+          con: td.con,
+          capBonus: td.capBonus,
+          maxPa: td.maxPa,
+          pa: td.pa,
+          maxPe: td.maxPe,
+          pe: td.pe,
+          armor: td.armor,
+          armorEnc: td.armorEnc,
+          absorption: td.absorption,
+          attrs: td.attrs,
+          sheetMode: td.sheetMode,
+          spellRange: td.spellRange,
+          zones: td.zones,
+          statuses: td.statuses,
+          dots: td.dots,
+          freeReactionUsed: td.freeReactionUsed,
+          spells: td.spells,
+          specializations: td.specializations,
+          inventory: td.inventory,
           color: '#38bdf8',
           q: 2,
           r: 2
@@ -211,7 +266,8 @@
         list.forEach((pj) => {
           const d = pj.data || {};
           const linked = vtt && vtt.linkedCharacters && Object.values(vtt.linkedCharacters).some((l) => l && l.pjId === pj.id);
-          bh += '<div class="vtt-zone-row"><span><strong>' + esc(d.name || pj.label) + '</strong> <small>(' + esc(d.race || '?') + ')</small></span>' +
+          const modeLbl = d.mode === 'evolution' ? 'Évolution' : 'Création';
+          bh += '<div class="vtt-zone-row"><span><strong>' + esc(d.name || pj.label) + '</strong> <small>(' + esc(d.race || '?') + ' · ' + modeLbl + ')</small></span>' +
             '<span style="display:flex;gap:4px;">' +
             '<button class="vtt-mini-btn" data-pj-link="' + esc(pj.id) + '" type="button">' + (linked ? '✓ Lié' : '🔗 Lier') + '</button>' +
             '<button class="vtt-mini-btn" data-pj-spawn="' + esc(pj.id) + '" type="button">🎯 Pion</button>' +
@@ -237,11 +293,11 @@
         const pj = list.find((x) => x.id === b.getAttribute('data-pj-spawn'));
         if (!pj) return;
         await linkCharacter(tableId, pj.id, selTok && selTok.pjId === pj.id ? selTok.id : null);
-        spawnPjToken(pj, sc.id, selTok && selTok.pjId === pj.id ? selTok.id : null);
+        await spawnPjToken(pj, sc.id, selTok && selTok.pjId === pj.id ? selTok.id : null);
       }));
-      body.querySelectorAll('[data-pj-lnk-spawn]').forEach((b) => b.addEventListener('click', () => {
+      body.querySelectorAll('[data-pj-lnk-spawn]').forEach((b) => b.addEventListener('click', async () => {
         const found = (pjCache.linked || []).find((x) => x.pj && x.pj.id === b.getAttribute('data-pj-lnk-spawn'));
-        if (found && found.pj) spawnPjToken(found.pj, sc.id, null);
+        if (found && found.pj) await spawnPjToken(found.pj, sc.id, null);
       }));
       return;
     }

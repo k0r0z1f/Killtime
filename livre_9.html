@@ -19,7 +19,7 @@
         rel="stylesheet">
 
     <!-- Stylesheet partagée -->
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=9">
 
     <!-- Feuille de styles partagée de l'authentification -->
     <link rel="stylesheet" href="users/auth.css">
@@ -47,7 +47,7 @@
                         </svg>
                     </div>
                     <div class="brand-info">
-                        <h1>Système RP <span class="brand-badge">Codex v0.8.0</span></h1>
+                        <h1>Système RP <span class="brand-badge">Codex v0.9.0</span></h1>
                     </div>
                 </a>
                 <nav class="breadcrumbs">
@@ -577,17 +577,22 @@
                             réserve d'essoufflement sont réévalués en temps réel dès chaque modification.
                         </p>
 
+                        <!-- SYNC:FICHE_PJ:START -->
                         <div class="tool-section">
                             <div class="tool-header-bar">
                                 <div class="tool-title">
-                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                                         <circle cx="12" cy="7" r="4" />
                                     </svg>
                                     Éditeur de Fiche PJ
                                 </div>
                                 <div class="tool-badge-row">
+                                    <div class="cs-mode-toggle" id="csModeToggle" role="group" aria-label="Mode de la fiche" style="display:inline-flex;gap:4px;align-items:center;">
+                                        <button type="button" class="tool-btn primary cs-mode-btn" id="csModeCreation" data-mode="creation" aria-pressed="true" style="padding:4px 10px;font-size:0.75rem;" title="Budget fermé Livre I §3 (21/20/11) et Bagage 3–5">Création</button>
+                                        <button type="button" class="tool-btn secondary cs-mode-btn" id="csModeEvolution" data-mode="evolution" aria-pressed="false" style="padding:4px 10px;font-size:0.75rem;" title="Mode campagne : attributs 1–10 (N→N+1 = N+1 XP), entraînements libres et cases 4–6 à 2d6+">Évolution en jeu</button>
+                                    </div>
+                                    <button type="button" class="tool-btn secondary" id="csBtnLiveJump" style="padding:4px 10px;font-size:0.75rem;" title="Aller au Tracker Combat Live &amp; États (Livre I §4 · Livre VI §23–24)">⚔ Mode Jeu Live ↓</button>
                                     <span class="pill-badge cyan" id="csPointsLeft">Calcul en cours...</span>
                                 </div>
                             </div>
@@ -610,8 +615,7 @@
                                         <option value="taurien">Taurien (Sylvestre, Magie Normale, sens min 3)</option>
                                         <option value="cleien">Cléien (Magie Inhérente, sens min 4)</option>
                                         <option value="mikyai">Mikyai (Écailles renforcées, sens min 3)</option>
-                                        <option value="vardien">Vardien / Frontalier (Volonté d'acier, sens min 3)
-                                        </option>
+                                        <option value="vardien">Vardien / Frontalier (Volonté d'acier, sens min 3)</option>
                                         <option value="nain">Nain (Forgeron des crêtes, sens min 3)</option>
                                     </select>
                                 </div>
@@ -651,8 +655,7 @@
                             <!-- PILIERS + DON RACIAL (Livre I §2.2 et §3) -->
                             <div class="pillars-row" id="csPillarsRow" style="margin-top: 15px;">
                                 <div class="tool-form-group">
-                                    <label class="tool-label" for="csPillarMajor">Pilier Majeur (5 Héros / 4
-                                        Élite)</label>
+                                    <label class="tool-label" for="csPillarMajor">Pilier Majeur (5 Héros / 4 Élite)</label>
                                     <select id="csPillarMajor" class="tool-select"></select>
                                 </div>
                                 <button type="button" id="csBtnSwapPillars" class="tool-btn secondary"
@@ -681,8 +684,7 @@
                                 <div class="tool-form-group">
                                     <label class="tool-label" for="csEnfance">Enfance (d6 — [E0–E5])</label>
                                     <div style="display: flex; gap: 6px;">
-                                        <select id="csEnfanceEpoque" class="tool-select"
-                                            title="Contexte d'époque (Livre VII §27)"
+                                        <select id="csEnfanceEpoque" class="tool-select" title="Contexte d'époque (Livre VII §27)"
                                             style="flex: 0 0 auto; width: auto; min-width: 66px;">
                                             <option value="E0">E0</option>
                                             <option value="E1">E1</option>
@@ -692,15 +694,14 @@
                                             <option value="E5">E5</option>
                                         </select>
                                         <select id="csEnfance" class="tool-select" style="flex: 1;"></select>
-                                        <button class="tool-btn secondary" id="csBtnEnfance" type="button"
-                                            title="Tirer 1d6" style="flex: 0 0 auto;">d6</button>
+                                        <button class="tool-btn secondary" id="csBtnEnfance" type="button" title="Tirer 1d6"
+                                            style="flex: 0 0 auto;">d6</button>
                                     </div>
                                 </div>
                                 <div class="tool-form-group">
-                                    <label class="tool-label" for="csMetier">Métier (d8 — [E0–E5])</label>
+                                    <label class="tool-label" for="csMetier">Métier (d8 — [E0–E5], optionnel)</label>
                                     <div style="display: flex; gap: 6px;">
-                                        <select id="csMetierEpoque" class="tool-select"
-                                            title="Contexte d'époque (Livre VII §28)"
+                                        <select id="csMetierEpoque" class="tool-select" title="Contexte d'époque (Livre VII §28)"
                                             style="flex: 0 0 auto; width: auto; min-width: 66px;">
                                             <option value="E0">E0</option>
                                             <option value="E1">E1</option>
@@ -710,23 +711,22 @@
                                             <option value="E5">E5</option>
                                         </select>
                                         <select id="csMetier" class="tool-select" style="flex: 1;"></select>
-                                        <button class="tool-btn secondary" id="csBtnMetier" type="button"
-                                            title="Tirer 1d8" style="flex: 0 0 auto;">d8</button>
+                                        <button class="tool-btn secondary" id="csBtnMetier" type="button" title="Tirer 1d8"
+                                            style="flex: 0 0 auto;">d8</button>
                                     </div>
                                 </div>
                                 <div class="tool-form-group">
-                                    <label class="tool-label" for="csEvenement">Événement Marquant (d12,
-                                        optionnel)</label>
+                                    <label class="tool-label" for="csEvenement">Événement Marquant (d12, optionnel)</label>
                                     <div style="display: flex; gap: 6px;">
                                         <select id="csEvenement" class="tool-select" style="flex: 1;"></select>
-                                        <button class="tool-btn secondary" id="csBtnEvenement" type="button"
-                                            title="Tirer 1d12" style="flex: 0 0 auto;">d12</button>
+                                        <button class="tool-btn secondary" id="csBtnEvenement" type="button" title="Tirer 1d12"
+                                            style="flex: 0 0 auto;">d12</button>
                                     </div>
                                 </div>
                             </div>
                             <div class="tool-form-group" style="margin-top: 10px;">
-                                <label class="tool-label" for="csAncrage">Ancrage (époque + monde, 3 réponses : origine,
-                                    liens, fuite/désir)</label>
+                                <label class="tool-label" for="csAncrage">Ancrage (époque + monde, 3 réponses : origine, liens,
+                                    fuite/désir)</label>
                                 <input type="text" id="csAncrage" class="tool-input"
                                     placeholder="Ex: [E2] Frontière Chaude — doit tout à sa sœur disparue ; fuit les collecteurs de dettes, cherche la Voûte Céleste.">
                             </div>
@@ -761,8 +761,7 @@
                                     <label class="tool-label" for="attrFor">Force (FOR)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrFor" data-step="-1">-</button>
-                                        <input type="number" id="attrFor" class="stepper-val" value="5" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrFor" class="stepper-val" value="5" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrFor" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -771,8 +770,7 @@
                                     <label class="tool-label" for="attrAgi">Agilité (AGI)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrAgi" data-step="-1">-</button>
-                                        <input type="number" id="attrAgi" class="stepper-val" value="3" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrAgi" class="stepper-val" value="3" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrAgi" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -781,8 +779,7 @@
                                     <label class="tool-label" for="attrCon">Constitution (CON)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrCon" data-step="-1">-</button>
-                                        <input type="number" id="attrCon" class="stepper-val" value="4" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrCon" class="stepper-val" value="4" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrCon" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -791,8 +788,7 @@
                                     <label class="tool-label" for="attrRap">Rapidité (RAP)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrRap" data-step="-1">-</button>
-                                        <input type="number" id="attrRap" class="stepper-val" value="3" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrRap" class="stepper-val" value="3" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrRap" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -801,8 +797,7 @@
                                     <label class="tool-label" for="attrInt">Intelligence (INT)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrInt" data-step="-1">-</button>
-                                        <input type="number" id="attrInt" class="stepper-val" value="2" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrInt" class="stepper-val" value="2" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrInt" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -811,8 +806,7 @@
                                     <label class="tool-label" for="attrCha">Charisme (CHA)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrCha" data-step="-1">-</button>
-                                        <input type="number" id="attrCha" class="stepper-val" value="1" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrCha" class="stepper-val" value="1" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrCha" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -821,8 +815,7 @@
                                     <label class="tool-label" for="attrIns">Instinct / Sagesse (INS)</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrIns" data-step="-1">-</button>
-                                        <input type="number" id="attrIns" class="stepper-val" value="3" min="1" max="10"
-                                            readonly>
+                                        <input type="number" id="attrIns" class="stepper-val" value="3" min="1" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrIns" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -831,8 +824,7 @@
                                     <label class="tool-label" for="attrMag">Magie (MAG) — 0 si non éveillé</label>
                                     <div class="stepper-box">
                                         <button class="stepper-btn" data-target="attrMag" data-step="-1">-</button>
-                                        <input type="number" id="attrMag" class="stepper-val" value="0" min="0" max="10"
-                                            readonly>
+                                        <input type="number" id="attrMag" class="stepper-val" value="0" min="0" max="10" readonly>
                                         <button class="stepper-btn" data-target="attrMag" data-step="1">+</button>
                                     </div>
                                 </div>
@@ -842,7 +834,7 @@
                             <div class="tool-grid-3" style="margin-top: 15px;">
                                 <div class="tool-form-group">
                                     <label class="tool-label">Points de Miracle</label>
-                                    <div class="tool-input"
+                                    <div class="tool-input" id="csMiracleBox"
                                         style="font-family: var(--font-mono); font-weight: 700; color: var(--temporal-amber); text-align: center;">
                                         1 Point Initial
                                     </div>
@@ -873,8 +865,7 @@
                             <!-- COMPÉTENCES ENTRAÎNÉES -->
                             <div
                                 style="margin-top: 20px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
-                                <div
-                                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                                     <span
                                         style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">
                                         Compétences de Base Entraînées (+1 niveau de dé &amp; +1 Effort max, 27 bases Livre III + 3 Voies Arcaniques Livre IV)
@@ -883,8 +874,8 @@
                                 </div>
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
                                     Selon la règle officielle (Livre I, Étape 6), vous bénéficiez
-                                    d'un <strong>Bagage de création</strong> (<span id="vitalTrainedCount">3</span> entraînements de départ : base 3, +1 don Humain <em>Touche-à-tout</em>, +1 tirage historique pur, max 5 ; fixé à la création, jamais farmable en jeu) : 1
-                                    case = +1 palier, plafond 3 (+3 déblocables à 2d6, max 6).
+                                    d'un <strong>Bagage de création</strong> (<span id="vitalTrainedCount">3</span> entraînements de départ : base 3, +1 don Humain <em>Touche-à-tout</em>, +1 tirage historique pur, max 5 ; fixé à la création, jamais farmable en jeu) : 1 case = +1
+                                    palier, plafond 3 (+3 déblocables à 2d6, max 6).
                                     <br><strong>Effort max par jet (Livre II §6) :</strong> <code>1 + entraînements</code> de la compétence (0 entr. = +1, 1 = +2, 3 = +4, 6 élite 2d6+ = +7 ; PA, PE, Action en Progression, Survolté et En transe inclus).
                                     <br><strong>Progression organique (Livre I §5) :</strong> en jeu, chaque
                                     <strong>réussite</strong> coche 1 case dans la compétence utilisée (piste = base :
@@ -958,31 +949,331 @@
                                 </div>
                                 <p style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px;">
                                     Tes techniques forgées à la
-                                    <a href="#chap-38"
-                                        style="color: var(--arcane-cyan); font-weight: 700;">Fabrique (chap.
-                                        38)</a>
-                                    apparaissent ici en direct, rangées par personnage : chaque
-                                    onglet a ses techniques. Celles dont la compétence liée est
+                                    <a href="#fabPuzzle"
+                                        style="color: var(--arcane-cyan); font-weight: 700;">Fabrique puzzle
+                                        (intégrée ci-dessous)</a>
+                                    apparaissent ici en direct, rangées par personnage : chaque onglet
+                                    a ses techniques. Celles dont la compétence liée est
                                     entraînée sur cette fiche sont marquées
-                                    <strong>associée</strong>. Une technique se lie toujours à une
-                                    compétence entraînée — entraîne-la ci-dessus pour l'associer.
+                                    <strong>associée</strong> — entraîne-la ci-dessus pour l'associer.
                                 </p>
                                 <ul class="spell-effects-list" id="csTechList">
                                     <li><em>Aucune technique forgée pour l’instant — ouvre la Fabrique
                                             ci-dessous.</em></li>
                                 </ul>
                                 <div class="tool-btn-row">
-                                    <a class="tool-btn primary" href="#chap-38"
-                                        style="text-decoration: none;"
-                                        title="Ouvrir la Fabrique de Techniques puzzle (chap. 38, même page)">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                            stroke="currentColor" stroke-width="2">
+                                    <a class="tool-btn primary" href="#fabPuzzle" style="text-decoration: none;"
+                                        title="Aller à la Fabrique de Techniques puzzle intégrée (ci-dessous)">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                            stroke-width="2">
                                             <polygon points="12 2 2 7 12 12 22 7 12 2" />
                                             <polyline points="2 17 12 22 22 17" />
                                             <polyline points="2 12 12 17 22 12" />
                                         </svg>
-                                        Ouvrir la Fabrique de Techniques (puzzle)
+                                        Aller à la Fabrique intégrée (puzzle)
                                     </a>
+                                </div>
+                            </div>
+
+                            <!-- SPÉCIALISATIONS MARTIALES & PROFANES (LIVRE III §14 — 198 SPÉS) -->
+                            <div id="csMartialSpecBox"
+                                style="margin-top: 16px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--arcane-cyan);">
+                                        Spécialisations Martiales &amp; Profanes (Livre III §14 — 198 spés)
+                                    </span>
+                                    <span class="pill-badge cyan" id="csMartialSpecCount">0 sp&eacute;. acquise</span>
+                                </div>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;">
+                                    <select id="csMartialSpecSkill" class="tool-select" style="flex: 0 0 auto; width: auto; min-width: 185px;">
+                                        <option value="">Toutes les compétences (198)</option>
+                                    </select>
+                                    <label style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.76rem; color: var(--text-secondary); cursor: pointer;">
+                                        <input type="checkbox" id="csMartialSpecOnlyTrained">
+                                        <span>Entraînées uniquement</span>
+                                    </label>
+                                    <input type="search" id="csMartialSpecSearch" class="tool-input" placeholder="Filtrer 198 spécialisations..."
+                                        style="flex: 1; min-width: 150px;">
+                                    <select id="csMartialSpecSelect" class="tool-select" style="flex: 2; min-width: 210px;"></select>
+                                    <button type="button" id="csMartialSpecAdd" class="tool-btn primary" style="flex: 0 0 auto; padding: 6px 12px; font-size: 0.78rem;">+ Ajouter</button>
+                                </div>
+                                <div id="csMartialSpecPreview" style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 8px;"></div>
+                                <ul class="spell-effects-list" id="csMartialSpecList">
+                                    <li><em>Aucune spécialisation martiale ou profane acquise.</em></li>
+                                </ul>
+                            </div>
+
+                            <!-- GRIMOIRE ARCANIQUE : SORTS FORGÉS (CHAP. 34) & SPÉCIALISATIONS (LIVRE IV §19.4) -->
+                            <div id="csGrimoireBox"
+                                style="margin-top: 16px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--temporal-amber);">
+                                        Grimoire Arcanique — Sorts Forgés &amp; Spécialisations (Livre IV §18–19)
+                                    </span>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <span class="pill-badge cyan" id="csSpellCount">0 sort forgé</span>
+                                        <span class="pill-badge amber" id="csArcaneSpecCount">0 sp&eacute;. arcanique</span>
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 14px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                                        <strong style="font-size: 0.78rem; color: var(--text-primary);">Sorts forgés (Atelier XP = PA)</strong>
+                                        <a class="tool-btn secondary" href="livre_9.html#chap-34" style="text-decoration: none; padding: 4px 10px; font-size: 0.74rem;"
+                                            title="Ouvrir l'Atelier de Sorts modulaire (chap. 34) pour forger et enregistrer un sort sur cette fiche">
+                                            Ouvrir l'Atelier de Sorts (chap. 34)
+                                        </a>
+                                    </div>
+                                    <ul class="spell-effects-list" id="csSpellList">
+                                        <li><em>Aucun sort enregistré — forge-en un dans l'Atelier (Livre IX chap. 34).</em></li>
+                                    </ul>
+                                </div>
+
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px;">
+                                    <strong style="display: block; font-size: 0.78rem; color: var(--text-primary); margin-bottom: 6px;">
+                                        Spécialisations Arcaniques (330 entrées — Livre IV §19.4, 2 PA par défaut)
+                                    </strong>
+                                    <div id="csArcaneSpecLock" style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">
+                                        Place au moins <strong>1 point en Magie (MAG)</strong> pour acquérir des spécialisations arcaniques (Livre IV §18).
+                                    </div>
+                                    <div id="csArcaneSpecControls" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;">
+                                        <select id="csArcaneSpecVoie" class="tool-select" style="flex: 0 0 auto; width: auto; min-width: 170px;">
+                                            <option value="">Toutes les voies (330)</option>
+                                            <option value="Magie Élémentale">Magie Élémentale</option>
+                                            <option value="Magie Primale">Magie Primale</option>
+                                            <option value="Magie de l'Esprit">Magie de l'Esprit</option>
+                                        </select>
+                                        <input type="search" id="csArcaneSpecSearch" class="tool-input" placeholder="Filtrer 330 spécialisations..."
+                                            style="flex: 1; min-width: 160px;">
+                                        <select id="csArcaneSpecSelect" class="tool-select" style="flex: 2; min-width: 210px;"></select>
+                                        <button type="button" id="csArcaneSpecAdd" class="tool-btn primary" style="flex: 0 0 auto; padding: 6px 12px; font-size: 0.78rem;">+ Ajouter</button>
+                                    </div>
+                                    <div id="csArcaneSpecPreview" style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 8px;"></div>
+                                    <ul class="spell-effects-list" id="csArcaneSpecList">
+                                        <li><em>Aucune spécialisation arcanique acquise.</em></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- PROGRESSION ORGANIQUE, PISTES & XP (LIVRE I §5 · AUDIT F5) -->
+                            <div id="csXpBox"
+                                style="margin-top: 16px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--arcane-cyan);">
+                                        Progression Organique, Pistes &amp; XP (Livre I §5 · Audit F5)
+                                    </span>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <span class="pill-badge emerald" id="csXpFreeBadge">0 XP libre</span>
+                                        <span class="pill-badge cyan" id="csXpLinkedBadge">0 XP lié</span>
+                                        <span class="pill-badge amber" id="csXpTotalBadge">XP Total : 0</span>
+                                    </div>
+                                </div>
+
+                                <div class="tool-grid-2" style="gap: 10px; margin-bottom: 12px;">
+                                    <div class="tool-form-group" style="margin: 0;">
+                                        <label class="tool-label" for="csXpFreeInput">
+                                            <span>XP libre (Défis / missions)</span>
+                                            <span class="tool-label-hint">1:1 universel</span>
+                                        </label>
+                                        <div style="display: flex; gap: 4px; align-items: center;">
+                                            <button type="button" id="csXpFreeSub" class="tool-btn secondary" style="padding: 4px 9px; font-size: 0.78rem;">−1</button>
+                                            <input type="number" id="csXpFreeInput" class="tool-input" min="0" value="0" style="flex: 1; text-align: center;">
+                                            <button type="button" id="csXpFreeAdd1" class="tool-btn secondary" style="padding: 4px 9px; font-size: 0.78rem;">+1</button>
+                                            <button type="button" id="csXpFreeAdd2" class="tool-btn secondary" style="padding: 4px 9px; font-size: 0.78rem;">+2</button>
+                                            <button type="button" id="csXpFreeAdd5" class="tool-btn secondary" style="padding: 4px 9px; font-size: 0.78rem;">+5</button>
+                                        </div>
+                                    </div>
+                                    <div class="tool-form-group" style="margin: 0;">
+                                        <label class="tool-label" for="csXpTotalInput">
+                                            <span>XP Total intégré (Bagage exclu)</span>
+                                            <span class="tool-label-hint">Prix normal (Livre I §5.4)</span>
+                                        </label>
+                                        <input type="number" id="csXpTotalInput" class="tool-input" min="0" value="0" style="text-align: center;">
+                                    </div>
+                                </div>
+
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px; margin-bottom: 12px;">
+                                    <strong style="display: block; font-size: 0.78rem; color: var(--text-primary); margin-bottom: 6px;">
+                                        Pistes de Progression &amp; Réserves d'XP lié (plafond 5 + base, zéro conversion)
+                                    </strong>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px;">
+                                        <select id="csProgSkillSelect" class="tool-select" style="flex: 2; min-width: 210px;"></select>
+                                        <button type="button" id="csProgTickBtn" class="tool-btn primary" style="padding: 5px 10px; font-size: 0.76rem;">+1 Réussite</button>
+                                        <button type="button" id="csProgUntickBtn" class="tool-btn secondary" style="padding: 5px 10px; font-size: 0.76rem;">−1 case</button>
+                                        <button type="button" id="csProgAddLinkedBtn" class="tool-btn secondary" style="padding: 5px 10px; font-size: 0.76rem;">+1 XP lié</button>
+                                    </div>
+                                    <ul class="spell-effects-list" id="csProgActiveList">
+                                        <li><em>Aucune piste entamée — cochez une réussite à enjeu ci-dessus.</em></li>
+                                    </ul>
+                                </div>
+
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px; margin-bottom: 12px;">
+                                    <strong style="display: block; font-size: 0.78rem; color: var(--text-primary); margin-bottom: 6px;">
+                                        Assistant d'Achat XP guidé (liés 1:1 → XP libre 1:1 → croisés 2:1)
+                                    </strong>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;">
+                                        <select id="csXpBuyType" class="tool-select" style="flex: 1; min-width: 170px;">
+                                            <option value="training">+1 Entraînement (5 XP / 10 croisé)</option>
+                                            <option value="attr">Attribut +1 (N+1 XP / ×2 croisé)</option>
+                                            <option value="spec">Spécialisation (5 XP / 10 croisé)</option>
+                                            <option value="power">Sort / Technique (X XP = X PA)</option>
+                                        </select>
+                                        <select id="csXpBuyTarget" class="tool-select" style="flex: 2; min-width: 200px;"></select>
+                                        <input type="number" id="csXpBuyPowerCost" class="tool-input" min="1" max="30" value="3"
+                                            style="width: 74px; text-align: center; display: none;" title="Coût en XP (= PA)">
+                                        <input type="text" id="csXpBuyNote" class="tool-input" placeholder="Précision / nom (optionnel)"
+                                            style="flex: 1; min-width: 150px;">
+                                        <button type="button" id="csXpBuyBtn" class="tool-btn primary" style="padding: 6px 12px; font-size: 0.78rem;">Acheter &amp; Appliquer</button>
+                                    </div>
+                                    <div id="csXpBuyPreview" style="font-size: 0.76rem; color: var(--text-secondary);"></div>
+                                </div>
+
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                        <strong style="font-size: 0.78rem; color: var(--text-primary);">Journal des achats XP</strong>
+                                        <button type="button" id="csXpLogClear" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.72rem;">Vider</button>
+                                    </div>
+                                    <ul class="spell-effects-list" id="csXpLogList">
+                                        <li><em>Aucun achat XP enregistré.</em></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- ÉQUIPEMENT, ARMURE & ENCOMBREMENT (LIVRE VIII · APPENDICE C — 140 OBJETS) -->
+                            <div id="csEquipBox"
+                                style="margin-top: 16px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--temporal-amber);">
+                                        Équipement, Armure &amp; Encombrement (Livre VIII · Appendice C — 140 objets)
+                                    </span>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                        <span class="pill-badge emerald" id="csEquipProtBadge">Prot 0</span>
+                                        <span class="pill-badge cyan" id="csEquipEncBadge">Encombrement +0 PA</span>
+                                        <span class="pill-badge amber" id="csEquipWeightBadge">0 L · 0 CE</span>
+                                    </div>
+                                </div>
+
+                                <div style="margin-bottom: 12px;">
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 4px;">
+                                        <strong style="font-size: 0.78rem; color: var(--text-primary);">Kit de départ [E0–E5] :</strong>
+                                        <select id="csEquipKitEpoque" class="tool-select" style="flex: 0 0 auto; width: auto; min-width: 170px;">
+                                            <option value="E0">E0 — Primitive</option>
+                                            <option value="E1">E1 — Médiévale</option>
+                                            <option value="E2" selected>E2 — Moderne</option>
+                                            <option value="E3">E3 — Orbital</option>
+                                            <option value="E4">E4 — Arcanotech</option>
+                                            <option value="E5">E5 — Démiurgique</option>
+                                        </select>
+                                        <button type="button" id="csEquipKitApply" class="tool-btn secondary" style="padding: 5px 10px; font-size: 0.76rem;">Appliquer le Kit de départ</button>
+                                        <a href="appendice_objets.html" style="font-size: 0.75rem; color: var(--arcane-cyan); text-decoration: none; font-weight: 600;">Voir Appendice C →</a>
+                                    </div>
+                                    <div id="csEquipKitPreview" style="font-size: 0.75rem; color: var(--text-secondary);"></div>
+                                </div>
+
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;">
+                                        <select id="csEquipCatFilter" class="tool-select" style="flex: 0 0 auto; width: auto; min-width: 190px;">
+                                            <option value="">Toutes les catégories (140)</option>
+                                        </select>
+                                        <input type="search" id="csEquipSearch" class="tool-input" placeholder="Filtrer 140 objets DLPH..."
+                                            style="flex: 1; min-width: 150px;">
+                                        <select id="csEquipSelect" class="tool-select" style="flex: 2; min-width: 220px;"></select>
+                                        <button type="button" id="csEquipAdd" class="tool-btn primary" style="flex: 0 0 auto; padding: 6px 12px; font-size: 0.78rem;">+ Ajouter</button>
+                                    </div>
+                                    <div id="csEquipPreview" style="font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 8px;"></div>
+                                    <ul class="spell-effects-list" id="csEquipList">
+                                        <li><em>Aucun équipement — applique un Kit de départ ou ajoute des objets ci-dessus.</em></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- MODE JEU EN COURS & COMBAT LIVE (LIVRE I §4 · LIVRE VI §23-24) -->
+                            <div id="csLiveBox"
+                                style="margin-top: 16px; padding: 16px; background: var(--bg-canvas); border-radius: 8px; border: 1px dashed var(--border-subtle);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap;">
+                                    <span style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--void-ruby, #ef4444);">
+                                        Mode « Jeu en cours » &amp; Combat Live (Livre I §4 · Livre VI §23–24)
+                                    </span>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+                                        <span class="pill-badge emerald" id="csLiveHealthBadge">État : Opérationnel</span>
+                                        <button type="button" id="csLiveStartTurnBtn" class="tool-btn primary" style="padding: 4px 10px; font-size: 0.75rem;"
+                                            title="Recharger PA (avec malus éventuels), appliquer les DOTs sur le Torse et décrémenter leurs durées">▶ Nouveau Tour</button>
+                                        <button type="button" id="csLiveResetCombatBtn" class="tool-btn secondary" style="padding: 4px 10px; font-size: 0.75rem;"
+                                            title="Réinitialiser PA, Essoufflement, Absorption, Zones et États pour un nouveau combat">↺ Fin de Scène</button>
+                                    </div>
+                                </div>
+
+                                <!-- RÉSERVES LIVE : PA, ESSOUFFLEMENT, MIRACLE, ABSORPTION -->
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 12px;">
+                                    <div style="padding: 10px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-subtle); border-radius: 6px;">
+                                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--arcane-cyan); margin-bottom: 4px;">PA Restants &amp; Réaction</div>
+                                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+                                            <button type="button" id="csLivePaSub" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">−1</button>
+                                            <span id="csLivePaVal" style="font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; flex: 1; text-align: center;">7 / 7</span>
+                                            <button type="button" id="csLivePaAdd" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">+1</button>
+                                        </div>
+                                        <label style="display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-secondary); cursor: pointer;">
+                                            <input type="checkbox" id="csLiveFreeReact" checked>
+                                            <span>Réaction gratuite dispo (1/tour)</span>
+                                        </label>
+                                    </div>
+
+                                    <div style="padding: 10px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-subtle); border-radius: 6px;">
+                                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--temporal-amber); margin-bottom: 4px;">Essoufflement (PE)</div>
+                                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+                                            <button type="button" id="csLivePeSub" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">−1</button>
+                                            <span id="csLivePeVal" style="font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; flex: 1; text-align: center;">0 / 4</span>
+                                            <button type="button" id="csLivePeAdd" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">+1</button>
+                                        </div>
+                                        <button type="button" id="csLiveBreathBtn" class="tool-btn secondary" style="width: 100%; padding: 3px 8px; font-size: 0.72rem;"
+                                            title="Livre I §4.2 : 1 PA pour récupérer 1 Point d'Essoufflement">Reprendre son souffle (−1 PA → −1 PE)</button>
+                                    </div>
+
+                                    <div style="padding: 10px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-subtle); border-radius: 6px;">
+                                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--verdant-emerald, #10b981); margin-bottom: 4px;">Points de Miracle</div>
+                                        <div style="display: flex; align-items: center; gap: 6px;">
+                                            <button type="button" id="csLiveMirSub" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">−1</button>
+                                            <span id="csLiveMirVal" style="font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; flex: 1; text-align: center;">1 / 1</span>
+                                            <button type="button" id="csLiveMirAdd" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">+1</button>
+                                        </div>
+                                    </div>
+
+                                    <div style="padding: 10px; background: var(--bg-card, rgba(255,255,255,0.03)); border: 1px solid var(--border-subtle); border-radius: 6px;">
+                                        <div style="font-size: 0.72rem; font-weight: 700; color: var(--arcane-cyan); margin-bottom: 4px;">Absorption Armure (Réserve)</div>
+                                        <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 6px;">
+                                            <button type="button" id="csLiveAbsSub" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">−1</button>
+                                            <span id="csLiveAbsVal" style="font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; flex: 1; text-align: center;">0 / 0</span>
+                                            <button type="button" id="csLiveAbsAdd" class="tool-btn secondary" style="padding: 2px 8px; font-size: 0.78rem;">+1</button>
+                                        </div>
+                                        <button type="button" id="csLiveAbsReset" class="tool-btn secondary" style="width: 100%; padding: 3px 8px; font-size: 0.72rem;">Restaurer Absorption</button>
+                                    </div>
+                                </div>
+
+                                <!-- LOCALISATION DES BLESSURES (6 ZONES — LIVRE VI §23) -->
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px; margin-bottom: 12px;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px;">
+                                        <strong style="font-size: 0.78rem; color: var(--text-primary);">Localisation des Blessures (6 zones · Seuil Encaissement CAP &amp; Choc)</strong>
+                                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                                            <span id="csLiveDamageSummary" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary);">Total : 0 / 20 MAX</span>
+                                            <button type="button" id="csLiveHealAllBtn" class="tool-btn secondary" style="padding: 3px 9px; font-size: 0.72rem;">Tout soigner</button>
+                                        </div>
+                                    </div>
+                                    <div id="csLiveZonesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px;"></div>
+                                </div>
+
+                                <!-- Dégâts sur la durée (DOTs) & ÉTATS ACTIFS (LIVRE VI §24) -->
+                                <div style="border-top: 1px solid var(--border-subtle); padding-top: 10px;">
+                                    <div style="margin-bottom: 8px;">
+                                        <strong style="display: block; font-size: 0.78rem; color: var(--text-primary); margin-bottom: 6px;">Dégâts sur la durée (DOTs — appliqués sur le Torse en début de tour)</strong>
+                                        <div id="csLiveDotsBar" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+                                    </div>
+                                    <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;">
+                                        <strong style="font-size: 0.78rem; color: var(--text-primary);">États (Livre VI §24) :</strong>
+                                        <select id="csLiveStatusSelect" class="tool-select" style="flex: 1; min-width: 210px;"></select>
+                                        <button type="button" id="csLiveStatusAdd" class="tool-btn secondary" style="padding: 5px 10px; font-size: 0.76rem;">+ Appliquer état</button>
+                                    </div>
+                                    <div id="csLiveStatusPills" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;"></div>
+                                    <div id="csLiveTurnLog" style="font-size: 0.74rem; color: var(--text-secondary);"></div>
                                 </div>
                             </div>
 
@@ -1028,6 +1319,21 @@
                                     <div class="vital-metric-num" id="vitalEffortMax">+1 à +3</div>
                                     <div class="vital-metric-sub">1 + entraînements de la compétence (PA+PE+bonus, Livre II §6)</div>
                                 </div>
+                                <div class="vital-metric-card cyan">
+                                    <div class="vital-metric-title">Attaques / Tour</div>
+                                    <div class="vital-metric-num" id="vitalAtkQuota">1 / tour</div>
+                                    <div class="vital-metric-sub">2e attaque débloquée dès 2d6+ (Livre I §4)</div>
+                                </div>
+                                <div class="vital-metric-card amber">
+                                    <div class="vital-metric-title">Portée Sorts</div>
+                                    <div class="vital-metric-num" id="vitalSpellRange">—</div>
+                                    <div class="vital-metric-sub">MAG + (MAG × entr.) en cases (Livre IV §18.1)</div>
+                                </div>
+                                <div class="vital-metric-card emerald">
+                                    <div class="vital-metric-title">Armure &amp; Encombrement</div>
+                                    <div class="vital-metric-num" id="vitalArmor">Prot 0 · +0 PA</div>
+                                    <div class="vital-metric-sub">Protection directe &amp; surcoût d'encombrement (Livre VIII §32.1)</div>
+                                </div>
                             </div>
 
                             <!-- CONFORMITÉ BUDGET (dés intégrés à chaque caractéristique, Livre II §6.1) -->
@@ -1039,16 +1345,14 @@
                             <!-- BOUTONS D'ACTION -->
                             <div class="tool-btn-row">
                                 <button class="tool-btn primary" id="csBtnCopy">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                                     </svg>
                                     Copier le Résumé de Fiche (Texte / Markdown)
                                 </button>
                                 <button class="tool-btn secondary" id="csBtnSave">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
                                         <polyline points="17 21 17 13 7 13 7 21" />
                                         <polyline points="7 3 7 8 15 8" />
@@ -1056,16 +1360,14 @@
                                     Sauvegarder dans le Navigateur
                                 </button>
                                 <button class="tool-btn secondary" id="csBtnLoad">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <polyline points="1 4 1 10 7 10" />
                                         <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
                                     </svg>
                                     Charger la Sauvegarde
                                 </button>
                                 <button class="tool-btn secondary" id="csBtnExport">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                         <polyline points="7 10 12 15 17 10" />
                                         <line x1="12" y1="15" x2="12" y2="3" />
@@ -1073,16 +1375,14 @@
                                     Exporter JSON
                                 </button>
                                 <button class="tool-btn secondary" id="csBtnImport">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                        stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
                                         <polyline points="17 8 12 3 7 8" />
                                         <line x1="12" y1="3" x2="12" y2="15" />
                                     </svg>
                                     Importer JSON
                                 </button>
-                                <input type="file" id="csFileImport" accept="application/json,.json"
-                                    style="display: none;">
+                                <input type="file" id="csFileImport" accept="application/json,.json" style="display: none;">
                                 <button class="tool-btn secondary" data-popout="fiche_pj.html"
                                     title="Ouvrir la fiche PJ seule dans une fenêtre détachée (synchro auto en direct)">
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1099,6 +1399,7 @@
                             </div>
 
                         </div>
+                        <!-- SYNC:FICHE_PJ:END -->
                     </section>
 
                     <!-- ================= CHAPITRE 33 ================= -->
@@ -1114,6 +1415,7 @@
                             d'activation).
                         </p>
 
+                        <!-- SYNC:FICHE_PJ:START -->
                         <div class="tool-section">
                             <div class="tool-header-bar">
                                 <div class="tool-title">
@@ -1136,9 +1438,12 @@
                                         placeholder="Nom du sort...">
                                 </div>
                                 <div class="tool-form-group">
-                                    <label class="tool-label" for="spAttr">Attribut Source d'Investissement</label>
+                                    <label class="tool-label" for="spAttr">Voie / Attribut Source</label>
                                     <select id="spAttr" class="tool-select">
-                                        <option value="Magie (5e Force)">Magie (Voie Arcanique)</option>
+                                        <option value="Magie Élémentale">Magie Élémentale (Feu, Air, Eau, Terre)</option>
+                                        <option value="Magie Primale">Magie Primale (Vie, Création, Destruction)</option>
+                                        <option value="Magie de l'Esprit">Magie de l'Esprit (Télékinésie, Télépathie, Clairvoyance)</option>
+                                        <option value="Magie (5e Force)">Magie (5e Force — général)</option>
                                         <option value="Force (Technique Martiale)">Force (Prouesse Guerrière)</option>
                                         <option value="Agilité (Tir Spécial)">Agilité (Tir Cinétique)</option>
                                         <option value="Intelligence (Calcul Mental)">Intelligence (Protocole Neural)
@@ -1468,6 +1773,10 @@
                                     </svg>
                                     Copier la Carte de Sort
                                 </button>
+                                <button class="tool-btn secondary" id="spBtnSaveToSheet" type="button"
+                                    title="Ajouter ce sort dans le Grimoire de la fiche PJ active (onglet courant)">
+                                    Enregistrer sur la Fiche PJ active
+                                </button>
                             </div>
 
                         </div>
@@ -1499,6 +1808,7 @@
                             duel complet.
                         </p>
 
+                        <!-- SYNC:FICHE_PJ:START -->
                         <div class="tool-section">
                             <div class="tool-header-bar">
                                 <div class="tool-title">
@@ -1638,6 +1948,7 @@
                             finale est répartie (échec total = 0, cases d'étapes perdues).
                         </p>
 
+                        <!-- SYNC:FICHE_PJ:START -->
                         <div class="tool-section">
                             <div class="tool-header-bar">
                                 <div class="tool-title">
@@ -1694,6 +2005,7 @@
                             clairsentience mobilisé (Livre X, Chapitres 39 à 42).
                         </p>
 
+                        <!-- SYNC:FICHE_PJ:START -->
                         <div class="tool-section">
                             <div class="tool-header-bar">
                                 <div class="tool-title">
@@ -1891,7 +2203,7 @@
                             <em>Conçu pour les tables réelles, les parties virtuelles et l'arbitrage instantané.</em>
                         </div>
                         <div class="sig-stamp">
-                            <span class="stamp-title">CODEX INTÉGRAL v0.8.0</span>
+                            <span class="stamp-title">CODEX INTÉGRAL v0.9.0</span>
                             <span class="stamp-date">12 LIVRES HOMOLOGUÉS</span>
                         </div>
                     </div>
@@ -2003,7 +2315,7 @@
     <!-- Scripts partagés et interactifs -->
     <script src="js/codex.js"></script>
     <script src="js/fabrique.js?v=25"></script>
-    <script src="js/tools.js?v=13"></script>
+    <script src="js/tools.js?v=21"></script>
 
     <!-- Scripts Authentification -->
     <script src="users/user_store.js"></script>

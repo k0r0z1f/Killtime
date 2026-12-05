@@ -172,6 +172,20 @@
           h += '<button class="vtt-mini-btn" data-pick-tok="' + esc(t.id) + '" type="button">' + esc(t.name) + '</button>';
         });
         h += '</div>';
+
+        const tokSpells = Array.isArray(tok.spells) ? tok.spells : [];
+        const tokSpecs = Array.isArray(tok.specializations) ? tok.specializations : [];
+        if (tokSpells.length || tokSpecs.length) {
+          h += '<div style="margin-top:10px;border-top:1px dashed var(--border-subtle);padding-top:8px;font-size:11px;">' +
+            '<strong style="font-size:11px;">Techniques, Sorts &amp; Spécialisations</strong>';
+          if (tokSpells.length) {
+            h += '<div class="tb-status" style="margin-top:3px;">Sorts : ' + tokSpells.map((sp) => esc(sp.name) + ' (' + (sp.pa || 0) + ' PA)').join(' · ') + '</div>';
+          }
+          if (tokSpecs.length) {
+            h += '<div class="tb-status" style="margin-top:3px;">Spé. : ' + tokSpecs.map((s) => esc(s)).join(', ') + '</div>';
+          }
+          h += '</div>';
+        }
       }
       h += '</div>';
       box.innerHTML = h;
@@ -180,7 +194,8 @@
       const canClaim = !tok.ownerUserId && (tok.faction === 'pj' || tok.faction === 'ally');
       const ev = (!tok.statsMasked && rules) ? rules.evaluateBodyDamage(tok) : null;
 
-      h += '<div class="vtt-card"><h4>' + esc(tok.name) + ' <span class="tb-badge">' + esc(tok.faction) + '</span></h4>';
+      h += '<div class="vtt-card"><h4>' + esc(tok.name) + ' <span class="tb-badge">' + esc(tok.faction) + '</span>' +
+        (tok.sheetMode === 'evolution' ? ' <span class="tb-badge">Évolution</span>' : '') + '</h4>';
       if (canClaim) {
         h += '<button class="vtt-btn on" id="vttTokClaim" type="button" style="margin-bottom:8px;">✋ Revendiquer ce pion</button>';
       }
@@ -192,7 +207,12 @@
           (canEdit ? ' <button class="vtt-mini-btn" data-pa="-1">-1</button><button class="vtt-mini-btn" data-pa="1">+1</button>' : '') + '</div>' +
           '<div><strong>PE:</strong> ' + (tok.pe || 0) + '/' + (tok.maxPe || 3) +
           (canEdit ? ' <button class="vtt-mini-btn" data-pe="-1">-1</button><button class="vtt-mini-btn" data-pe="1">+1</button>' : '') + '</div>' +
-          '<div><strong>Armure:</strong> ' + (tok.armor || 0) + ' · <strong>CON:</strong> ' + (tok.con || 3) + '</div>' +
+          '<div><strong>Armure:</strong> ' + (tok.armor || 0) +
+          (tok.armorEnc > 0 ? ' (Enc +' + tok.armorEnc + ' PA)' : '') +
+          (tok.absorption > 0 ? ' · <strong>Abs:</strong> ' + tok.absorption : '') +
+          ' · <strong>CON:</strong> ' + (tok.con || 3) +
+          (tok.spellRange ? ' · <strong>Portée:</strong> ' + esc(tok.spellRange) : '') +
+          '</div>' +
           '</div>';
 
         if (ev) {
@@ -282,6 +302,20 @@
           h += '<div class="vtt-zone-row"><span>🎒 ' + esc(d.name) + '</span><button class="vtt-mini-btn" data-pick-drop="' + esc(d.id) + '" type="button">✋ Ramasser (1PA)</button></div>';
         });
         h += '</div>';
+
+        const tokSpells = Array.isArray(tok.spells) ? tok.spells : [];
+        const tokSpecs = Array.isArray(tok.specializations) ? tok.specializations : [];
+        if (tokSpells.length || tokSpecs.length) {
+          h += '<div style="margin-top:10px;border-top:1px dashed var(--border-subtle);padding-top:8px;font-size:11px;">' +
+            '<strong style="font-size:11px;">Techniques, Sorts &amp; Spécialisations</strong>';
+          if (tokSpells.length) {
+            h += '<div class="tb-status" style="margin-top:3px;">Sorts : ' + tokSpells.map((sp) => esc(sp.name) + ' (' + (sp.pa || 0) + ' PA)').join(' · ') + '</div>';
+          }
+          if (tokSpecs.length) {
+            h += '<div class="tb-status" style="margin-top:3px;">Spé. : ' + tokSpecs.map((s) => esc(s)).join(', ') + '</div>';
+          }
+          h += '</div>';
+        }
       }
 
       // Section Véhicule (Livre V §22.3)

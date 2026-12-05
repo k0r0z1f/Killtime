@@ -3,13 +3,13 @@
 > **Moteur de Jeu de Rôle Tactique, Chrono-Physique & Cosmologie Vivante**  
 > *Le cadre de règles, de physique arcanique et de mécanique universelle qui englobe la saga narrative Killtime.*
 
-[![Statut](https://img.shields.io/badge/Version-0.8.0_B%C3%AAta_Codex-38bdf8.svg)](WHATS_NEW.md)
+[![Statut](https://img.shields.io/badge/Version-0.9.0_B%C3%AAta_Codex-38bdf8.svg)](WHATS_NEW.md)
 [![Livres](https://img.shields.io/badge/Livres-I_%C3%A0_XII-f59e0b.svg)](#)
 [![Appendices](https://img.shields.io/badge/Appendices-A_%C2%B7_B_%C2%B7_C-0ea5e9.svg)](appendice_actions.html)
 [![Univers](https://img.shields.io/badge/Lore-Killtime_Universe-10b981.svg)](Killtime/index.html)
 [![Web_App](https://img.shields.io/badge/Plateforme-Web_Autonome-8b5cf6.svg)](index.html)
 [![Licence](https://img.shields.io/badge/Licence-GPLv3-blue.svg)](Killtime/LICENSE)
-[![What's New](https://img.shields.io/badge/What%27s_New-v0.8.0-ef4444.svg)](WHATS_NEW.md)
+[![What's New](https://img.shields.io/badge/What%27s_New-v0.9.0-ef4444.svg)](WHATS_NEW.md)
 [![Baseline](https://img.shields.io/badge/Baseline-6f497f7-6366f1.svg)](docs/mecaniques_systeme_rp_6f497f7.md)
 
 ---
@@ -35,7 +35,7 @@ Ce dépôt s'articule autour d'une hiérarchie claire :
    - Un README narratif spécifique est disponible dans le sous-dossier dédié : [`Killtime/README.md`](Killtime/README.md).
 
 3. **Documentation de Référence & Suivi des Évolutions (Racine & Menu *Pilotage*)** :  
-   - [`WHATS_NEW.md`](WHATS_NEW.md) : journal détaillé des évolutions mécaniques et plateforme (`6f497f7 ➔ 6fd7604`).
+   - [`WHATS_NEW.md`](WHATS_NEW.md) : journal versionné (`v0.9.0`) des évolutions mécaniques et plateforme depuis la baseline `6f497f7`.
    - [`docs/mecaniques_systeme_rp_6f497f7.md`](docs/mecaniques_systeme_rp_6f497f7.md) : référence complète des mécaniques du système RP au commit `6f497f7`.
    - Tous deux, ainsi que ce README, sont consultables directement dans le lecteur intégré [`doc_viewer.html`](doc_viewer.html?doc=whats-new) depuis la rubrique **Pilotage** du Codex.
 
@@ -67,7 +67,7 @@ Ce dépôt s'articule autour d'une hiérarchie claire :
 ```
 
 ### 1. L'Harmonie du Risque & Économie des PA
-- **Le Tour Tactique de 10 Secondes** : Pas de temps mort ni de passivité. Chaque action (foulée, manœuvre à `2 PA`, attaque ciblée, parade réflexe, canalisation) coûte des **Points d'Action (PA)** dérivés des **8 Attributs Majeurs** (`FOR`, `AGI`, `CON`, `INT`, `RAP`, `PER`, `VOL`, `MAG`) selon **`Max(AGI, INT) + RAP + Min(attributs > 0)`** (`MAG = 0` exclue du minimum pour les non-éveillés).
+- **Le Tour Tactique de 10 Secondes** : Pas de temps mort ni de passivité. Chaque action (foulée, manœuvre à `2 PA`, attaque ciblée, parade réflexe, canalisation) coûte des **Points d'Action (PA)** dérivés des **8 Attributs Majeurs** (`FOR`, `AGI`, `CON`, `RAP`, `INT`, `CHA`, `INS`, `MAG`) selon **`Max(AGI, INT) + RAP + Min(attributs > 0)`** (`MAG = 0` exclue du minimum pour les non-éveillés).
 - **Seuils Corporels Réalistes** : Gestion de l'Encaissement (`≥ CON × 2`), du Seuil Critique, de la Létalité Totale (`≥ CON × 5`) et du plafond d'Essoufflement (`CON`). Localisation chirurgicale des dégâts (jugulaire, tête, membres, blindages).
 
 ### 2. La Cinquième Force : Magie Scientifique & Maîtrises
@@ -98,9 +98,9 @@ L'intégralité du corpus de règles est distribuée sous forme de documents web
 | **[Livre IV](livre_4.html)** | **5e Force & Magie** | Résonance de la nytharite, moteurs arcaniques, **3 Voies / `330` spécialisations**, Atelier `XP = PA` (`§16–§19`) |
 | **[Livre V](livre_5.html)** | **Combat Tactique** | Tour de 10s, manœuvres tactiques (`2 PA`), localisation, véhicules (`§20–§22`) |
 | **[Livre VI](livre_6.html)** | **Santé & États** | **`19` États préjudiciables**, encaissement, premiers soins (`§23–§25`) |
-| **[Livre VII](livre_7.html)** | **Historiques** | Enfances (d6), métiers (d12), événement marquant, ancrage lore (`§26–§29`) |
+| **[Livre VII](livre_7.html)** | **Historiques** | Enfances (d6), métiers (d8) par époque `E0–E5`, événement marquant, ancrage lore (`§26–§29`) |
 | **[Livre VIII](livre_8.html)** | **Arsenal** | Armes métalliques, lames laser, blindages et pharmacopée (`§30–§32`) |
-| **[Livre IX](livre_9.html)** | **Outils Web Interactifs** | Fiche PJ, Créateur de Sorts, Lanceur de Dés, Chronotrames (`§33–§38`) |
+| **[Livre IX](livre_9.html)** | **Outils Web Interactifs** | Fiche PJ v3 (Création/Évolution, Grimoire, XP, Spés, Équipement `E0–E5`, Combat Live 6 zones), Atelier Sorts, Fabrique M6, Lanceur (`§33–§38`) |
 | **[Livre X](livre_10.html)** | **Temps & Causalité** | Topologie des chronotrames, clairsentience (8 échelons) (`§39–§42`) |
 | **[Livre XI](livre_11.html)** | **Atlas des Mondes** | Les 36 Élianes, Hybris, Vardis, Nefris, Cléia, Karkjiue (`§43–§47`) |
 | **[Livre XII](livre_12.html)** | **Bestiaire** | Faune, automates impériaux, Disciples, The Minulican, Bosses (`§48–§53`) |
@@ -113,7 +113,7 @@ L'intégralité du corpus de règles est distribuée sous forme de documents web
 | **[Appendice B — Glossaire Universel](appendice_glossaire.html)** | `296` termes répartis sur `9` domaines |
 | **[Appendice C — Catalogue des Objets](appendice_objets.html)** | `140` fiches `DLPH`, `10` catégories (`C.1–C.10`), `13` propriétés et `6` kits (`E0–E5`) |
 | **[Lecteur de Documentation (`doc_viewer.html`)](doc_viewer.html?doc=whats-new)** | Vue intégrée dans *Pilotage* pour [What's New](WHATS_NEW.md), [Baseline `6f497f7`](docs/mecaniques_systeme_rp_6f497f7.md) et [README](README.md) |
-| **Pilotage, Fiches & VTT** | [`roadmap.html`](roadmap.html), [`kanban_rp.html`](kanban_rp.html) (Revue Système RP & Board VTT Web), [`kanban_narratif.html`](kanban_narratif.html), [`financement.html`](financement.html), [`tables.html`](tables.html) (Tables de groupe, Chat, MPs, Vocal WebRTC), [`fiche_pj.html`](fiche_pj.html), [`atlas_mondes.html`](atlas_mondes.html) / [`atlas_3d.html`](atlas_3d.html) |
+| **Pilotage, Fiches & VTT** | [`roadmap.html`](roadmap.html), [`kanban_rp.html`](kanban_rp.html) (Revue Système RP, VTT Web & Créateur PJ `27/27`), [`kanban_narratif.html`](kanban_narratif.html), [`financement.html`](financement.html), [`tables.html`](tables.html) (Tables de groupe VTT v3, Chat, MPs, Vocal WebRTC), [`fiche_pj.html`](fiche_pj.html), [`atlas_mondes.html`](atlas_mondes.html) / [`atlas_3d.html`](atlas_3d.html) |
 
 ---
 
@@ -121,8 +121,9 @@ L'intégralité du corpus de règles est distribuée sous forme de documents web
 
 ```
 .
+├── VERSION                                # Source unique de vérité SemVer (v0.9.0)
 ├── README.md                              # [Ce fichier] Présentation globale du Système RP
-├── WHATS_NEW.md                           # Journal des évolutions (6f497f7 ➔ 6fd7604)
+├── WHATS_NEW.md                           # Journal des évolutions versionné (6f497f7 ➔ v0.9.0)
 ├── docs/
 │   └── mecaniques_systeme_rp_6f497f7.md   # Référence détaillée des mécaniques (baseline 6f497f7)
 ├── index.html                             # Interface racine du Codex (Préface & Hub)
@@ -140,7 +141,7 @@ L'intégralité du corpus de règles est distribuée sous forme de documents web
 ├── css/                                   # Design System (style.css, themes.css, secret-veil.css, table-dock.css)
 ├── js/                                    # Moteurs client (codex.js, livre.js, tools.js [Livre IX], fabrique.js, doc_viewer.js, appendice_*.js, tables*.js, kanban_*.js, roadmap.js)
 ├── users/                                 # Serveur Node.js auth/comptes/API/VTT (server.js : public 3000 + admin 127.0.0.1:3100)
-├── tools/                                 # Générateurs & validateurs Python (build_livres.py, build_nav.py, build_appendice_objets.py, check_liens.py...)
+├── tools/                                 # Générateurs & validateurs Python (build_livres.py, build_nav.py, build_appendice_objets.py, sync_fiche_pj.py, check_liens.py...)
 ├── start_all.sh, cycleServer.sh, start.sh # Scripts de lancement (stack complète + HTTP statique)
 └── Killtime/                              # Sous-projet : Univers narratif & Histoire principale
     ├── README.md                          # README spécifique à la saga narrative (Story & Lore)
@@ -185,8 +186,10 @@ bash start.sh
 
 ```bash
 python3 tools/build_livres.py
+python3 tools/sync_fiche_pj.py --check
 python3 tools/build_nav.py --build
 python3 tools/check_liens.py
+node --test users/tests/*.test.js
 ```
 
 ---

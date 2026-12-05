@@ -2683,6 +2683,90 @@ table.codex-table tr:hover td, table.data-table tr:hover td {
     .brand-badge { display: none; }
 }
 
+/* Créateur PJ — ergonomie tactile & mobile 360–430 px (PJ-026) */
+@media (max-width: 640px), (pointer: coarse) {
+    .stepper-btn {
+        min-width: 44px;
+        min-height: 44px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+    }
+    .cs-dd-item {
+        padding: 10px 12px;
+        min-height: 44px;
+    }
+    .skill-check {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .fiche-pj-header {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        padding: 10px 12px !important;
+    }
+    .fiche-pj-main {
+        padding: 16px 12px 48px !important;
+    }
+    .tool-header-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .tool-badge-row {
+        justify-content: flex-start;
+        gap: 6px;
+    }
+    .tool-btn,
+    .cs-mode-btn,
+    #csBtnLiveJump {
+        min-height: 40px;
+    }
+    .tool-btn-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tool-btn-row .tool-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .cs-dd-menu {
+        max-width: calc(100vw - 24px);
+        max-height: 55vh;
+    }
+    #csXpBox,
+    #csEquipBox,
+    #csLiveBox,
+    #csGrimoireBox,
+    #csMartialSpecBox {
+        padding: 12px !important;
+        min-width: 0;
+    }
+    #csXpBox select,
+    #csXpBox input,
+    #csEquipBox select,
+    #csEquipBox input,
+    #csLiveBox select,
+    #csGrimoireBox select,
+    #csGrimoireBox input,
+    #csMartialSpecBox select,
+    #csMartialSpecBox input {
+        max-width: 100%;
+        min-width: 0 !important;
+    }
+    .attr-row {
+        align-items: center;
+    }
+    .stepper-box {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
 /* ==========================================================================
    RULE-REF — renvoi vers une règle du codex (tooltip + lien).
    Usage : <a class="rule-ref" href="#sec-24-1" data-tip="Résumé court">Terme</a>
