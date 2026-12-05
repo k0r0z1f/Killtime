@@ -1,0 +1,80 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Dan Morissherc",
+  "age": "46",
+  "sexe": "M",
+  "monde": "Système frontalier (Cible Mission 1)",
+  "race": "humain",
+  "gift": 4,
+  "profile": "elite",
+  "pillarMajor": "agi",
+  "pillarMinor": "int",
+  "attributes": {
+    "for": "2",
+    "agi": "4",
+    "con": "2",
+    "rap": "3",
+    "int": "4",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "3",
+  "metierEpoque": "E4",
+  "metier": "5",
+  "evenement": "2",
+  "pureHistoryRoll": false,
+  "ancrage": "Patron du prêteur sur gages Morissherc (Mission 1). Détient le régulateur de flux nytharite dans son coffre arrière et porte un pistolet lourd.",
+  "skills": [
+    "skTir-1",
+    "skTir-2",
+    "skSubterfuge-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "grenade-etourdissante-flash",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 9,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

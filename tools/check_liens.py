@@ -110,9 +110,9 @@ for n in [3, 4, 5, 6, 7, 8, 10, 11, 12]:
 
 
 # ---------- 2. balayage des textes ----------
-HREF = re.compile(r'href="((?:livre_\d+|appendice_actions|appendice_glossaire|appendice_objets)\.html|#[^"]*?)"')
+HREF = re.compile(r'href="((?:livre_\d+|appendice_actions|appendice_glossaire|appendice_objets|campagne_nadir)\.html|#[^"]*?)"')
 HREF_LIVRE = re.compile(r'href="(livre_(\d+)\.html)#([\w-]+)"')
-HREF_APPENDICE = re.compile(r'href="((?:appendice_actions|appendice_glossaire|appendice_objets)\.html)#([\w-]+)"')
+HREF_APPENDICE = re.compile(r'href="((?:appendice_actions|appendice_glossaire|appendice_objets|campagne_nadir)\.html)#([\w-]+)"')
 HREF_PAGE = re.compile(r'href="(index|tables|fiche_pj|roadmap|financement|admin|kanban_[a-z]+|atlas_[a-z0-9]+|tactics_[a-z_]+|project_evolution|doc_viewer)\.html(\?[^#"]*)?(#[^"]*)?"')
 SECT = re.compile(r'§(\d+)')
 
@@ -148,6 +148,18 @@ if os.path.exists(os.path.join(RACINE, 'appendice_objets.html')):
             anc_obj.add('obj-' + o['id'])
     ancres['appendice_objets'] = anc_obj
 
+if os.path.exists(os.path.join(RACINE, 'campagne_nadir.html')):
+    anc_camp = set(re.findall(r'id="([\w-]+)"', lire('campagne_nadir.html')))
+    if os.path.exists(os.path.join(RACINE, 'chroniques_nadir', 'livre_campagne.json')):
+        d_camp = json.loads(lire('chroniques_nadir/livre_campagne.json'))
+        for s in d_camp.get('sections', []):
+            if s.get('id'):
+                anc_camp.add(s['id'])
+            for b in s.get('blocs', []):
+                if b.get('type') == 'html':
+                    anc_camp.update(re.findall(r'id="([\w-]+)"', b.get('html', '')))
+    ancres['campagne_nadir'] = anc_camp
+
 CONTEXTE = []  # (nom, cle_livre_ou_None, texte)
 
 
@@ -167,6 +179,11 @@ for p in sorted(glob.glob('content/**/*.md', root_dir=RACINE, recursive=True)):
     if os.path.basename(p) == 'README.md':
         continue
     ajouter(p, None, lire(p))
+if os.path.exists(os.path.join(RACINE, 'chroniques_nadir', 'livre_campagne.json')):
+    ajouter('chroniques_nadir/livre_campagne.json', 'campagne_nadir',
+            lire('chroniques_nadir/livre_campagne.json').replace('\\"', '"'))
+for p in sorted(glob.glob('chroniques_nadir/content/**/*.md', root_dir=RACINE, recursive=True)):
+    ajouter(p, 'campagne_nadir', lire(p))
 for p in sorted(glob.glob('*.html', root_dir=RACINE)):
     m = re.fullmatch(r'(livre_\d+)\.html', p)
     ajouter(p, m.group(1) if m else None, lire(p))

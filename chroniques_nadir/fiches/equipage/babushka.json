@@ -1,0 +1,84 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Babushka",
+  "age": "31",
+  "sexe": "F",
+  "monde": "Tiber-Bastion (Désertrice)",
+  "race": "humain",
+  "gift": 4,
+  "profile": "elite",
+  "pillarMajor": "agi",
+  "pillarMinor": "rap",
+  "attributes": {
+    "for": "2",
+    "agi": "5",
+    "con": "3",
+    "rap": "4",
+    "int": "3",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "5",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "1",
+  "metierEpoque": "E4",
+  "metier": "4",
+  "evenement": "5",
+  "pureHistoryRoll": false,
+  "ancrage": "Pilote militaire du Nadir (Pont 1 #1). Spécialiste du vol furtif sous gravité variable et des sauts d'urgence.",
+  "skills": [
+    "skPilotage-1",
+    "skPilotage-2",
+    "skPilotage-3",
+    "skObservation-1",
+    "skObservation-2",
+    "skTir-1",
+    "skEsquive-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-leger-revolver",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "combinaison-spatiale-legere-2-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "optique-cybernetique",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 11,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Le Capitaine",
+  "age": "42",
+  "sexe": "M",
+  "monde": "Ferron (Exilé)",
+  "race": "humain",
+  "gift": 4,
+  "profile": "hero",
+  "pillarMajor": "int",
+  "pillarMinor": "cha",
+  "attributes": {
+    "for": "3",
+    "agi": "4",
+    "con": "3",
+    "rap": "4",
+    "int": "4",
+    "cha": "4",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "4",
+  "metierEpoque": "E4",
+  "metier": "8",
+  "evenement": "3",
+  "pureHistoryRoll": false,
+  "ancrage": "A volé l'INS Tacitus sur les chantiers de Ferron et l'a rebaptisé Le Nadir. Autorité absolue à bord.",
+  "skills": [
+    "skLeadership-1",
+    "skLeadership-2",
+    "skStrategie-1",
+    "skStrategie-2",
+    "skTir-1",
+    "skTir-2",
+    "skIntimidation-1",
+    "skEsquive-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "epee-laser-militaire-4d",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "champ-de-force-personnel-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 10,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

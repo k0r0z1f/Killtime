@@ -1,0 +1,119 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Soraia d'Obelia",
+  "age": "28",
+  "sexe": "F",
+  "monde": "Cléia",
+  "race": "cleien",
+  "gift": 1,
+  "profile": "hero",
+  "pillarMajor": "mag",
+  "pillarMinor": "int",
+  "attributes": {
+    "for": "1",
+    "agi": "2",
+    "con": "2",
+    "rap": "3",
+    "int": "4",
+    "cha": "2",
+    "ins": "2",
+    "mag": "5"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "4",
+  "metierEpoque": "E4",
+  "metier": "6",
+  "evenement": "4",
+  "pureHistoryRoll": false,
+  "ancrage": "Exilée arcanotech cherchant des réponses sur les résonateurs nytharites ; fascinée par les pannes du Nadir.",
+  "skills": [
+    "skMagieElem-1",
+    "skMagieElem-2",
+    "skMagieEsprit-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [
+    {
+      "name": "Éclair Cinétique",
+      "voie": "Magie Élémentale",
+      "pa": 2,
+      "xp": 2,
+      "desc": "Projectile arcanique rapide à 5–15 cases (dégâts directs).",
+      "effects": [
+        "Choc",
+        "Distance"
+      ]
+    },
+    {
+      "name": "Barrière de Force",
+      "voie": "Magie Élémentale",
+      "pa": 3,
+      "xp": 3,
+      "desc": "Écran protecteur personnel ou sur un allié à vue (+2 absorption, 1 tour).",
+      "effects": [
+        "Défense"
+      ]
+    },
+    {
+      "name": "Impulsion Mentale",
+      "voie": "Magie de l'Esprit",
+      "pa": 2,
+      "xp": 2,
+      "desc": "Perturbe la concentration d'une cible (−2 PA au prochain tour sur échec INT).",
+      "effects": [
+        "Esprit",
+        "Contrôle"
+      ]
+    }
+  ],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-leger-revolver",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-1",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "resonateur-focaliseur-nytharite",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-5-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 8,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

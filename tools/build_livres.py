@@ -31,10 +31,16 @@ CONTENU = os.path.join(RACINE, 'content')
 
 
 def chemin_json(n):
+    camp_dir = os.path.join(RACINE, str(n))
+    if not str(n).isdigit() and os.path.isdir(camp_dir):
+        return os.path.join(camp_dir, 'livre_campagne.json')
     return os.path.join(RACINE, 'data', 'livre_%s.json' % n)
 
 
 def dossier_contenu(n):
+    camp_dir = os.path.join(RACINE, str(n))
+    if not str(n).isdigit() and os.path.isdir(camp_dir):
+        return os.path.join(camp_dir, 'content')
     return os.path.join(CONTENU, 'livre_%s' % n)
 
 
@@ -126,7 +132,7 @@ def cmd_build(n):
         nb += 1
     regenerer_symboles(d)
     ecrire_json(n, d)
-    print('build livre_%s OK : %d texte(s) -> data/livre_%s.json' % (n, nb, n))
+    print('build livre_%s OK : %d texte(s) -> %s' % (n, nb, os.path.relpath(chemin_json(n), RACINE)))
 
 
 def cmd_check(n):

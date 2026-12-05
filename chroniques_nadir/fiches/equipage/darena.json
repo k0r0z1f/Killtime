@@ -1,0 +1,113 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Darena",
+  "age": "340",
+  "sexe": "F",
+  "monde": "Serre Hydroponique du Nadir",
+  "race": "taurien",
+  "gift": 0,
+  "profile": "hero",
+  "pillarMajor": "mag",
+  "pillarMinor": "int",
+  "attributes": {
+    "for": "2",
+    "agi": "3",
+    "con": "2",
+    "rap": "3",
+    "int": "4",
+    "cha": "2",
+    "ins": "4",
+    "mag": "5"
+  },
+  "vision": "3",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "6",
+  "metierEpoque": "E4",
+  "metier": "6",
+  "evenement": "6",
+  "pureHistoryRoll": false,
+  "ancrage": "Dryade cachée dans la Serre Hydroponique (Pont 4 #1). Sauvée par le Capitaine il y a longtemps ; il lui a promis de l'aider à retrouver ses proches quand elle voudra retourner auprès des siens. Elle vit plusieurs centaines voire des milliers d'années : tant qu'il tient promesse durant sa vie humaine à lui, elle sera satisfaite.",
+  "skills": [
+    "skSurvie-1",
+    "skSurvie-2",
+    "skSurvie-3",
+    "skMagieElem-1",
+    "skMagieElem-2",
+    "skMagiePrimale-1",
+    "skMagiePrimale-2",
+    "skIntuition-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [
+    {
+      "name": "Souffle Purificateur",
+      "voie": "Magie Élémentale",
+      "pa": 2,
+      "xp": 2,
+      "desc": "Purge toxines/fumées sur 3 cases et dissipe 1 tour d'aveuglement.",
+      "effects": [
+        "Air",
+        "Zone"
+      ]
+    },
+    {
+      "name": "Bourrasque Repoussante",
+      "voie": "Magie Élémentale",
+      "pa": 3,
+      "xp": 3,
+      "desc": "Repousse une cible de 3 cases ; échec de CON → Déstabilisé.",
+      "effects": [
+        "Air",
+        "Déstabilisé"
+      ]
+    },
+    {
+      "name": "Lianes d'Entrave",
+      "voie": "Magie Primale",
+      "pa": 3,
+      "xp": 3,
+      "desc": "Fait jaillir des ronces hydroponiques (Immobilisé 1 tour).",
+      "effects": [
+        "Primale",
+        "Immobilisé"
+      ]
+    }
+  ],
+  "equipment": {
+    "items": [
+      {
+        "id": "resonateur-focaliseur-nytharite",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-5-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 8,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

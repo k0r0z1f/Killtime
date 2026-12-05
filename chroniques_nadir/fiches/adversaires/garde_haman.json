@@ -1,0 +1,78 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Garde Haman",
+  "age": "30",
+  "sexe": "M",
+  "monde": "Flotte marchande Haman (Mission 2)",
+  "race": "humain",
+  "gift": 4,
+  "profile": "sbire",
+  "attributes": {
+    "for": "2",
+    "agi": "2",
+    "con": "2",
+    "rap": "2",
+    "int": "1",
+    "cha": "1",
+    "ins": "1",
+    "mag": "0"
+  },
+  "vision": "3",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "2",
+  "metierEpoque": "E4",
+  "metier": "4",
+  "evenement": "1",
+  "pureHistoryRoll": false,
+  "ancrage": "Patrouilleur en armure lourde du Cargo Haman (Mission 2). Tient les couloirs principaux avec pistolet lourd et matraque paralysante.",
+  "skills": [
+    "skTir-1",
+    "skManiement-1",
+    "skDefense-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "matraque-paralysante",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-lourde-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 4,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

@@ -1,7 +1,7 @@
 # What's New — Changelog Système RP & Plateforme Codex (`v0.9.0`)
 
 > **Version actuelle : [`v0.9.0`](VERSION)** *(2026-12-05)* · **Baseline mécanique archivée :** commit [`6f497f7`](https://github.com/k0r0z1f/Killtime/commit/6f497f72c92b6d89dc7840fa7dbb92c28a947cdf) ([docs/mecaniques_systeme_rp_6f497f7.md](docs/mecaniques_systeme_rp_6f497f7.md)).  
-> Depuis le `2026-11-26`, le Codex et la plateforme `killtime.studio` suivent un **numéro de version unifié `MAJEUR.MINEUR.PATCH`** piloté depuis la source unique [`VERSION`](VERSION) (synchronisé automatiquement sur les `21` pages par [`tools/build_nav.py`](tools/build_nav.py) et tagué en Git).
+> Depuis le `2026-11-26`, le Codex et la plateforme `killtime.studio` suivent un **numéro de version unifié `MAJEUR.MINEUR.PATCH`** piloté depuis la source unique [`VERSION`](VERSION) (synchronisé automatiquement sur les `22` pages par [`tools/build_nav.py`](tools/build_nav.py) et tagué en Git).
 
 ## Convention de versionnage (`MAJEUR.MINEUR.PATCH`)
 
@@ -26,6 +26,17 @@
 ---
 
 ## `v0.9.0` — 2026-12-05 : Refonte Créateur PJ v3, Livre VII `E0–E5`, Combat Live & Passerelle VTT v3
+
+### Complément Plateforme & Campagne I — 2026-12-05 (Post-release `v0.9.0`)
+*Infrastructure Campagnes, renommage canonique et extension Kanban `board-campagne-nadir` (`CAM-001..006`, `008`, `009`, `015`, `017`, `018` clôturés — détail narratif complet dans [`chroniques_nadir/WHATS_NEW_CAMPAGNE.md`](chroniques_nadir/WHATS_NEW_CAMPAGNE.md)).*
+
+- **Système de Livres Campagne & Navigation Codex (`CAM-015`)** :
+  - Ajout de la page dédiée [`campagne_nadir.html`](campagne_nadir.html), support `data-src` dans [`js/livre.js`](js/livre.js) et cible `--build chroniques_nadir` / `--check chroniques_nadir` dans [`tools/build_livres.py`](tools/build_livres.py) (`15` textes synchronisés).
+  - Extension de [`tools/build_nav.py`](tools/build_nav.py) et [`css/style.css`](css/style.css) pour injecter la section **Campagnes (`C.I`)** après les Appendices sur l'ensemble des **`22` pages** du site, plus ajout de l'onglet et lien Pilotage **What's New (Campagne Nadir)** dans [`doc_viewer.html`](doc_viewer.html), [`js/doc_viewer.js`](js/doc_viewer.js), [`tools/check_liens.py`](tools/check_liens.py) (`319` textes vérifiés) et [`index.html`](index.html).
+- **Tableau Kanban Campagne (`board-campagne-nadir`)** : création et suivi complet dans [`data/kanban_rp.json`](data/kanban_rp.json) (`CAM-001` à `CAM-018`) couvrant assets originaux, équipage, pré-tirés, adversaires, vaisseau, scénarios, table VTT et playtest Montréal.
+- **Alignement Canonique Codex & Atlas (`Le Nadir` & `Avaleur de Mondes`)** :
+  - Renommage global *Aeschylus* ➔ ***Le Nadir* (ex-*INS Tacitus*)** dans [`data/livre_5.json`](data/livre_5.json), [`livre_11.html`](livre_11.html), [`data/livre_11.json`](data/livre_11.json), [`content/livre_11/`](content/livre_11/), [`atlas_mondes.html`](atlas_mondes.html), [`atlas_3d.html`](atlas_3d.html) et [`Killtime/Killtime/lore/timelines/hybris_history.html`](Killtime/Killtime/lore/timelines/hybris_history.html).
+  - Expansion cosmologique de l'**Avaleur de Mondes** dans [`data/atlas_mondes.json`](data/atlas_mondes.json) (`avaleur` et `lieu-ventre-avaleur`) : échelle petite galaxie, 7 zones, noir absolu, gravité sur les parois, Zéro-G central (*Train de Débris*), pluies de débris permanentes et poussée digestive vers les intestins.
 
 *Plage : commits `04b6a11` ➔ `HEAD` · Tickets clôturés : `PJ-001..PJ-027` (`27/27` sur `board-createur-pj`), `RP-187..RP-190`, `RP-224`, `RP-258` (et volets Fiche PJ de `RP-207`, `RP-222`, `RP-223`).*
 

@@ -1,0 +1,81 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Jack Blyss",
+  "age": "38",
+  "sexe": "M",
+  "monde": "Flotte marchande Haman (Mission 2)",
+  "race": "humain",
+  "gift": 1,
+  "profile": "elite",
+  "pillarMajor": "agi",
+  "pillarMinor": "con",
+  "attributes": {
+    "for": "3",
+    "agi": "4",
+    "con": "4",
+    "rap": "3",
+    "int": "2",
+    "cha": "2",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "3",
+  "metierEpoque": "E4",
+  "metier": "6",
+  "evenement": "3",
+  "pureHistoryRoll": false,
+  "ancrage": "Chef de sécurité et commandant d'escouade du Cargo Haman (Mission 2). Mène les contre-attaques au fusil laser léger et taser de contact.",
+  "skills": [
+    "skTir-1",
+    "skTir-2",
+    "skLeadership-1",
+    "skManiement-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "fusil-laser-leger",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "matraque-paralysante",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-lourde-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 8,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

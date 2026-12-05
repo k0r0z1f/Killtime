@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <pattern id="tactGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#142642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="tactGridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#tactGrid)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1d3557" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="hullGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f2340"/>
+      <stop offset="50%" stop-color="#0b182e"/>
+      <stop offset="100%" stop-color="#0d1b33"/>
+    </linearGradient>
+    <linearGradient id="warpGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="bioGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    
+  </defs>
+
+  <!-- Fond blueprint -->
+  <rect width="1200" height="680" fill="#070d19"/>
+  <rect x="28" y="84" width="820" height="534" rx="8" fill="#081020" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="28" y="84" width="820" height="534" rx="8" fill="url(#tactGridMajor)" opacity="0.85"/>
+
+  <!-- En-tête -->
+  <rect x="28" y="18" width="1144" height="54" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="48" y="42" font-family="monospace" font-size="16" font-weight="800" fill="#38bdf8" letter-spacing="1.5">LE NADIR — PONT 4 : SOUTE &amp; SERRE HYDROPONIQUE</text>
+  <text x="48" y="60" font-family="monospace" font-size="11" fill="#94a3b8" letter-spacing="0.8">SERRE DE DARENA (PROUE) · GRANDE SOUTE · BAIE NAVETTE</text>
+  <rect x="860" y="28" width="294" height="32" rx="6" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.2"/>
+  <text x="1007" y="49" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#10b981">PONT 4 / 4 — SOUTE &amp; SERRE</text>
+
+  <!-- Axe central & boussole -->
+  <line x1="55" y1="350" x2="825" y2="350" stroke="#0e7490" stroke-width="0.9" stroke-dasharray="6,6" opacity="0.45"/>
+
+  <!-- Corps du plan -->
+  
+  <path d="M 75,350 L 250,215 L 490,192 L 735,192 L 775,245 L 775,455 L 735,508 L 490,508 L 250,485 Z" fill="url(#hullGrad)" stroke="#38bdf8" stroke-width="2.4" filter="url(#softGlow)"/>
+  <path d="M 92,350 L 248,228 L 325,228 L 325,472 L 248,472 Z" fill="url(#bioGlow)" stroke="#10b981" stroke-width="2.2"/>
+  <rect x="175" y="280" width="55" height="22" rx="4" fill="#064e3b" stroke="#10b981"/>
+  <rect x="175" y="314" width="55" height="22" rx="4" fill="#064e3b" stroke="#10b981"/>
+  <rect x="175" y="364" width="55" height="22" rx="4" fill="#064e3b" stroke="#10b981"/>
+  <rect x="175" y="398" width="55" height="22" rx="4" fill="#064e3b" stroke="#10b981"/>
+  <circle cx="272" cy="350" r="24" fill="#073b32" stroke="#10b981" stroke-width="1.5"/>
+  <text x="272" y="353" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#10b981">DARENA</text>
+  <text x="210" y="454" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#10b981">HYDROPONICS · MAGIE AIR/NATURE</text>
+  <rect x="320" y="336" width="12" height="28" rx="2" fill="#f43f5e" fill-opacity="0.35" stroke="#f43f5e" stroke-width="1.4"/>
+  <rect x="335" y="232" width="235" height="236" rx="6" fill="#10213b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="355" y="248" width="38" height="28" fill="#163254" stroke="#0e7490"/>
+  <rect x="400" y="248" width="38" height="28" fill="#163254" stroke="#0e7490"/>
+  <rect x="355" y="424" width="44" height="28" fill="#163254" stroke="#0e7490"/>
+  <rect x="408" y="424" width="32" height="28" fill="#163254" stroke="#0e7490"/>
+  <text x="452" y="354" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#f1f5f9">GRANDE SOUTE</text>
+  <rect x="415" y="196" width="76" height="32" rx="3" fill="#291220" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="453" y="216" text-anchor="middle" font-family="monospace" font-size="9" fill="#f43f5e">SAS BÂBORD</text>
+  <rect x="415" y="472" width="76" height="32" rx="3" fill="#291220" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="453" y="492" text-anchor="middle" font-family="monospace" font-size="9" fill="#f43f5e">SAS TRIBORD</text>
+  <rect x="505" y="204" width="60" height="24" rx="2" fill="#1c1917" stroke="#f59e0b" stroke-dasharray="3,2"/>
+  <rect x="505" y="472" width="60" height="24" rx="2" fill="#1c1917" stroke="#f59e0b" stroke-dasharray="3,2"/>
+  <rect x="580" y="242" width="165" height="216" rx="6" fill="#132847" stroke="#38bdf8" stroke-width="1.6"/>
+  <polygon points="605,350 660,305 715,315 715,385 660,395" fill="#10294a" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="665" y="354" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#38bdf8">NAVETTE D'ASSAUT</text>
+  <rect x="745" y="305" width="26" height="90" fill="#f43f5e" fill-opacity="0.25" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="758" y="354" text-anchor="middle" font-family="monospace" font-size="8" fill="#f43f5e" transform="rotate(-90 758 354)">RAMPE ARRIÈRE</text>
+  <g transform="translate(342,337)">
+      <rect width="26" height="26" rx="4" fill="#0f2942" stroke="#38bdf8" stroke-width="1.4"/>
+      <path d="M 6 10 L 13 4 L 20 10 M 6 16 L 13 22 L 20 16" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
+    </g>
+  <g transform="translate(539,337)">
+      <rect width="26" height="26" rx="4" fill="#0f2942" stroke="#38bdf8" stroke-width="1.4"/>
+      <path d="M 6 10 L 13 4 L 20 10 M 6 16 L 13 22 L 20 16" fill="none" stroke="#38bdf8" stroke-width="1.3"/>
+    </g>
+  <g transform="translate(152,350)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#10b981" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#10b981">1</text>
+    </g>
+  <g transform="translate(452,315)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">2</text>
+    </g>
+  <g transform="translate(665,275)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">3</text>
+    </g>
+  <g transform="translate(453,212)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#f43f5e" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#f43f5e">4</text>
+    </g>
+  <g transform="translate(535,216)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#f59e0b">5</text>
+    </g>
+  <g transform="translate(552,315)">
+      <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+      <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">6</text>
+    </g>
+
+
+  <!-- Panneau Légende -->
+  <rect x="864" y="84" width="308" height="534" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="882" y="112" font-family="monospace" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="1">LÉGENDE TACTIQUE</text>
+  <line x1="882" y1="124" x2="1152" y2="124" stroke="#1d3557" stroke-width="1"/>
+  
+        <g transform="translate(882, 148)">
+          <circle cx="12" cy="11" r="11" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#10b981">1</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Serre Hydroponique</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Jardins secrets de Darena (Nature &amp; Magie Air)</text>
+        </g>
+        <g transform="translate(882, 196)">
+          <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">2</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Grande Soute</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Butin, pièces détachées &amp; pont roulant</text>
+        </g>
+        <g transform="translate(882, 244)">
+          <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">3</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Baie Navette &amp; Rampe</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Hangar de la navette d'assaut &amp; débarquement</text>
+        </g>
+        <g transform="translate(882, 292)">
+          <circle cx="12" cy="11" r="11" fill="#f43f5e" fill-opacity="0.18" stroke="#f43f5e" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#f43f5e">4</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Sas d'Abordage (x2)</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">SAS bâbord/tribord pour sorties EVA &amp; assauts</text>
+        </g>
+        <g transform="translate(882, 340)">
+          <circle cx="12" cy="11" r="11" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#f59e0b">5</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Cales Anti-Scan</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Doubles-fonds plombés/arcaniques (contrebande)</text>
+        </g>
+        <g transform="translate(882, 388)">
+          <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">6</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Monte-Charge &amp; Asc.</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Liaison directe avec les ponts supérieurs</text>
+        </g>
+
+  <!-- Clé couleurs en bas de légende -->
+  <line x1="882" y1="538" x2="1152" y2="538" stroke="#1d3557" stroke-width="1"/>
+  <g transform="translate(882, 550)" font-family="sans-serif" font-size="10.5" fill="#94a3b8">
+    <rect x="0" y="0" width="12" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="18" y="9">Cloison / Structure</text>
+    <rect x="138" y="0" width="12" height="10" rx="2" fill="#f43f5e" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1"/>
+    <text x="156" y="9">Sas / Porte</text>
+    <rect x="0" y="20" width="12" height="10" rx="2" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1"/>
+    <text x="18" y="29">Système Warp</text>
+    <rect x="138" y="20" width="12" height="10" rx="2" fill="#10b981" fill-opacity="0.3" stroke="#10b981" stroke-width="1"/>
+    <text x="156" y="29">Hydroponics</text>
+    <text x="0" y="52" font-family="monospace" font-size="10" fill="#38bdf8">ÉCHELLE : 1 CASE = 1,5 m (20 px)</text>
+  </g>
+
+  <!-- Barre pied de page -->
+  <rect x="28" y="628" width="1144" height="34" rx="6" fill="#0b1426" stroke="#1d3557" stroke-width="1"/>
+  <text x="48" y="649" font-family="monospace" font-size="11" fill="#38bdf8">◀ PROUE (AVANT)</text>
+  <text x="440" y="649" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#94a3b8">LE NADIR (ex-INS TACITUS) · 115 m × 54 m · FURTIVITÉ ARCANIQUE</text>
+  <text x="828" y="649" text-anchor="end" font-family="monospace" font-size="11" fill="#38bdf8">POUPE (ARRIÈRE) ▶</text>
+  <text x="1154" y="649" text-anchor="end" font-family="monospace" font-size="10.5" fill="#f59e0b">COQUE 8000 · MOTEURS 4000 · SUP 2000 PV</text>
+</svg>

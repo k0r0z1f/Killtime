@@ -1,0 +1,80 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Niki",
+  "age": "28",
+  "sexe": "F",
+  "monde": "Flotte marchande Haman (Mission 2)",
+  "race": "humain",
+  "gift": 2,
+  "profile": "elite",
+  "pillarMajor": "agi",
+  "pillarMinor": "rap",
+  "attributes": {
+    "for": "2",
+    "agi": "4",
+    "con": "2",
+    "rap": "4",
+    "int": "3",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "5",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "2",
+  "metierEpoque": "E4",
+  "metier": "5",
+  "evenement": "2",
+  "pureHistoryRoll": false,
+  "ancrage": "Tireuse d'élite postée dans les coursives supérieures du Cargo Haman (Mission 2). Couvre la baie avec un fusil laser de précision.",
+  "skills": [
+    "skTir-1",
+    "skTir-2",
+    "skObservation-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "fusil-laser-de-precision",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "charge-laser-standard-10",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 10,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

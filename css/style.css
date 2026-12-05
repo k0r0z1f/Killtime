@@ -501,6 +501,13 @@ body::before {
     padding-top: 16px;
 }
 
+.nav-section-label.campagne {
+    color: var(--matrix-emerald);
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 10px;
+    padding-top: 16px;
+}
+
 .nav-section-count {
     font-size: 0.62rem;
     font-weight: 400;

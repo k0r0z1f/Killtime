@@ -38,6 +38,9 @@ RE_APPENDICE_B = re.compile(
 RE_APPENDICE_C = re.compile(
     r'(group-tag">A\.III</span>.*?<ul class="nav-items-list">)(.*?)(</ul>)',
     re.S)
+RE_CAMPAGNE_I = re.compile(
+    r'(group-tag">C\.I</span>.*?<ul class="nav-items-list">)(.*?)(</ul>)',
+    re.S)
 RE_PILOTAGE = re.compile(
     r'(group-tag">◆</span>.*?<span>Pilotage</span>.*?<ul class="nav-items-list">)(.*?)(</ul>)',
     re.S)
@@ -178,6 +181,31 @@ def entrees_appendice_objets(page):
     return '\n'.join(lignes) + '\n                        '
 
 
+def entrees_campagne_nadir(page):
+    """Rendu des <li> du groupe Campagne I (C.I) depuis chroniques_nadir/livre_campagne.json."""
+    p = os.path.join(RACINE, 'chroniques_nadir', 'livre_campagne.json')
+    if not os.path.exists(p):
+        return ''
+    with open(p, encoding='utf-8') as f:
+        d = json.load(f)
+    propre = (page == 'campagne_nadir.html')
+    items = [s for s in d.get('sections', []) if s.get('titre')]
+    lignes = []
+    for k, s in enumerate(items):
+        sid = s['id']
+        if propre:
+            href = '#%s' % sid
+        elif k > 0:
+            href = 'campagne_nadir.html#%s' % sid
+        else:
+            href = 'campagne_nadir.html'
+        texte = '%s %s' % (s.get('symbole', ''), s.get('nav', s['titre']))
+        lignes.append(
+            '                            <li><a href="%s" class="nav-item-link">'
+            '<span>%s</span></a></li>' % (href, texte.strip()))
+    return '\n'.join(lignes) + '\n                        '
+
+
 PILOTAGE_LIENS = [
     ('roadmap.html', 'Roadmap Projet (Kanban)'),
     ('financement.html', 'Financement Kickstarter'),
@@ -188,6 +216,7 @@ PILOTAGE_LIENS = [
     ('tactics_evolution.html', 'Évolution Tactique (Fleur Git)'),
     ('project_evolution.html', 'Évolution Projet (6 Sphères)'),
     ('doc_viewer.html?doc=whats-new', "What's New (Système RP)"),
+    ('doc_viewer.html?doc=whats-new-campagne', "What's New (Campagne Nadir)"),
     ('doc_viewer.html?doc=baseline', 'Mécaniques de Base (6f497f7)'),
     ('doc_viewer.html?doc=readme', 'README Projet'),
 ]
@@ -241,6 +270,11 @@ def regenere(page):
     if RE_APPENDICE_C.search(out):
         out = RE_APPENDICE_C.sub(
             lambda m: m.group(1) + '\n' + entrees_appendice_objets(page) + m.group(3),
+            out
+        )
+    if RE_CAMPAGNE_I.search(out):
+        out = RE_CAMPAGNE_I.sub(
+            lambda m: m.group(1) + '\n' + entrees_campagne_nadir(page) + m.group(3),
             out
         )
     ver = lire_version()

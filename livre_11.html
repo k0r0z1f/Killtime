@@ -146,6 +146,7 @@
                             <li><a href="tactics_evolution.html" class="nav-item-link"><span>Évolution Tactique (Fleur Git)</span></a></li>
                             <li><a href="project_evolution.html" class="nav-item-link"><span>Évolution Projet (6 Sphères)</span></a></li>
                             <li><a href="doc_viewer.html?doc=whats-new" class="nav-item-link"><span>What's New (Système RP)</span></a></li>
+                            <li><a href="doc_viewer.html?doc=whats-new-campagne" class="nav-item-link"><span>What's New (Campagne Nadir)</span></a></li>
                             <li><a href="doc_viewer.html?doc=baseline" class="nav-item-link"><span>Mécaniques de Base (6f497f7)</span></a></li>
                             <li><a href="doc_viewer.html?doc=readme" class="nav-item-link"><span>README Projet</span></a></li>
                         </ul>
@@ -507,6 +508,33 @@
                             <li><a href="appendice_objets.html#cat-terrain-survie" class="nav-item-link"><span>C.10 Outillage & Terrain</span></a></li>
                         </ul>
                     </div>
+                    <!-- CATÉGORIE : CAMPAGNES -->
+                    <div class="nav-section-label campagne">
+                        <span class="nav-section-title">Campagnes</span>
+                        <span class="nav-section-count">C.I</span>
+                    </div>
+                    <!-- CAMPAGNE I -->
+                    <div class="nav-group">
+                        <button class="nav-group-header">
+                            <div class="group-meta">
+                                <span class="group-tag">C.I</span>
+                                <span>Chroniques du Nadir</span>
+                            </div>
+                            <svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
+                        <ul class="nav-items-list">
+                            <li><a href="campagne_nadir.html" class="nav-item-link"><span>I. Cadre & Arc de Campagne</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-vaisseau" class="nav-item-link"><span>II. Le Vaisseau : Le Nadir</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-equipage" class="nav-item-link"><span>III. Équipage PNJ à Bord</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-pretires" class="nav-item-link"><span>IV. Pré-tirés PJ (5 Recrues)</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-acte-0" class="nav-item-link"><span>V. Acte 0 : Recrutés</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-mission-1" class="nav-item-link"><span>VI. Mission 1 : Dan Morissherc</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-suite" class="nav-item-link"><span>VII. Mission 2 & L'Avaleur</span></a></li>
+                        </ul>
+                    </div>
                 </nav>
             </aside>
 
@@ -569,7 +597,7 @@
                         </div>
                         <div class="telemetry-row">
                             <span class="telemetry-label">Vaisseau Amiral :</span>
-                            <span class="telemetry-val">L'Aeschylus (Warp)</span>
+                            <span class="telemetry-val">Le Nadir (ex-INS Tacitus)</span>
                         </div>
                         <div class="telemetry-row">
                             <span class="telemetry-label">Cités &amp; Lieux :</span>
@@ -620,7 +648,7 @@
                     } else if (filter === 'space') {
                         report.textContent = 'Filtre Spatial : Galaxie d\'Aurion, Galaxie Centrale, Galaxie Sans Étoiles et les 5 systèmes stellaires cartographiés.';
                     } else if (filter === 'planets') {
-                        report.textContent = 'Filtre Planétaire : Hybris (Héros), Vardis (Forteresse), Nefris (Ruines), Cléia (Cléiennes), Karkjiue (Mikyais), Terre & L\'Aeschylus.';
+                        report.textContent = 'Filtre Planétaire : Hybris (Héros), Vardis (Forteresse), Nefris (Ruines), Cléia (Cléiennes), Karkjiue (Mikyais), Terre & Le Nadir.';
                     } else if (filter === 'poi') {
                         report.textContent = 'Filtre Tactique : Brum\'korath, Haliriel, Kingston, The Watcher, Village Nythari, Atraxia, Le Nexus d\'Aurion & Bases A13/B5.';
                     }

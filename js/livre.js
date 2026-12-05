@@ -110,15 +110,16 @@
         var scope = document.querySelector('main[data-livre]');
         if (!scope) return;
         var n = scope.getAttribute('data-livre');
+        var src = scope.getAttribute('data-src') || ('data/livre_' + n + '.json');
         var entete = document.getElementById('lxEntete');
         var contenu = document.getElementById('lxContenu');
         var d;
         try {
-            var res = await fetch('data/livre_' + n + '.json', { cache: 'no-store' });
+            var res = await fetch(src, { cache: 'no-store' });
             if (!res.ok) throw new Error('HTTP ' + res.status);
             d = await res.json();
         } catch (e) {
-            var msg = errBox('Données Livre ' + n + ' introuvables (data/livre_' + n + '.json).');
+            var msg = errBox('Données Livre ' + n + ' introuvables (' + src + ').');
             if (entete) entete.innerHTML = msg;
             if (contenu) contenu.innerHTML = msg;
             return;

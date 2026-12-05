@@ -1,0 +1,74 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Herc",
+  "age": "34",
+  "sexe": "M",
+  "monde": "Système frontalier (Cible Mission 1)",
+  "race": "humain",
+  "gift": 0,
+  "profile": "elite",
+  "pillarMajor": "for",
+  "pillarMinor": "con",
+  "attributes": {
+    "for": "4",
+    "agi": "3",
+    "con": "4",
+    "rap": "2",
+    "int": "2",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "3",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "4",
+  "metierEpoque": "E4",
+  "metier": "4",
+  "evenement": "1",
+  "pureHistoryRoll": false,
+  "ancrage": "Colosse et garde du corps personnel de Dan Morissherc (Mission 1). Tient le comptoir et bloque l'accès à l'arrière-boutique.",
+  "skills": [
+    "skManiement-1",
+    "skManiement-2",
+    "skIntimidation-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "gourdin-matraque",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-1",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 7,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

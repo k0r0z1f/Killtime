@@ -758,7 +758,7 @@
     [
      "<strong>1 001 à 10 000 dégâts</strong>",
      "Armes lourdes de vaisseaux spatiaux, lasers arcaniques, torpilles",
-     "<strong>Porte-avions :</strong> Contrôle (Ess 3 000 pts), Ponts (Sup 6 000 pts),\n                                        Flancs (Ess 6 000 pts).<br><strong>Croiseur Spatial (Aeschylus) :</strong> Coque\n                                        (Ess 8 000 pts), Moteurs (Ess 4 000 pts), Nacelles & Lasers (Sup 2 000 pts)."
+     "<strong>Porte-avions :</strong> Contrôle (Ess 3 000 pts), Ponts (Sup 6 000 pts),\n                                        Flancs (Ess 6 000 pts).<br><strong>Croiseur Spatial (Le Nadir, ex-INS Tacitus) :</strong> Coque\n                                        (Ess 8 000 pts), Moteurs (Ess 4 000 pts), Nacelles & Lasers (Sup 2 000 pts)."
     ],
     [
      "<strong>10 001+ dégâts</strong>",
@@ -1311,7 +1311,7 @@
     ],
     "palier_texte": "1 001 à 10 000 dégâts",
     "armement": "Armes lourdes de vaisseaux spatiaux, lasers arcaniques, torpilles",
-    "exemples": "Porte-avions : Contrôle (Ess 3 000 pts), Ponts (Sup 6 000 pts), Flancs (Ess 6 000 pts).Croiseur Spatial (Aeschylus) : Coque (Ess 8 000 pts), Moteurs (Ess 4 000 pts), Nacelles & Lasers (Sup 2 000 pts)."
+    "exemples": "Porte-avions : Contrôle (Ess 3 000 pts), Ponts (Sup 6 000 pts), Flancs (Ess 6 000 pts).Croiseur Spatial (Le Nadir, ex-INS Tacitus) : Coque (Ess 8 000 pts), Moteurs (Ess 4 000 pts), Nacelles & Lasers (Sup 2 000 pts)."
    },
    {
     "palier_pv": [

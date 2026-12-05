@@ -663,7 +663,7 @@
       "civilisation": "chantiers navals impériaux",
       "affiliation": "Empire (monde central)",
       "statut": "notes auteur 2026-10-19",
-      "notes": "Monde-forge central : l'Aeschylus y fut construit sur commande impériale, volé à la livraison par le Capitaine balafré — humiliation impériale, destroyers aux trousses.",
+      "notes": "Monde-forge central : l'INS Tacitus (rebaptisé Le Nadir) y fut construit sur commande impériale, volé à la livraison par le Capitaine balafré — humiliation impériale, destroyers aux trousses.",
       "source": "notes auteur 2026-10-19",
       "liens": [
         {
@@ -675,11 +675,11 @@
       "_ny": 49.91342381620069
     },
     {
-      "id": "aeschylus",
+      "id": "nadir",
       "systeme": "mobile (Avaleur de Mondes)",
       "etoile": "—",
       "zone_eliane": "n.d. — mobile (base : Avaleur de Mondes)",
-      "planete": "L'Aeschylus",
+      "planete": "Le Nadir",
       "type_corps": "vaisseau",
       "souche_vie": [
         "C",
@@ -697,7 +697,7 @@
       "civilisation": "équipage clandestin",
       "affiliation": "Pirates (base : Avaleur de Mondes)",
       "statut": "documenté + notes auteur 2026-10-19",
-      "notes": "Construit sur Ferron sur commande impériale, livré puis volé par le Capitaine balafré. Passe la majorité de son existence à bord de l'Avaleur de Mondes. Base principale : ventre-refuge-monde de l'Avaleur (dérive lente vers le système digestif, villes près de l'entrée).",
+      "notes": "Construit sur Ferron sur commande impériale sous le nom INS Tacitus, livré puis volé et rebaptisé Le Nadir par le Capitaine balafré. Passe la majorité de son existence à bord de l'Avaleur de Mondes. Base principale : ventre-refuge-monde de l'Avaleur (dérive lente vers le système digestif, villes près de l'entrée).",
       "source": "livre_11.html:948-966 + notes auteur 2026-10-19",
       "liens": [
         {
@@ -710,7 +710,8 @@
         }
       ],
       "_nx": 364.29846274611003,
-      "_ny": 470.0865761837993
+      "_ny": 470.0865761837993,
+      "alias": "ex-INS Tacitus"
     },
     {
       "id": "avaleur",
@@ -723,17 +724,17 @@
         "X"
       ],
       "especes": [
-        "Entité ultradimensionnelle (taille système planétaire)"
+        "Entité hyperdimensionnelle (taille d'une petite galaxie, 7 zones internes)"
       ],
-      "gravite": "variable",
-      "atmosphere": "n.d.",
+      "gravite": "radiale sur les parois · Zéro-G au centre (Train de Débris)",
+      "atmosphere": "variable selon zones (noir absolu interne)",
       "tech_niveau": 0,
-      "tech_label": "cosmologique (digestion très lente, rayonnements type trou noir + 5e Force)",
-      "magie": "Variable (transits dimensionnels)",
-      "civilisation": "aucune (entité)",
+      "tech_label": "cosmologique (7 zones, digestion très lente, rayonnements type trou noir + 5e Force)",
+      "magie": "Variable (transits hyperdimensionnels)",
+      "civilisation": "aucune (entité — abrite survivants en Zone 2)",
       "affiliation": "—",
-      "statut": "notes auteur 2026-10-19",
-      "notes": "Entité vivante cosmologique : dérive active, chasse tout ce qui se présente, transits inter-univers et intra-univers par d'autres dimensions. Digestion de matière très très lente avec rayonnements progressifs type trou noir, avec un peu de 5e Force. L'Aeschylus vit dans son ventre-refuge-monde, en dérive très lente vers le système digestif — villes et settlements près de l'entrée.",
+      "statut": "notes auteur 2026-10-19 + expansion 2026-12-05",
+      "notes": "Entité hyperdimensionnelle de la taille d'une petite galaxie : avale des planètes entières qui explosent à l'impact dès la Zone 1 (Gueule). Divisée en 7 zones : noir absolu interne (tout feu/lumière visible au loin), gravité sur les parois, Zéro-G axial (Train de Débris) et pluies de débris permanentes (pires quand le ver mange, chutes parfois lourdes). Tout est poussé tranquillement mais parfois très violemment vers les intestins (voyage de millions d'années depuis la bouche), changeant rapidement le terrain à petite échelle pour les colonies.",
       "source": "notes auteur 2026-10-19",
       "liens": [
         {
@@ -1372,11 +1373,11 @@
       "_ny": 314.25
     },
     {
-      "id": "esp-equipage-de-l-aeschylus",
+      "id": "esp-equipage-du-nadir",
       "systeme": "mobile (Avaleur de Mondes)",
       "etoile": "—",
       "zone_eliane": "n.d. — mobile (base : Avaleur de Mondes)",
-      "planete": "Équipage de l'Aeschylus",
+      "planete": "Équipage du Nadir",
       "type_corps": "espece",
       "souche_vie": [
         "C",
@@ -1390,9 +1391,9 @@
       "tech_label": "Warp FTL, furtivité arcanique & chirurgie (4-5)",
       "magie": "Variable (équipage multi-souches)",
       "civilisation": "Confrérie pirate libre (base : Avaleur de Mondes)",
-      "affiliation": "Pirates de l'Aeschylus (traqués par l'Empire)",
+      "affiliation": "Pirates du Nadir (traqués par l'Empire)",
       "statut": "documenté (Livre XI §44.3) + notes auteur 2026-10-19",
-      "notes": "Équipage d'élite réuni autour du Capitaine balafré après le vol de l'Aeschylus à Ferron : Sara (seconde aux cheveux pourpres), Max (chef mécanicien du convertisseur Warp), Gunther (chirurgien cynique) et Babushka (pilote sous gravité variable).",
+      "notes": "Équipage d'élite réuni autour du Capitaine balafré après le vol du Nadir à Ferron : Sara (seconde aux cheveux pourpres), Max (chef mécanicien du convertisseur Warp), Gunther (chirurgien cynique) et Babushka (pilote sous gravité variable).",
       "source": "livre_11.html:948-966 + notes auteur 2026-10-19 (espèce)",
       "liens": [
         {
@@ -1404,7 +1405,7 @@
           "url": "livre_12.html#chap-48"
         }
       ],
-      "hote": "L'Aeschylus",
+      "hote": "Le Nadir",
       "_nx": 550.72,
       "_ny": 324.24
     },
@@ -1427,7 +1428,7 @@
       "civilisation": "Corporations d'ingénieurs et ouvriers de cales orbitales",
       "affiliation": "Empire Galactique (Monde-forge de Ferron)",
       "statut": "notes auteur 2026-10-19",
-      "notes": "Populations ouvrières et ingénieurs navals adaptés à la gravité de 1.12 g et aux smogs industriels de Ferron. Bâtisseurs des grands croiseurs impériaux et de l'Aeschylus.",
+      "notes": "Populations ouvrières et ingénieurs navals adaptés à la gravité de 1.12 g et aux smogs industriels de Ferron. Bâtisseurs des grands croiseurs impériaux et du Nadir.",
       "source": "notes auteur 2026-10-19 (espèce)",
       "liens": [
         {
@@ -1458,7 +1459,7 @@
       "civilisation": "Flotte de défense orbitale & sécurité des cales",
       "affiliation": "Empire Galactique (Commandement de Ferron)",
       "statut": "notes auteur 2026-10-19",
-      "notes": "Garnison multi-souches et escadres de destroyers assurant la garde des chantiers navals de Ferron. Humiliée lors du vol de l'Aeschylus à la livraison par le Capitaine balafré ; mène depuis la traque avec Tiber-Bastion.",
+      "notes": "Garnison multi-souches et escadres de destroyers assurant la garde des chantiers navals de Ferron. Humiliée lors du vol du Nadir à la livraison par le Capitaine balafré ; mène depuis la traque avec Tiber-Bastion.",
       "source": "notes auteur 2026-10-19 (espèce)",
       "liens": [
         {
@@ -1589,7 +1590,7 @@
       "civilisation": "forteresse + cale de réparation",
       "affiliation": "Empire (verrou militaire)",
       "statut": "nouveau — génération 2026-10-19 (à valider)",
-      "notes": "Verrou du front : verrous orbitaux, cales de réparation pour les destroyers traquant l'Aeschylus. Carénages lourds renvoyés à Ferron.",
+      "notes": "Verrou du front : verrous orbitaux, cales de réparation pour les destroyers traquant Le Nadir. Carénages lourds renvoyés à Ferron.",
       "source": "génération auteur 2026-10-19",
       "liens": [
         {
@@ -2401,7 +2402,7 @@
       "etoile": "Vardis-Major",
       "zone_eliane": "Zone 02 — Aurion Nexus (Capricius)",
       "planete": "Ceinture d'Astéroïdes Tactique de Janus",
-      "alias": "Cache de Ravitaillement de l'Aeschylus",
+      "alias": "Cache de Ravitaillement du Nadir",
       "type_corps": "station",
       "souche_vie": [
         "C",
@@ -2418,7 +2419,7 @@
       "civilisation": "caches pirates & champ de ruines spatiales",
       "affiliation": "Pirates / Résistance (contesté par l'Empire)",
       "statut": "documenté (Livre XI §43.2, Atlas 3D)",
-      "notes": "Ceinture d'astéroïdes et d'épaves de cuirassés entre Vardis et Nefris. Abrite la cache où le Capitaine balafré ravitaille l'Aeschylus en cristaux de propulsion Warp.",
+      "notes": "Ceinture d'astéroïdes et d'épaves de cuirassés entre Vardis et Nefris. Abrite la cache où le Capitaine balafré ravitaille Le Nadir en cristaux de propulsion Warp.",
       "source": "livre_11.html:711-712, atlas_3d.html:671-681",
       "liens": [
         {
@@ -2426,7 +2427,7 @@
           "url": "livre_11.html#chap-43"
         },
         {
-          "titre": "Atlas 3D — Cache de l'Aeschylus",
+          "titre": "Atlas 3D — Cache du Nadir",
           "url": "atlas_3d.html"
         }
       ],
@@ -3865,8 +3866,8 @@
       "systeme": "mobile interdimentionnel",
       "etoile": "—",
       "zone_eliane": "n.d. — mobile interdimentionnel",
-      "planete": "Villes-Refuges de l'Entrée de l'Avaleur",
-      "alias": "Port d'attache de l'Aeschylus",
+      "planete": "Villes-Refuges de la Zone 2 (Avaleur)",
+      "alias": "Parois du Gosier · Zone de Crash du Nadir",
       "type_corps": "lieu",
       "souche_vie": [
         "C",
@@ -3875,21 +3876,21 @@
         "X"
       ],
       "especes": [
-        "Pirates, contrebandiers, exilés multi-souches & équipage de l'Aeschylus"
+        "Survivants multiethniques à majorité humaine, pirates, colons de canyon & éleveurs"
       ],
-      "gravite": "variable (gravité interne de l'entité)",
-      "atmosphere": "poches respirables près de l'entrée du gosier-monde",
+      "gravite": "radiale sur les parois (Zéro-G vers l'axe central)",
+      "atmosphere": "poches respirables · noir absolu (feux repérables de très loin)",
       "tech_niveau": 4,
-      "tech_label": "Assemblage d'épaves, quais pirates & récup Warp (4)",
+      "tech_label": "Assemblage d'épaves, cités-refuges & récup Warp (4)",
       "magie": "Variable (rayonnement 5e Force & digestion cosmologique)",
-      "civilisation": "Villes franches et settlements accrochés près de l'entrée",
-      "affiliation": "Pirates & Hors-la-loi (Hors juridiction de l'Empire)",
-      "statut": "notes auteur 2026-10-19",
-      "notes": "Villes et settlements bâtis à partir de vaisseaux amarrés près de l'entrée du ventre-monde de l'Avaleur de Mondes, en dérive très lente vers son système digestif (rayonnement type trou noir + 5e Force). Base principale de l'Aeschylus.",
+      "civilisation": "Cités multiethniques, ranchs & campements cachés en Zone 2",
+      "affiliation": "Hors juridiction impériale (factions de cité & survivants locaux)",
+      "statut": "notes auteur 2026-10-19 + expansion 2026-12-05",
+      "notes": "Infime fraction de la Zone 2 de l'Avaleur de Mondes : hors du broyage de Z1 mais toujours soumise aux pluies de débris (pires quand le ver mange), aux chutes destructrices du Train central et à une poussée digestive lente mais parfois violente vers le fond qui oblige villes et villages à repousser constamment le terrain ou déplacer leurs installations. Trois sites clés autour du crash du Nadir : cité de survivants multiethnique (sûre mais contraignante), canyon isolé (vaisseau caché, dangereux) ou ranch local (impact mortel, ennemis immédiats, épave exposée dans le noir absolu).",
       "source": "notes auteur 2026-10-19",
       "liens": [
         {
-          "titre": "Livre XI §44.3 — L'Aeschylus",
+          "titre": "Livre XI §44.3 — Le Nadir",
           "url": "livre_11.html#chap-44"
         }
       ],
@@ -4278,11 +4279,11 @@
       "id": "resistance-pirates",
       "nom": "Résistance Interstellaire & Flotte Pirate",
       "type": "alliance",
-      "echelle": "Cellules d'Atraxia (A13/B5), Base Astéroïde Nefris, Starlight Voyager, L'Aeschylus",
+      "echelle": "Cellules d'Atraxia (A13/B5), Base Astéroïde Nefris, Starlight Voyager, Le Nadir",
       "capitale": "Base Astéroïde de Nefris / Ventre de l'Avaleur de Mondes",
       "zone_eliane": "Zone 02 & espace interdimensionnel",
       "statut": "canon + notes auteur 2026-10-19",
-      "notes": "Réseau clandestin luttant contre l'Empire Galactique : cellules rebelles d'Atraxia (John, Erika, Mira, Doran), tribus Thaluns (Vardis) et Nefrisiennes (Nefris), Base Astéroïde de Nefris, vaisseau furtif Starlight Voyager et croiseur pirate L'Aeschylus du Capitaine balafré basé dans l'Avaleur de Mondes.",
+      "notes": "Réseau clandestin luttant contre l'Empire Galactique : cellules rebelles d'Atraxia (John, Erika, Mira, Doran), tribus Thaluns (Vardis) et Nefrisiennes (Nefris), Base Astéroïde de Nefris, vaisseau furtif Starlight Voyager et croiseur pirate Le Nadir du Capitaine balafré basé dans l'Avaleur de Mondes.",
       "source": "livre_11.html:948-1022,1228-1252 + notes auteur 2026-10-19"
     }
   ],
@@ -4372,7 +4373,7 @@
       "statut": "canon"
     },
     {
-      "from": "L'Aeschylus",
+      "from": "Le Nadir",
       "to": "Empire Galactique",
       "type": "resistance",
       "label": "pirates traqués",
@@ -4386,7 +4387,7 @@
       "statut": "auteur"
     },
     {
-      "from": "L'Aeschylus",
+      "from": "Le Nadir",
       "to": "Avaleur de Mondes",
       "type": "base",
       "label": "base principale (y vit la majorité du temps)",
@@ -4394,7 +4395,7 @@
     },
     {
       "from": "Ferron",
-      "to": "L'Aeschylus",
+      "to": "Le Nadir",
       "type": "origine",
       "label": "construit sur commande impériale, volé à la livraison",
       "statut": "auteur"

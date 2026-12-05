@@ -1,0 +1,985 @@
+{
+ "livre": "C.I",
+ "titre": "Chroniques du Nadir",
+ "version": 1,
+ "updated": "2026-12-05",
+ "source": "campagne_nadir.html",
+ "entete_html": "",
+ "sections": [
+  {
+   "id": "entete",
+   "symbole": null,
+   "titre": null,
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <div class=\"doc-badge-row\">\n                        <span class=\"doc-badge-pill\">\n                            <svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\"\n                                stroke-width=\"2\">\n                                <polygon points=\"12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2\" />\n                            </svg>\n                            Campagne I — Chroniques du Nadir\n                        </span>\n                        <span class=\"doc-badge-pill accent\">Époque [E4] · Spatial &amp; Arcanotech</span>\n                        <span class=\"doc-badge-pill live\">Playtest SysRP v0.9.0</span>\n                    </div>\n\n                    <h1 class=\"doc-title\">Campagne I : Chroniques du Nadir</h1>\n                    <p class=\"doc-lead\">\n                        Construit sur les chantiers impériaux de <strong>Ferron</strong> sous le matricule\n                        <strong><em>INS Tacitus</em></strong> et volé à la livraison par le Capitaine balafré, le croiseur\n                        Warp furtif rebaptisé <strong><em>Le Nadir</em></strong> sillonne les marges sous la traque des\n                        destroyers de l'Empire. Recrutés par <strong>Sara</strong> contre <em>« un très bon salaire,\n                        quoique variable »</em>, les héros des joueurs embarquent à bord d'un navire hanté par une panne\n                        critique du convertisseur Warp, une Dryade cachée dans les serres hydroponiques… et une bascule\n                        imminente hors de l'espace connu, droit face à l'émergence d'un <strong>Avaleur de Mondes</strong>.\n                    </p>\n\n                    <div style=\"display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 24px;\">\n                        <a href=\"kanban_rp.html\" class=\"btn-step\"\n                            style=\"display: inline-flex; width: auto; padding: 10px 18px; text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(15,23,42,0.9)); border: 1px solid var(--matrix-emerald); border-radius: 6px;\">\n                            <span>📋 Suivi Préparation (Kanban)</span>\n                        </a>\n                        <a href=\"tables.html\" class=\"btn-step\"\n                            style=\"display: inline-flex; width: auto; padding: 10px 18px; text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(15,23,42,0.9)); border: 1px solid var(--arcane-cyan); border-radius: 6px;\">\n                            <span>🎲 Ouvrir la Table VTT</span>\n                        </a>\n                        <a href=\"fiche_pj.html\" class=\"btn-step\"\n                            style=\"display: inline-flex; width: auto; padding: 10px 18px; text-decoration: none; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(15,23,42,0.9)); border: 1px solid var(--temporal-amber); border-radius: 6px;\">\n                            <span>🪪 Créateur de Fiches PJ</span>\n                        </a>\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-prologue",
+   "symbole": "I.",
+   "nav": "Cadre & Arc de Campagne",
+   "titre": "Cadre Canon & Arc de la Campagne",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Cette campagne s'inscrit directement dans le canon cosmologique du Système RP\n                        (<a href=\"livre_11.html#chap-45\">Livre XI §45</a> et <a href=\"atlas_mondes.html\">Atlas des Mondes</a>).\n                        Elle démarre comme une campagne de contrebande et de flibuste spatiale [E4], avant de basculer\n                        dans l'horreur cosmologique et l'exploration interdimensionnelle.\n                    </p>\n\n                    <h3>1.1 Contexte Canon du Secteur</h3>\n                    <ul>\n                        <li><strong>Le vol de l'<em>INS Tacitus</em> (<em>Le Nadir</em>) :</strong> Construit sur le\n                            monde-forge impérial de <strong>Ferron</strong> (système <em>Aurion-Forge</em>), ce croiseur\n                            Warp furtif de pointe a été <strong>volé à la livraison</strong> par le Capitaine balafré\n                            et rebaptisé <strong><em>Le Nadir</em></strong> — une humiliation majeure pour l'Empire.</li>\n                        <li><strong>La traque impériale :</strong> Les escadres de destroyers basées à <strong>Ferron</strong>\n                            et au verrou militaire de <strong>Tiber-Bastion</strong> chassent activement le vaisseau et ses\n                            complices dans les systèmes périphériques.</li>\n                        <li><strong>Ravitaillement clandestin :</strong> Le Capitaine entretient une cache secrète de\n                            cristaux de propulsion Warp dans la <strong>Ceinture d'Astéroïdes Tactique de Janus</strong>\n                            (entre Vardis et Nefris), où il flirte avec les réseaux insurgés.</li>\n                    </ul>\n\n                    <h3>1.2 Progression des Actes &amp; Missions</h3>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "arc_tableau"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <div class=\"callout temporal\" style=\"margin-top: 22px;\">\n                        <div class=\"callout-header\">Note MJ — Les Héros des Joueurs</div>\n                        <div class=\"callout-body\">\n                            Dans l'Acte 0, <strong>Sara recrute directement les personnages des joueurs</strong>. Les noms\n                            visibles dans les anciennes archives MapTool de 2015 (<em>La Brute, Toshiro, Olorim, Miimé,\n                            Goodeye-Charlie</em>) appartenaient aux anciens PJ d'une autre table ; ils ne font pas partie de\n                            l'équipage fixe et servent uniquement d'inspiration pour les pré-tirés du playtest.\n                        </div>\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-vaisseau",
+   "symbole": "II.",
+   "nav": "Le Vaisseau : Le Nadir",
+   "titre": "Le Nadir (ex-INS Tacitus) — Croiseur Furtif Warp & 4 Ponts",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        <strong><em>Le Nadir</em></strong> (construit sous le nom impérial <strong><em>INS Tacitus</em></strong>)\n                        est un croiseur furtif Warp à géométrie en flèche (~115 m × 54 m) réparti sur 4 ponts. Selon les\n                        règles de combat de véhicules (<a href=\"livre_5.html#chap-22\">Livre V §22</a>), il relève du\n                        palier <strong>Croiseur Spatial</strong> :\n                    </p>\n\n                    <ul>\n                        <li><strong>Zones Essentielles :</strong> Coque <code>8 000 PV</code> · Moteurs &amp; Warp\n                            <code>4 000 PV</code> (la rupture met le bâtiment hors service).</li>\n                        <li><strong>Zones Superficielles :</strong> Nacelles Warp, boucliers déflecteurs &amp; tourelles\n                            lasers rétractables <code>2 000 PV</code> (perte fonctionnelle ciblée sans destruction totale).</li>\n                        <li><strong>Avantage tactique :</strong> Coque anguleuse à facettes + brouillage furtif arcanique\n                            anti-senseurs ; <strong>handicap majeur :</strong> le <em>convertisseur du warp drive</em>\n                            (Pont 3 #2) est instable et échappe encore aux réparations de Max.</li>\n                    </ul>\n\n                    <h3>2.1 Architecture Écrite des 4 Ponts</h3>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "ponts_tableau"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>2.2 Plans Blueprint Originaux du <em>Nadir</em> (ex-<em>INS Tacitus</em>)</h3>\n                    <p>\n                        Plans vectoriels 100 % originaux (grille tactique <code>1 case = 1,5 m</code>). Cliquez sur\n                        n'importe quel plan pour l'ouvrir en plein écran ou l'importer sur votre table VTT :\n                    </p>\n\n                    <figure class=\"spec-card\" style=\"margin: 16px 0; padding: 12px;\">\n                        <a href=\"chroniques_nadir/plans/nadir_vue_ensemble.svg\" target=\"_blank\">\n                            <img src=\"chroniques_nadir/plans/nadir_vue_ensemble.svg\"\n                                alt=\"Le Nadir (ex-INS Tacitus) — Vue d'ensemble et coupe longitudinale\"\n                                style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                        </a>\n                        <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                            <strong>Vue d'ensemble &amp; Coupe longitudinale</strong> — Silhouette furtive en pointe de\n                            flèche (115 m × 54 m) et empilement des 4 ponts.\n                        </figcaption>\n                    </figure>\n\n                    <div class=\"cards-grid-2\" style=\"margin-top: 16px;\">\n                        <figure class=\"spec-card\" style=\"margin: 0; padding: 12px;\">\n                            <a href=\"chroniques_nadir/plans/nadir_pont_1_commandement.svg\" target=\"_blank\">\n                                <img src=\"chroniques_nadir/plans/nadir_pont_1_commandement.svg\"\n                                    alt=\"Le Nadir — Pont 1 : Commandement\"\n                                    style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                            </a>\n                            <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                                <strong>Pont 1 — Commandement :</strong> Passerelle de Babushka (#1), centre tactique\n                                holo du Capitaine (#2), brouillage furtif (#3), contrôle armement (#4).\n                            </figcaption>\n                        </figure>\n                        <figure class=\"spec-card\" style=\"margin: 0; padding: 12px;\">\n                            <a href=\"chroniques_nadir/plans/nadir_pont_2_quartiers.svg\" target=\"_blank\">\n                                <img src=\"chroniques_nadir/plans/nadir_pont_2_quartiers.svg\"\n                                    alt=\"Le Nadir — Pont 2 : Conférence et Quartiers\"\n                                    style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                            </a>\n                            <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                                <strong>Pont 2 — Conférence &amp; Quartiers :</strong> Salle du briefing Acte 0 (#1),\n                                quartiers Capitaine (#2), Sara (#3), cabines équipage/PJ (#4), mess (#5), armurerie (#6).\n                            </figcaption>\n                        </figure>\n                        <figure class=\"spec-card\" style=\"margin: 0; padding: 12px;\">\n                            <a href=\"chroniques_nadir/plans/nadir_pont_3_operations.svg\" target=\"_blank\">\n                                <img src=\"chroniques_nadir/plans/nadir_pont_3_operations.svg\"\n                                    alt=\"Le Nadir — Pont 3 : Opérations et Warp\"\n                                    style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                            </a>\n                            <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                                <strong>Pont 3 — Opérations &amp; Warp :</strong> Ingénierie de Max (#1), <strong>Convertisseur\n                                Warp instable (#2)</strong>, nacelles (#3), infirmerie de Gunther (#4), support vie (#5), 6 capsules (#6).\n                            </figcaption>\n                        </figure>\n                        <figure class=\"spec-card\" style=\"margin: 0; padding: 12px;\">\n                            <a href=\"chroniques_nadir/plans/nadir_pont_4_soute_serre.svg\" target=\"_blank\">\n                                <img src=\"chroniques_nadir/plans/nadir_pont_4_soute_serre.svg\"\n                                    alt=\"Le Nadir — Pont 4 : Soute et Serre Hydroponique\"\n                                    style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                            </a>\n                            <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                                <strong>Pont 4 — Soute &amp; Serre :</strong> <strong>Serre Hydroponique de Darena (#1)</strong>\n                                à la proue, grande soute (#2), baie navette &amp; rampe (#3), sas d'abordage (#4), cales anti-scan (#5).\n                            </figcaption>\n                        </figure>\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-equipage",
+   "symbole": "III.",
+   "nav": "Équipage PNJ à Bord",
+   "titre": "L'Équipage PNJ du Nadir",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Les six personnages ci-dessous forment le noyau permanent du <em>Nadir</em>. Le Capitaine\n                        commande en maître absolu, Sara gère les recrues et le terrain, Max et Babushka maintiennent le\n                        navire en état de vol, Gunther recolle les morceaux… et <strong>Darena</strong> veille en secret\n                        sur les jardins hydroponiques du Pont 4.\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "equipage_cartes"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>3.1 Fiches Techniques SysRP v0.9.0 (PNJ Équipage)</h3>\n                    <p>\n                        Blocs statistiques convertis aux formules officielles <strong>v0.9.0</strong> (toutes les fiches\n                        sont importables directement dans <a href=\"fiche_pj.html\">fiche_pj.html</a> ou sur\n                        <a href=\"tables.html\">tables.html</a>) :\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "equipage_blocs"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <div class=\"callout matrix\" style=\"margin-top: 22px;\">\n                        <div class=\"callout-header\">Portraits Originaux à Produire (CAM-016)</div>\n                        <div class=\"callout-body\">\n                            Les 6 fiches JSON sont prêtes dans <code>chroniques_nadir/fiches/equipage/</code>. Les anciens\n                            portraits tiers de 2015 ont été purgés du dépôt ; les portraits 100 % originaux de l'équipage\n                            sont suivis dans le Kanban (<code>CAM-016</code>).\n                        </div>\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-pretires",
+   "symbole": "IV.",
+   "nav": "Pré-tirés PJ (5 Recrues)",
+   "titre": "Recrues Pré-tirées — Prêtes à Jouer (v0.9.0)",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Cinq recrues prêtes à jouer pour le <strong>playtest présentiel (Montréal H2G)</strong> — zéro\n                        devoir avant la séance. Chaque fiche respecte strictement le budget de création <strong>Héros\n                        (21 pts)</strong> et le Bagage v0.9.0, avec équipement [E4] vérifié dans\n                        l'<a href=\"appendice_objets.html\">Appendice C</a>.\n                    </p>\n                    <p>\n                        <strong>Import rapide :</strong> téléchargez le fichier <code>.json</code> d'une recrue et\n                        importez-le dans le <a href=\"fiche_pj.html\">Créateur de Fiche PJ</a> (ou glissez-le comme pion sur\n                        la <a href=\"tables.html\">Table VTT</a>).\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "pretires_blocs"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-acte-0",
+   "symbole": "V.",
+   "nav": "Acte 0 : Recrutés",
+   "titre": "Acte 0 — Recrutés (Scène d'Ouverture)",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        La campagne débute dans la <strong>Salle de conférence (#1 du Pont 2)</strong>. Les héros\n                        des joueurs viennent de répondre à l'annonce de recrutement laissée par les pirates.\n                    </p>\n\n                    <div class=\"callout\" style=\"margin: 18px 0;\">\n                        <div class=\"callout-header\">Texte d'Ouverture — « Recrutés » (À lire aux joueurs)</div>\n                        <div class=\"callout-body\">\n                            <p>\n                                Vous avez été recrutés par un vaisseau pirate qui cherchait à réorganiser son équipage.\n                                Une femme dénommée <strong>Sara</strong> vous y a invités après que vous ayez répondu à\n                                l'offre que les pirates avaient laissée. L'offre promettait simplement <em>un très bon\n                                salaire, quoique variable</em>.\n                            </p>\n                            <p>\n                                Vous êtes donc dans le vaisseau pirate, autour d'une table dans une salle de conférence.\n                                À part vous, il y a le capitaine au visage balafré et capuchonné ; il dégage une aura\n                                très sérieuse et mystérieuse. À ses côtés, la femme qui vous a invités à joindre\n                                l'équipage : Sara semble très près du capitaine. Elle est très jolie et a les cheveux\n                                rouges, semble agile et ses habits sont assez exotiques. Il y a aussi le mécanicien, un\n                                gros gars qui sort de l'ordinaire avec son <em>wrench</em>. Il y a aussi un homme habillé\n                                en sarrau avec de grosses lunettes fumées qui semble malin et un peu bizarre. Pour\n                                terminer, il y a une femme blonde habillée en militaire qui pilote le vaisseau.\n                            </p>\n                            <p style=\"margin-bottom: 0;\">\n                                Le capitaine vous fait signe de vous asseoir et se met à parler :<br>\n                                <em>« Bienvenue à bord du Nadir. Je vous présente l'équipage. Sara ici, mon bras\n                                droit et une combattante féroce ; si elle vous demande quelque chose, vous dites \"oui\n                                madame\". Ensuite il y a Max le mécano, il connaît le vaisseau comme le fond de sa poche\n                                et peut en réparer tous les recoins… à part le convertisseur du warp drive… Ensuite\n                                Gunther, le médecin du vaisseau ; ne vous laissez pas avoir par son air, il sait ce qu'il\n                                fait. Et pour finir notre pilote, Babushka. Quant à moi, je suis l'autorité absolue à\n                                bord de ce navire et vous vous adressez à moi en tant que Capitaine. C'est tout ce que\n                                vous avez à savoir. Sara va vous parler de vos postes que vous occuperez au courant de la\n                                semaine qui suit et Max va vous faire la visite du vaisseau tout de suite. »</em>\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>5.1 La Visite avec Max &amp; Le Secret de l'Hydroponics</h3>\n                    <p>\n                        Au sortir de la salle de conférence, <strong>Max</strong> fait le tour complet des quatre ponts.\n                        <strong>Tous les PNJ de l'équipage sont rencontrés à leur poste durant cette visite, à la seule\n                        exception du Capitaine</strong>, qui regagne ses quartiers (<em>Pont 2 #2</em>, porte close, accès\n                        interdit sans convocation).\n                    </p>\n                    <ul>\n                        <li><strong>Pont 1 — Passerelle furtive (#1) :</strong> Brève présentation avec\n                            <strong>Babushka</strong> aux commandes, qui calibre les senseurs et jauge les recrues avec\n                            sa discipline militaire sèche.</li>\n                        <li><strong>Pont 2 — Cabines &amp; Armurerie (#4 / #6) :</strong> Passage devant les quartiers\n                            clos du Capitaine (<em>#2</em>), puis <strong>Sara</strong> attribue les couchettes des PJ et\n                            vérifie leur équipement à l'armurerie.</li>\n                        <li><strong>Pont 3 — Infirmerie (#4) :</strong> <strong>Gunther</strong> accueille le groupe en\n                            sarrau et lunettes fumées pour un relevé biométrique rapide (et un éventuel prêt de\n                            seringue de soins).</li>\n                        <li><strong>Pont 3 — Ingénierie &amp; Fusil de Tchekhov (#1–2) :</strong> <strong>Max</strong>\n                            montre le cœur technique du vaisseau et confie que le convertisseur Warp donne des signes\n                            d'instabilité qu'il n'arrive pas à corriger — plantant dès le départ la cause mécanique de la\n                            bascule de la Mission 2.</li>\n                        <li><strong>Pont 4 — Serre Hydroponique (#1) &amp; Baie Navette (#3) :</strong> Le Capitaine n'a\n                            volontairement pas parlé d'elle. En ouvrant le sas étanche de la serre à la proue, Max\n                            présente les héros à <strong>Darena</strong>, une <strong>Dryade</strong> qui fait croître\n                            les jardins du vaisseau et purifie l'air par magie (<em>Nature</em> &amp; <em>Magie de\n                            l'Air</em>). Sauvée par le Capitaine il y a longtemps, elle vit plusieurs centaines voire\n                            des milliers d'années et reste à bord par loyauté : il lui a promis de l'aider à retrouver\n                            ses proches lorsqu'elle voudra retourner auprès des siens, et tant qu'il tient promesse\n                            durant sa vie humaine à lui, elle sera satisfaite — avant d'achever la visite devant la\n                            navette.</li>\n                    </ul>\n\n                    <div class=\"callout\" style=\"margin: 16px 0;\">\n                        <div class=\"callout-header\">Option PJ — Prouver sa valeur à Max (Convertisseur Warp)</div>\n                        <div class=\"callout-body\">\n                            <p style=\"margin-top: 0;\">\n                                Si une recrue pense posséder la compétence nécessaire pour réparer le convertisseur ou\n                                aider Max, elle peut tenter rapidement de le confirmer par une <strong>épreuve supervisée\n                                sans toucher à la machine</strong> (diagnostic oral / lecture des relevés sous l'œil\n                                méfiant de Max — <em>Ingénierie</em> ou approche pertinente, seuil <strong>Standard\n                                6</strong>, <a href=\"livre_2.html#chap-7\">§7</a>).\n                            </p>\n                            <p style=\"margin-bottom: 0;\">\n                                En cas de <strong>succès</strong>, Max lui demande discrètement de venir le retrouver\n                                <strong>plus tard en privé</strong> (<em>Pont 3 #1–2</em>) pour tenter de réparer les\n                                problèmes du convertisseur (épreuve ou défi hors-combat <strong>Difficile 8</strong>,\n                                <a href=\"livre_2.html#chap-10\">§10</a>). <strong>Un succès à ce défi aidera le vaisseau\n                                à éviter le pire crash possible dans l'Avaleur de Mondes</strong> lors de la bascule\n                                de la Mission 2 ; <strong>un échec ne change rien</strong>.\n                            </p>\n                        </div>\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-mission-1",
+   "symbole": "VI.",
+   "nav": "Mission 1 : Dan Morissherc",
+   "titre": "Mission 1 — Le Prêteur sur Gages (Playtest)",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Première sortie au sol pour les nouvelles recrues, structurée en <strong>One-Shot de Playtest\n                        (3 h 00 + 30 min débrief)</strong> pour 3 à 4 PJ : prise en main des tours de <strong>10 s en\n                        Points d'Action</strong> (<a href=\"livre_5.html#chap-20\">§20</a>), couverts, lignes de mire et\n                        défis hors-combat (<a href=\"livre_2.html#chap-7\">§7</a>) — <strong>sans encore révéler l'Avaleur\n                        de Mondes</strong>.\n                    </p>\n\n                    <h3>6.1 Carte Tactique Originale — Échoppe de Dan Morissherc</h3>\n                    <figure class=\"spec-card\" style=\"margin: 16px 0; padding: 12px;\">\n                        <a href=\"chroniques_nadir/plans/mission_1_echoppe_morissherc.svg\" target=\"_blank\">\n                            <img src=\"chroniques_nadir/plans/mission_1_echoppe_morissherc.svg\"\n                                alt=\"Mission 1 — Carte tactique de l'échoppe de Dan Morissherc (SysRP v0.9.0)\"\n                                style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                        </a>\n                        <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                            <strong>Plan tactique original (1 case = 1,5 m)</strong> — Zone #1 Rue principale &amp; glisseur,\n                            #2 Ruelle de service ouest, #3 Salle de vente &amp; comptoir blindé (+2 Déf.), #4 Arrière-boutique\n                            &amp; coffre du <em>régulateur nytharite</em>, #5 Couloir secours &amp; boîtier d'alarme (T+4).\n                        </figcaption>\n                    </figure>\n\n                    <h3>6.2 Conducteur MJ en 3 Actes (3 h 00)</h3>\n                    <div class=\"cards-grid-2\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Acte I — Recrutés &amp; Visite (35 min)</div>\n                                <div class=\"spec-card-world\">À bord du Nadir · Ponts 2–4</div>\n                            </div>\n                            <ul style=\"margin: 8px 0 0; padding-left: 18px;\">\n                                <li><strong>Briefing (Pont 2 #1) :</strong> Le Capitaine balafré offre <strong>600–1 200 cr/PJ</strong> pour récupérer le régulateur nytharite.</li>\n                                <li><strong>Fusil de Tchekhov (Pont 3 #2) :</strong> Max montre l'avarie latente du convertisseur Warp (<em>Ingénierie Standard 6</em>).</li>\n                                <li><strong>Découverte de Darena (Pont 4 #1) :</strong> Rencontre imprévue de la dryade mage dans les Hydroponics.</li>\n                            </ul>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Acte II — Reconnaissance &amp; Approche (50 min)</div>\n                                <div class=\"spec-card-world\">Défis Hors-Combat (§7)</div>\n                            </div>\n                            <ul style=\"margin: 8px 0 0; padding-left: 18px;\">\n                                <li><strong>Voie A (Bluff / Négo) :</strong> <em>Observation Facile 4</em> + <em>Communication/Subterfuge Standard 6</em> pour entrer face au comptoir.</li>\n                                <li><strong>Voie B (Infiltration ruelle) :</strong> <em>Discrétion Standard 6</em> (#2), puis <em>Subterfuge/Ingénierie Difficile 8</em> (porte latérale, alarme #5, coffre #4).</li>\n                                <li><strong>Voie C (Assaut coordonné) :</strong> <em>Stratégie Facile 4</em> : tenaille Rue/Ruelle avec <strong>+1d</strong> à l'Initiative au Tour 1.</li>\n                            </ul>\n                        </div>\n                    </div>\n\n                    <div class=\"callout warning\" style=\"margin: 16px 0;\">\n                        <div class=\"callout-header\">Acte III (75 min) — Escarmouche, Alarme Tour 4 &amp; Reddition</div>\n                        <div class=\"callout-body\">\n                            <strong>Étalonnage :</strong> À <strong>3 PJ</strong>, déployez Dan, Herc, Moriss et 1 Homme de main (G1 ruelle). À <strong>4 PJ</strong>, ajoutez G2 dans la rue (#1).<br>\n                            <strong>Compte à rebours :</strong> Au Tour 1, Moriss tente d'atteindre le boîtier (#5). Si l'alarme est déclenchée, 2 miliciens débarquent à la fin du <strong>Tour 4</strong>.<br>\n                            <strong>Condition non-létale :</strong> Dès que <strong>Herc</strong> est mis à terre ou hors de combat, <strong>Dan</strong> négocie sa reddition et livre le code du coffre en échange de sa vie.\n                        </div>\n                    </div>\n\n                    <h3>6.3 Adversaires de la Mission 1 (Fiches v0.9.0)</h3>\n                    <hr class=\"doc-divider\">\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "adversaires_m1_blocs"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>6.4 Épilogue &amp; Hameçon vers la Mission 2 (20 min)</h3>\n                    <div class=\"spec-card\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card-top\">\n                            <div class=\"spec-card-title\">Sortie de Scène &amp; Amorçage</div>\n                            <div class=\"spec-card-world\">Scénario MJ complet : 01_mission_1_morissherc.md</div>\n                        </div>\n                        <ul style=\"margin: 8px 0 10px; padding-left: 18px;\">\n                            <li><strong>Diagnostic de Max :</strong> Le régulateur nytharite stabilise les sous-systèmes du <em>Nadir</em>, mais le journal diagnostic révèle une oscillation persistante sur le bloc Warp.</li>\n                            <li><strong>Paie variable :</strong> <strong>600 cr/PJ</strong> (standard), <strong>850–1 000 cr/PJ</strong> si négocié, <strong>1 200 cr/PJ</strong> si aucune alarme n'a sonné, plus le butin de l'échoppe.</li>\n                            <li><strong>L'Hameçon :</strong> Une diffusion subspatiale mentionne un mandat impérial de <strong>Ferron</strong> contre le croiseur volé (<em>ex-INS Tacitus</em>), juste avant que le Capitaine ne désigne la prochaine cible : le <strong>Cargo Haman</strong>.</li>\n                        </ul>\n                        <a href=\"chroniques_nadir/scenarios/01_mission_1_morissherc.md\" download class=\"tag-pill amber\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger le scénario MJ complet (01_mission_1_morissherc.md)</a>\n                    </div>\n                    "
+    }
+   ]
+  },
+  {
+   "id": "camp-suite",
+   "symbole": "VII.",
+   "nav": "Mission 2 & L'Avaleur",
+   "titre": "Mission 2 (Cargo Haman) & L'Émergence de l'Avaleur de Mondes",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Une fois les recrues éprouvées, l'équipage passe à une prise de haute valeur — qui fait basculer\n                        la campagne du simple pillage spatial vers son véritable mystère cosmologique.\n                    </p>\n\n                    <h3>7.1 Mission 2 — L'Abordage du Cargo Haman</h3>\n                    <div class=\"cards-grid-2\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Le Cargo Haman (12 Compartiments)</div>\n                                <div class=\"spec-card-world\">Plan original à produire (CAM-010)</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Cargo lourd civil reconverti en transport armé : poste de pilotage avant, baie de\n                                communications, soute centrale, infirmerie, dortoirs bâbord/tribord, salle des\n                                machines, tourelle et rampe d'accès. Abordage simultané par la navette du <em>Nadir</em>\n                                (Pont 4 #3) et les sas latéraux.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">L'Équipage Haman &amp; La Poursuite</div>\n                                <div class=\"spec-card-world\">Archives DeuxiemeMission</div>\n                            </div>\n                            <p style=\"margin: 8px 0;\">\n                                À bord : les chefs <strong>Westbrooke</strong>, <strong>Jack Blyss</strong> et\n                                <strong>Niki</strong>, appuyés par les <strong>Gardes Haman</strong> (armures lourdes,\n                                pistolets et tasers).\n                            </p>\n                            <p style=\"margin: 0;\">\n                                En pleine opération, des <strong>patrouilles locales</strong> convergent sur la balise de\n                                détresse — avec les destroyers impériaux de Ferron en embuscade.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.2 Le Saut Warp Raté &amp; L'Avaleur de Mondes</h3>\n                    <div class=\"callout warning\" style=\"margin: 18px 0;\">\n                        <div class=\"callout-header\">Point de Bascule — Déchirure Dimensionnelle &amp; Défi de Crash</div>\n                        <div class=\"callout-body\">\n                            <p style=\"margin-top: 0;\">\n                                Poursuivi par les patrouilles, le Capitaine ordonne à Babushka et Max d'engager un\n                                <strong>saut Warp d'urgence</strong>. Le <strong>convertisseur du warp drive fait des\n                                siennes</strong> en plein transit : la trajectoire dévie violemment et <em>Le Nadir</em>\n                                émerge dans un secteur inconnu <strong>au moment précis où un Avaleur de Mondes sort de\n                                sa dimension supérieure pour surgir dans la nôtre</strong>.\n                            </p>\n                            <p style=\"margin-bottom: 0;\">\n                                Happé en <strong>Zone 2</strong> du ver, l'équipage doit mener un <strong>Défi Hors-Combat\n                                d'Atterrissage d'Urgence</strong> (<a href=\"livre_2.html#chap-10\">§10</a>) pour sauver le\n                                vaisseau et limiter la casse. <strong>Selon l'endroit où ils crashent, les recrues n'auront\n                                pas accès aux mêmes ressources</strong>. Si une recrue a réussi le défi privé sur le\n                                convertisseur avec Max (<strong>section 5.1</strong>), elle protège <em>Le Nadir</em>\n                                contre le pire crash possible ; en cas d'échec, rien ne change.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.3 Acte II — L'Avaleur de Mondes (7 Zones) &amp; Les 3 Sites de Crash</h3>\n                    <figure class=\"spec-card\" style=\"margin: 16px 0; padding: 12px;\">\n                        <a href=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\" target=\"_blank\">\n                            <img src=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\"\n                                alt=\"Coupe anatomique en 7 zones de l'Avaleur de Mondes et zoom sur les 3 sites de crash en Zone 2\"\n                                style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                        </a>\n                        <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                            <strong>Coupe longitudinale (7 zones) &amp; Zoom Zone 2</strong> — Entité hyperdimensionnelle de la\n                            taille d'une petite galaxie (<a href=\"atlas_mondes.html\">Atlas des Mondes</a>) : physique radiale,\n                            <em>Train de Débris</em> en Zéro-G et parcelle du crash.\n                        </figcaption>\n                    </figure>\n\n                    <ul>\n                        <li><strong>Échelle &amp; Prédateur Hyperdimensionnel :</strong> Littéralement de la <strong>taille\n                            d'une petite galaxie</strong>, l'Avaleur peut engloutir des <strong>planètes entières</strong>\n                            qui se désintègrent et explosent dès qu'elles crashent dans sa gueule (Zone 1).</li>\n                        <li><strong>Noir Absolu :</strong> Aucune lumière naturelle à l'intérieur : l'obscurité est totale.\n                            Allumer un feu, des projecteurs ou des réacteurs permet d'être repéré à très grande distance\n                            par quiconque observe les parois.</li>\n                        <li><strong>Gravité sur les Parois, Train de Débris &amp; Pluies Permanentes :</strong> La gravité\n                            tire tout vers la paroi externe du tunnel ; plus on monte vers l'axe central, plus on\n                            flotte en Zéro-G. Il <strong>pleut toujours des débris</strong> dans l'Avaleur — c'est pire\n                            pendant les <strong>phases de repas du ver</strong>, mais toujours présent. C'est de là que\n                            vient la légende du <strong>Train de Débris</strong> (une ligne droite de blocs dans le vide\n                            central) : des débris parfois <strong>assez importants s'en détachent et causent de lourds\n                            dégâts en s'écrasant</strong> sur les parois.</li>\n                        <li><strong>Poussée Digestive &amp; Terrain Mouvant :</strong> De la manière dont le ver se\n                            nourrit et digère, tout est poussé <strong>tranquillement, mais parfois très\n                            violemment</strong> vers le fond (les intestins) — un voyage qui prend des <strong>millions\n                            d'années</strong> depuis la bouche. À petite échelle de temps, cette mécanique <strong>change\n                            rapidement le terrain</strong> : villes et villages doivent constamment <strong>repousser le\n                            terrain ou déplacer leurs installations</strong>.</li>\n                    </ul>\n\n                    <table class=\"codex-table\" style=\"margin: 16px 0;\">\n                        <thead>\n                            <tr>\n                                <th>Zone</th>\n                                <th>Secteur du Ver</th>\n                                <th>Milieu, Menaces &amp; Ressources</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                            <tr>\n                                <td><strong>Zone 1</strong></td>\n                                <td>Gueule &amp; Broyage</td>\n                                <td>Planètes et astres broyés/explosés à l'entrée ; pluies permanentes de débris et flashs thermiques.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 2</strong></td>\n                                <td>Gosier &amp; Terrasses <em>(Crash)</em></td>\n                                <td>Hors du broyage de Z1, mais <strong>toujours exposée aux pluies de débris</strong> (pires en phase de repas) ainsi qu'aux chutes massives du Train central et aux explosions de gros astres avalés en Z1. Abrite cités-refuges, canyons et ranchs.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 3</strong></td>\n                                <td>Œsophage Péristaltique</td>\n                                <td>Contractions lentes des parois ; colonies mobiles et accès privilégié vers l'axe du <strong>Train de Débris</strong>.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 4</strong></td>\n                                <td>Jabot / Cimetière des Mondes</td>\n                                <td>Plaques continentales avalées, vieilles épaves et terrains sauvages (<em>Motsikos</em>, <em>Slimeys</em>, <em>SaleLamandres</em>, <em>Spaceworm</em>).</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 5</strong></td>\n                                <td>Estomac &amp; Bassins Acides</td>\n                                <td>Digestion très lente, mers corrosives et premiers rayonnements progressifs de type trou noir et 5e Force.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 6</strong></td>\n                                <td>Intestin &amp; Puits 5e Force</td>\n                                <td>Compression gravitationnelle extrême et décomposition énergétique de la matière.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 7</strong></td>\n                                <td>Cœur Hyperdimensionnel</td>\n                                <td>Singularité inter-univers où l'entité ouvre ses transits dimensionnels : issue ou gouffre final.</td>\n                            </tr>\n                        </tbody>\n                    </table>\n\n                    <div class=\"callout\" style=\"margin: 16px 0;\">\n                        <div class=\"callout-header\">Règle d'Or de Survie — Rester Caché face à l'Économie de Scavenging</div>\n                        <div class=\"callout-body\">\n                            Comme le <strong>scavenging</strong> est l'activité la plus efficace à court et moyen terme\n                            dans l'Avaleur (face au coût exorbitant du minage et de l'industrie sur un terrain mouvant),\n                            toute carcasse ou technologie avancée attire immédiatement convoitise et raid. Pour\n                            <em>Le Nadir</em> — croiseur furtif impérial intact (ex-<em>INS Tacitus</em>) — <strong>rester\n                            caché est vital</strong> (tant par sa position que par un blackout strict dans le noir\n                            absolu), sans quoi il devient la cible de récupération n°1 de toutes les factions locales.\n                        </div>\n                    </div>\n\n                    <p>\n                        Les trois points d'impact possibles du <em>Nadir</em> occupent une <strong>infime fraction de la Zone 2</strong>,\n                        déterminée par le score du Défi Hors-Combat d'Atterrissage :\n                    </p>\n\n                    <div class=\"cards-grid-3\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">A. Havre-Vérin (Cité)</div>\n                                <div class=\"spec-card-world\">4 500–6 000 hab. · Multiethnique</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Bâtie sur vérins géants et bulldozers repoussant le terrain. <strong>Scavenging</strong> roi ;\n                                minage et industrie possibles mais <strong>ruineux</strong> à maintenir face aux secousses.\n                                Techno <code>[E3/E4]</code> recyclée. <em>PNJ :</em> Intendante <strong>Mara Vane</strong>,\n                                <strong>Borin Keld</strong> (mines), <strong>Lyra Solis</strong> (marché noir), Prévôt\n                                <strong>Drak Hoss</strong>. Sûr à court terme, lourd en taxes/contraintes à moyen terme.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">B. Faille Muette (Canyon)</div>\n                                <div class=\"spec-card-world\">120–180 hab. · Tribu secrète</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Terrain dangereux, mais <strong>vaisseau caché</strong>. Abrite une tribu secrète\n                                (<strong>Veilleurs d'Ombre</strong>, blackout intégral, capteurs sismiques, pont via\n                                <strong>Darena</strong>) qui peut cacher le <em>Nadir</em> et guider les PJ s'ils la\n                                trouvent. <em>PNJ :</em> <strong>Ancienne Naeva</strong>, <strong>Kael</strong>,\n                                <strong>Tikk</strong>.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">C. Ranch Kallor (Crash)</div>\n                                <div class=\"spec-card-world\">60–90 hab. · Pire crash</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Exploitation sur remorques chenillées et serres anti-débris (<code>[E2/E3]</code>).\n                                <strong>Plusieurs locaux meurent</strong> à l'impact, <strong>ennemis immédiats au\n                                débarquement</strong> et <strong>épave visible au loin</strong> dans le noir.\n                                <em>PNJ :</em> <strong>Harlen</strong> &amp; <strong>Jora Kallor</strong>,\n                                <strong>Mekka</strong> (trêve/soins possible).\n                            </p>\n                        </div>\n                    </div>\n\n                    <p style=\"margin: 10px 0 18px;\">\n                        <a href=\"chroniques_nadir/scenarios/lore_avaleur_de_mondes.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger le dossier complet de l'Avaleur de Mondes (lore_avaleur_de_mondes.md)</a>\n                    </p>\n\n                    <h3>7.4 Forces du Cargo Haman (Fiches Adversaires v0.9.0)</h3>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "adversaires_m2_blocs"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>7.5 Bestiaire de l'Acte II (Monde Avalé — Étalonnage v0.9.0)</h3>\n                    <p>\n                        Créatures et menaces dimensionnelles issues des archives du secteur digéré, prêtes pour les\n                        expéditions sur les fragments planétaires à l'intérieur de l'Avaleur de Mondes :\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "faune_acte2_tableau"
+    }
+   ]
+  }
+ ],
+ "donnees": {
+  "arc_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Étape",
+    "Titre",
+    "Lieu / Échelle",
+    "Enjeu & Révélation"
+   ],
+   "lignes": [
+    [
+     "<strong>Acte 0</strong>",
+     "Recrutés",
+     "<em>Le Nadir</em> (Conférence &amp; Ponts)",
+     "Sara recrute les héros des joueurs ; indice du convertisseur Warp ; découverte surprise de Darena."
+    ],
+    [
+     "<strong>Mission 1</strong>",
+     "Le prêteur sur gages",
+     "Quartier pavé &amp; boutique de Dan Morissherc",
+     "Épreuve tactique au sol (One-Shot Playtest 3 h) contre Dan, Herc, Moriss et goons."
+    ],
+    [
+     "<strong>Mission 2</strong>",
+     "Cargo Haman &amp; Saut Warp",
+     "Espace profond · Freighter Haman",
+     "Abordage vs Westbrooke/Jack/Niki → poursuite patrouilles → saut Warp raté → <strong>émergence de l'Avaleur de Mondes</strong>."
+    ],
+    [
+     "<strong>Acte II</strong>",
+     "Dans le Ventre de l'Avaleur",
+     "Villes-Refuges &amp; monde avalé",
+     "Survie hors juridiction impériale, faune élémentaire/Motsikos/Spaceworm et réparation du convertisseur Warp."
+    ]
+   ]
+  },
+  "ponts_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Pont",
+    "Compartiments Clés",
+    "Rôle en Jeu"
+   ],
+   "lignes": [
+    [
+     "<strong>Pont 1 — Commandement</strong>",
+     "#1 Passerelle furtive, #2 Centre tactique holo, #3 Brouillage arcanique, #4 Armement dorsal, #5 Ascenseur",
+     "Commandement du Capitaine, pilotage de Babushka et furtivité face aux senseurs impériaux."
+    ],
+    [
+     "<strong>Pont 2 — Quartiers &amp; Conférence</strong>",
+     "<strong>#1 Salle de conférence</strong>, #2 Capitaine, #3 Sara, #4 Cabines équipage/PJ, #5 Mess, #6 Armurerie, #7 Ascenseur",
+     "Briefing d'ouverture « Recrutés » (#1), repos, équipement et scènes sociales entre missions."
+    ],
+    [
+     "<strong>Pont 3 — Opérations &amp; Warp</strong>",
+     "#1 Ingénierie de Max, <strong>#2 Convertisseur Warp</strong>, #3 Nacelles, #4 Infirmerie Gunther, #5 Support vie, #6 Capsules, #7 Tourelles",
+     "Soins chirurgicaux (#4), défense latérale (#7) et panne critique du convertisseur Warp (#2)."
+    ],
+    [
+     "<strong>Pont 4 — Soute &amp; Serre</strong>",
+     "<strong>#1 Serre Hydroponique (Darena)</strong>, #2 Grande Soute, #3 Baie Navette &amp; Rampe, #4 Sas d'abordage, #5 Cales anti-scan",
+     "Embarquement, contrebande et serre secrète à la proue où Darena cultive ses plantes par magie."
+    ]
+   ]
+  },
+  "equipage_cartes": {
+   "type": "cartes",
+   "grille": 3,
+   "cartes": [
+    {
+     "titre": "Le Capitaine",
+     "monde": "Autorité absolue · Vol de Ferron",
+     "corps_html": "<span class=\"pill-badge amber\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">CAP</span>Visage balafré et capuchonné, aura sérieuse et mystérieuse. A volé l'<em>INS Tacitus</em> sur Ferron à la livraison et l'a rebaptisé <em>Le Nadir</em>.",
+     "pieds": [
+      {
+       "ton": "amber",
+       "texte": "Commandant"
+      },
+      {
+       "ton": "crimson",
+       "texte": "Recherché par l'Empire"
+      }
+     ]
+    },
+    {
+     "titre": "Sara",
+     "monde": "Bras droit &amp; Recruteuse",
+     "corps_html": "<span class=\"pill-badge crimson\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">SAR</span>Cheveux rouges/pourpres, habits exotiques, combattante féroce au pistolet et au corps-à-corps. C'est elle qui engage les héros des joueurs.",
+     "pieds": [
+      {
+       "ton": "crimson",
+       "texte": "Combattante"
+      },
+      {
+       "ton": "cyan",
+       "texte": "Agent de terrain"
+      }
+     ]
+    },
+    {
+     "titre": "Max",
+     "monde": "Chef Mécanicien",
+     "corps_html": "<span class=\"pill-badge cyan\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">MAX</span>Gros gars au <em>wrench</em> omniprésent. Connaît chaque recoin du navire — sauf le convertisseur du <em>warp drive</em> (Pont 3 #2) qui lui résiste.",
+     "pieds": [
+      {
+       "ton": "amber",
+       "texte": "Ingénierie"
+      },
+      {
+       "ton": "violet",
+       "texte": "Convertisseur Warp"
+      }
+     ]
+    },
+    {
+     "titre": "Gunther",
+     "monde": "Médecin du bord",
+     "corps_html": "<span class=\"pill-badge emerald\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">GUN</span>Sarrau médical et grosses lunettes fumées, allure bizarre et cynique, mais chirurgien redoutablement efficace en milieu hostile.",
+     "pieds": [
+      {
+       "ton": "emerald",
+       "texte": "Infirmerie (Pont 3)"
+      },
+      {
+       "ton": "cyan",
+       "texte": "Chirurgie"
+      }
+     ]
+    },
+    {
+     "titre": "Babushka",
+     "monde": "Pilote militaire",
+     "corps_html": "<span class=\"pill-badge cyan\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">BAB</span>Femme blonde en uniforme militaire, spécialiste du pilotage sous gravité variable et des manœuvres d'évasion sous feu ennemi.",
+     "pieds": [
+      {
+       "ton": "cyan",
+       "texte": "Pont 1 · Passerelle"
+      },
+      {
+       "ton": "amber",
+       "texte": "Pilotage Warp"
+      }
+     ]
+    },
+    {
+     "titre": "Darena",
+     "monde": "Dryade · Hydroponics (Pont 4 #1)",
+     "corps_html": "<span class=\"pill-badge emerald\" style=\"float:right;margin:0 0 8px 10px;font-family:var(--font-mono);font-weight:800;\">DAR</span>Non humaine, absente du briefing initial. Vit dans la serre du Pont 4 où elle pratique la magie (<em>Nature</em> &amp; <em>Magie de l'Air</em>). Sauvée jadis par le Capitaine, cette dryade vit des centaines voire des milliers d'années et attend qu'il tienne durant sa vie humaine sa promesse de l'aider à retrouver les siens.",
+     "pieds": [
+      {
+       "ton": "emerald",
+       "texte": "Magie &amp; Nature"
+      },
+      {
+       "ton": "violet",
+       "texte": "Surprise visite"
+      }
+     ]
+    }
+   ]
+  },
+  "equipage_blocs": {
+   "type": "grille_bestiaire",
+   "grille": 2,
+   "creatures": [
+    {
+     "classe": "",
+     "nom_html": "Le Capitaine",
+     "meta_html": "Humain · Ferron (Exilé)",
+     "rang_classe": "boss",
+     "rang_html": "PNJ · Commandant",
+     "description_html": "A volé l&#x27;INS Tacitus sur les chantiers de Ferron et l&#x27;a rebaptisé Le Nadir. Autorité absolue à bord.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "10 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 3",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 4 CON 3 RAP 4 INT 4 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Leadership (2), Penser / Stratégie (2), Ballistique / Tir (2), Intimidation (1), Esquive (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd, Épée Laser Militaire 4D, Armure Légère 3, Champ de Force Personnel 2</p>\n<a href=\"chroniques_nadir/fiches/equipage/capitaine.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Le Capitaine)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Sara",
+     "meta_html": "Humain · Marges d&#x27;Aurion",
+     "rang_classe": "elite",
+     "rang_html": "PNJ · Bras Droit",
+     "description_html": "Bras droit du Capitaine balafré et recruteuse des héros des joueurs. Combattante féroce aux cheveux pourpres.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "11 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (AGI 5)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 5 CON 3 RAP 4 INT 3 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Réseau Colonial (+2 Comm.) · <strong>Sens :</strong> Vis 4 / Ouïe 5</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (3), Esquive (2), Acrobatie (1), Communication (1), Maniement d&#x27;Armes (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd, Dague de Maître / Stylet, Armure Légère 2, Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/equipage/sara.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Sara)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Max",
+     "meta_html": "Vardien · Vardis",
+     "rang_classe": "regular",
+     "rang_html": "PNJ · Mécanicien",
+     "description_html": "Chef mécanicien du Nadir (Pont 3 #1). Connaît chaque boulon du vaisseau — sauf le convertisseur du warp drive.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "9 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "8 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "4 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (INT 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 2 CON 4 RAP 3 INT 4 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Système Récup · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ingénierie &amp; Arcanotech (3), Artisanat (2), Maniement d&#x27;Armes (1), Endurance (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Matraque Paralysante, Marteau de Guerre Lourd, Armure Légère 2, Caisse à Outils / Kit d&#x27;Entretien, Cellule Nytharite Standard</p>\n<a href=\"chroniques_nadir/fiches/equipage/max.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Max)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Gunther",
+     "meta_html": "Humain · Nexus d&#x27;Aurion",
+     "rang_classe": "regular",
+     "rang_html": "PNJ · Médecin",
+     "description_html": "Médecin du bord (Pont 3 #4). Sarrau taché, grosses lunettes fumées et humour cynique — chirurgien hors pair.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "10 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (INT 5)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 3 CON 3 RAP 3 INT 5 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout (+1 Bagage) · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Médecine Avancée (3), Premiers Soins (2), Académie (1), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Tranquillisant, Armure Légère 1, Coffret d&#x27;Apothicaire / Kit de Chirurgie, Trousse de Premiers Soins (5 usages), Seringue de soins (−10 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/equipage/gunther.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Gunther)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Babushka",
+     "meta_html": "Humain · Tiber-Bastion (Désertrice)",
+     "rang_classe": "regular",
+     "rang_html": "PNJ · Pilote",
+     "description_html": "Pilote militaire du Nadir (Pont 1 #1). Spécialiste du vol furtif sous gravité variable et des sauts d&#x27;urgence.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "11 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (AGI 5)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 5 CON 3 RAP 4 INT 3 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 5 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Conduite &amp; Pilotage (3), Observation (2), Ballistique / Tir (1), Esquive (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver, Combinaison Spatiale Légère 2–3, Optique Cybernétique</p>\n<a href=\"chroniques_nadir/fiches/equipage/babushka.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Babushka)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Darena",
+     "meta_html": "Taurien (Dryade) · Serre Hydroponique du Nadir",
+     "rang_classe": "elite",
+     "rang_html": "PNJ · Arcaniste",
+     "description_html": "Dryade cachée dans la Serre Hydroponique (Pont 4 #1). Sauvée il y a longtemps par le Capitaine, elle vit plusieurs centaines voire des milliers d&#x27;années et lui a confié la promesse de l&#x27;aider à retrouver ses proches lorsqu&#x27;elle voudra rentrer — tant qu&#x27;il tient parole de son vivant humain, elle sera satisfaite.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "8 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 0",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (INT 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 3 CON 2 RAP 3 INT 4 CHA 2 INS 4 MAG 5</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Accord Sylvestre (−1 PA, +1 Mag. Élém.) · <strong>Sens :</strong> Vis 3 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Nature &amp; Survie (3), Magie Élémentale (2), Magie Primale (2), Intuition (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0;color:var(--arcane-cyan);\"><strong>Sorts (5–15 c.) :</strong> Souffle Purificateur (2 PA) · Bourrasque Repoussante (3 PA) · Lianes d&#x27;Entrave (3 PA)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Résonateur / Focaliseur Nytharite, Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/equipage/darena.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Darena)</a>"
+    }
+   ]
+  },
+  "pretires_blocs": {
+   "type": "grille_bestiaire",
+   "grille": 2,
+   "creatures": [
+    {
+     "classe": "",
+     "nom_html": "Korr « Le Bélier »",
+     "meta_html": "Derek · Chantiers de Ferron",
+     "rang_classe": "regular",
+     "rang_html": "PJ · Gros Bras",
+     "description_html": "Ancien docker de cale orbitale engagé par Sara pour ouvrir les portes blindées — et encaisser en première ligne.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "7 PA (−1 arm.)",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "10 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "4 ESS · Arm 3",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (RAP 3) · Mir 1",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 5 AGI 2 CON 4 RAP 3 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Ossature Dense (+2 CAP) · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Maniement d&#x27;Armes (2), Endurance (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Marteau de Guerre Lourd, Matraque Paralysante, Armure Lourde 3, Grenade Étourdissante (Flash), Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/pretires/recrue_1_korr_gros_bras.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Korr « Le Bélier »)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Renzo Vance",
+     "meta_html": "Humain · Ceinture de Janus",
+     "rang_classe": "regular",
+     "rang_html": "PJ · Tireur d&#x27;Élite",
+     "description_html": "Tireur d&#x27;élite mercenaire attiré par le « salaire variable » de Sara ; garde toujours une ligne de mire dégagée.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "11 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (AGI 5) · Mir 1",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 5 CON 3 RAP 4 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 5 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser de Précision, Pistolet Léger / Revolver, Armure Légère 2, Charge Laser Standard (×10), Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/pretires/recrue_2_renzo_tireur.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Renzo Vance)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Nyx Valen",
+     "meta_html": "Vardien · Nefris (Ruines)",
+     "rang_classe": "regular",
+     "rang_html": "PJ · Infiltratrice",
+     "description_html": "Saboteuse et perceuse de coffres issue des bas-niveaux de Nefris ; entre là où les lasers ne passent pas.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "10 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (INT 5) · Mir 1",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 3 INT 5 CHA 3 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Contrebandier · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Discrétion (1), Subterfuge Manuel (1), Ingénierie &amp; Arcanotech (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser Léger, Couteau / Dague, Armure Légère 2, Brouilleur de Signature / Voile, Trousse de Crochetage</p>\n<a href=\"chroniques_nadir/fiches/pretires/recrue_3_nyx_infiltratrice.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Nyx Valen)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Soraia d&#x27;Obelia",
+     "meta_html": "Cléien · Cléia",
+     "rang_classe": "elite",
+     "rang_html": "PJ · Arcaniste",
+     "description_html": "Exilée arcanotech cherchant des réponses sur les résonateurs nytharites ; fascinée par les pannes du Nadir.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "8 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (INT 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 1 AGI 2 CON 2 RAP 3 INT 4 CHA 2 INS 2 MAG 5</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Résonance Arcanique · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Magie Élémentale (2), Magie de l&#x27;Esprit (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0;color:var(--arcane-cyan);\"><strong>Sorts (5–15 c.) :</strong> Éclair Cinétique (2 PA) · Barrière de Force (3 PA) · Impulsion Mentale (2 PA)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver, Armure Légère 1, Résonateur / Focaliseur Nytharite, Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/pretires/recrue_4_soraia_arcaniste.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Soraia d&#x27;Obelia)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Dr. Vance « Fix » Moreau",
+     "meta_html": "Humain · Vardis (Atraxia)",
+     "rang_classe": "regular",
+     "rang_html": "PJ · Médic / Face",
+     "description_html": "Ancien négociateur de cartel devenu chirurgien de terrain : parle d&#x27;abord, endort ou tire ensuite.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "10 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "6 / 15",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d6 (INT 5) · Mir 1",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 3 RAP 3 INT 5 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout (+1 Bagage) · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Premiers Soins (1), Médecine Avancée (1), Communication (1), Ballistique / Tir (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Tranquillisant, Pistolet Lourd, Armure Légère 2, Trousse de Premiers Soins (5 usages), Seringue de soins (−10 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/pretires/recrue_5_moreau_medic_face.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Dr. Vance « Fix » Moreau)</a>"
+    }
+   ]
+  },
+  "adversaires_m1_blocs": {
+   "type": "grille_bestiaire",
+   "grille": 2,
+   "creatures": [
+    {
+     "classe": "",
+     "nom_html": "Dan Morissherc",
+     "meta_html": "Humain · Prêteur sur gages",
+     "rang_classe": "boss",
+     "rang_html": "Élite · Boss M1",
+     "description_html": "Patron du prêteur sur gages Morissherc (Mission 1). Détient le régulateur de flux nytharite dans son coffre arrière et porte un pistolet lourd.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "9 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 3 INT 4 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd (4D), Armure Légère 2 (Arm 2), Grenade Étourdissante (Flash) (2D)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/dan_morissherc.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Dan Morissherc)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Herc",
+     "meta_html": "Humain · Garde du corps",
+     "rang_classe": "elite",
+     "rang_html": "Élite · Colosse",
+     "description_html": "Colosse et garde du corps personnel de Dan Morissherc (Mission 1). Tient le comptoir et bloque l'accès à l'arrière-boutique.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "7 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "8 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "5 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 3)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 3 CON 4 RAP 2 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Maniement (2), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Armure Légère 1 (Arm 1)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/herc.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Herc)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Moriss",
+     "meta_html": "Humain · Second & Guetteur",
+     "rang_classe": "regular",
+     "rang_html": "Sbire · Alarme",
+     "description_html": "Guetteur et second de boutique chez Morissherc (Mission 1). Surveille la ruelle de service et actionne l'alarme silencieuse.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "5 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "2 / 5",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "1 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d2 (RAP 2)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 1 AGI 2 CON 1 RAP 2 INT 2 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Instinct de Survie · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Observation (1), Ballistique / Tir (1), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/moriss.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Moriss)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Homme de main (Morissherc)",
+     "meta_html": "Humain · Troupe générique (×1–2)",
+     "rang_classe": "minion",
+     "rang_html": "Sbire · Ruelle",
+     "description_html": "Homme de main des rues employé par Morissherc (Mission 1). Profil générique déployable par paires devant les caisses de la ruelle.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "4 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d2 (AGI 2)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 2 RAP 1 INT 1 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Combat à mains nues (1), Maniement (1), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/goon_morissherc.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Homme de main (Morissherc))</a>"
+    }
+   ]
+  },
+  "adversaires_m2_blocs": {
+   "type": "grille_bestiaire",
+   "grille": 2,
+   "creatures": [
+    {
+     "classe": "",
+     "nom_html": "Jack Blyss",
+     "meta_html": "Humain · Chef d'escouade Haman",
+     "rang_classe": "boss",
+     "rang_html": "Élite · Chef M2",
+     "description_html": "Chef de sécurité et commandant d'escouade du Cargo Haman (Mission 2). Mène les contre-attaques au fusil laser léger et taser de contact.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "9 PA (8 eff.)",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "8 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "4 ESS · Arm 3 (-1)",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 4 CON 4 RAP 3 INT 2 CHA 2 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout · <strong>Sens :</strong> Vis 4 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Leadership (1), Maniement (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser Léger (3D), Matraque Paralysante (2D), Armure Lourde 3 (Arm 3)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/jack_blyss.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Jack Blyss)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Westbrooke",
+     "meta_html": "Humain · Officier tactique",
+     "rang_classe": "elite",
+     "rang_html": "Élite · Blindé",
+     "description_html": "Officier tactique du Cargo Haman (Mission 2). Verrouille l'accès à la soute centrale et coordonne la riposte sous son armure lourde.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "7 PA (6 eff.)",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "8 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "4 ESS · Arm 3 (-1)",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (INT 3)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 2 CON 4 RAP 2 INT 3 CHA 3 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Stratégie (1), Ballistique / Tir (1), Défense (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil d'Assaut Laser (4D), Armure Lourde 3 (Arm 3), Seringue de soins (−5 dégâts)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/westbrooke.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Westbrooke)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Niki",
+     "meta_html": "Humain · Tireuse d'élite",
+     "rang_classe": "elite",
+     "rang_html": "Élite · Sniper",
+     "description_html": "Tireuse d'élite postée dans les coursives supérieures du Cargo Haman (Mission 2). Couvre la baie avec un fusil laser de précision.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "10 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (RAP 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 4 INT 3 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Instinct de Survie · <strong>Sens :</strong> Vis 5 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser de Précision (4D), Armure Légère 2 (Arm 2), Charge Laser Standard (×10)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/niki.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Niki)</a>"
+    },
+    {
+     "classe": "",
+     "nom_html": "Garde Haman",
+     "meta_html": "Humain · Escouade cargo",
+     "rang_classe": "regular",
+     "rang_html": "Sbire · Lourd",
+     "description_html": "Patrouilleur en armure lourde du Cargo Haman (Mission 2). Tient les couloirs principaux avec pistolet lourd et matraque paralysante.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "5 PA (4 eff.)",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 3 (-1)",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d2 (RAP 2)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 2 RAP 2 INT 1 CHA 1 INS 1 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (1), Maniement (1), Défense (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd (4D), Matraque Paralysante (2D), Armure Lourde 3 (Arm 3)</p>\n<a href=\"chroniques_nadir/fiches/adversaires/garde_haman.json\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger fiche JSON (Garde Haman)</a>"
+    }
+   ]
+  },
+  "faune_acte2_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Créature (Archives)",
+    "Rang / Profil",
+    "PA · CAP/MAX · Arm.",
+    "Capacité Signature (SysRP v0.9.0)"
+   ],
+   "lignes": [
+    [
+     "<strong>Motsiko</strong>",
+     "Sbire rapide",
+     "8 PA · 4 / 10 · Arm 1",
+     "Meute bondissante sur fragments rocheux ; bonus de flanc (+1d en mêlée à plusieurs)."
+    ],
+    [
+     "<strong>Slime / Slimey</strong>",
+     "Sbire acide",
+     "5 PA · 6 / 15 · Arm 0 (Rés. 2)",
+     "Demi-dégâts balistiques/cinétiques ; sécrétion corrosive (1 dégât résiduel/tour sur armure)."
+    ],
+    [
+     "<strong>SaleLamandre</strong>",
+     "Élite élémentaire",
+     "9 PA · 8 / 20 · Arm 2",
+     "Souffle thermique à courte portée (3 cases, cône) et immunité aux flammes."
+    ],
+    [
+     "<strong>Swarm de Glace / de Feu</strong>",
+     "Essaim (Zone)",
+     "7 PA · 10 / 25 · Arm 0",
+     "Attaque de zone automatique à 1 case : froid mordant (−1 PA) ou brûlure continue."
+    ],
+    [
+     "<strong>Spaceworm</strong>",
+     "Léviathan / Boss",
+     "12 PA · 20 / 50 · Carapace 4",
+     "Fouisseur du monde avalé ; engloutissement sur critique et onde sismique dans le sol."
+    ]
+   ]
+  }
+ }
+}

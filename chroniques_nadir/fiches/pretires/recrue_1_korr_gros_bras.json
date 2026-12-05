@@ -1,0 +1,92 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Korr « Le Bélier »",
+  "age": "29",
+  "sexe": "M",
+  "monde": "Chantiers de Ferron",
+  "race": "derek",
+  "gift": 0,
+  "profile": "hero",
+  "pillarMajor": "for",
+  "pillarMinor": "con",
+  "attributes": {
+    "for": "5",
+    "agi": "2",
+    "con": "4",
+    "rap": "3",
+    "int": "2",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "3",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "1",
+  "metierEpoque": "E4",
+  "metier": "1",
+  "evenement": "1",
+  "pureHistoryRoll": false,
+  "ancrage": "Ancien docker de cale orbitale engagé par Sara pour ouvrir les portes blindées — et encaisser en première ligne.",
+  "skills": [
+    "skManiement-1",
+    "skManiement-2",
+    "skEndurance-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "marteau-de-guerre-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "matraque-paralysante",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-lourde-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "grenade-etourdissante-flash",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-5-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 7,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

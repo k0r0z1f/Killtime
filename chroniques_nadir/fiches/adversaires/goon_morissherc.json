@@ -1,0 +1,78 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Homme de main (Morissherc)",
+  "age": "27",
+  "sexe": "M",
+  "monde": "Système frontalier (Cible Mission 1)",
+  "race": "humain",
+  "gift": 0,
+  "profile": "sbire",
+  "attributes": {
+    "for": "2",
+    "agi": "2",
+    "con": "2",
+    "rap": "1",
+    "int": "1",
+    "cha": "1",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "3",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "1",
+  "metierEpoque": "E4",
+  "metier": "2",
+  "evenement": "1",
+  "pureHistoryRoll": false,
+  "ancrage": "Homme de main des rues employé par Morissherc (Mission 1). Profil générique déployable par paires devant les caisses de la ruelle.",
+  "skills": [
+    "skMainsNues-1",
+    "skManiement-1",
+    "skIntimidation-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "gourdin-matraque",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "pistolet-leger-revolver",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-1",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 4,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Max",
+  "age": "35",
+  "sexe": "M",
+  "monde": "Vardis",
+  "race": "vardien",
+  "gift": 2,
+  "profile": "elite",
+  "pillarMajor": "for",
+  "pillarMinor": "con",
+  "attributes": {
+    "for": "4",
+    "agi": "2",
+    "con": "4",
+    "rap": "3",
+    "int": "4",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "2",
+  "metierEpoque": "E4",
+  "metier": "3",
+  "evenement": "1",
+  "pureHistoryRoll": false,
+  "ancrage": "Chef mécanicien du Nadir (Pont 3 #1). Connaît chaque boulon du vaisseau — sauf le convertisseur du warp drive.",
+  "skills": [
+    "skIngenierie-1",
+    "skIngenierie-2",
+    "skIngenierie-3",
+    "skArtisanat-1",
+    "skArtisanat-2",
+    "skManiement-1",
+    "skEndurance-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "matraque-paralysante",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "marteau-de-guerre-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "caisse-a-outils-kit-d-entretien",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "cellule-nytharite-standard",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 9,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <pattern id="tactGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#102038" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="tactGridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#tactGrid)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1a3152" stroke-width="0.9"/>
+    </pattern>
+    <linearGradient id="wormVoid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.22"/>
+      <stop offset="16%" stop-color="#02040a" stop-opacity="0.96"/>
+      <stop offset="68%" stop-color="#03050c" stop-opacity="0.96"/>
+      <stop offset="86%" stop-color="#7c3aed" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="impactBurst" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#02040a" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fond blueprint -->
+  <rect width="1200" height="680" fill="#070d19"/>
+  <rect x="28" y="84" width="810" height="534" rx="8" fill="#050a14" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="28" y="84" width="810" height="534" rx="8" fill="url(#tactGridMajor)" opacity="0.75"/>
+
+  <!-- En-tête -->
+  <rect x="28" y="18" width="1144" height="54" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="48" y="42" font-family="monospace" font-size="16" font-weight="800" fill="#38bdf8" letter-spacing="1.2">L'AVALEUR DE MONDES — COUPE ANATOMIQUE (7 ZONES) &amp; CRASH ZONE 2</text>
+  <text x="48" y="60" font-family="monospace" font-size="11" fill="#94a3b8" letter-spacing="0.6">ENTITÉ HYPERDIMENSIONNELLE · TAILLE D'UNE PETITE GALAXIE · NOIR ABSOLU INTERNE</text>
+  <rect x="864" y="28" width="290" height="32" rx="6" fill="#a855f7" fill-opacity="0.16" stroke="#a855f7" stroke-width="1.2"/>
+  <text x="1009" y="49" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#d8b4fe">ACTE II · ANATOMIE COSMOLOGIQUE</text>
+
+  <!-- Section Supérieure : Coupe longitudinale 7 zones -->
+  <text x="44" y="106" font-family="monospace" font-size="11.5" font-weight="800" fill="#38bdf8">COUPE LONGITUDINALE DU VER (DU GOSIER AU CŒUR HYPERDIMENSIONNEL)</text>
+
+  <!-- Enveloppe externe du ver -->
+  <path d="M 46 122 Q 200 112 430 114 Q 680 116 822 130 L 822 316 Q 680 330 430 332 Q 200 334 46 324 Z" fill="url(#wormVoid)" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Parois supérieures et inférieures (Gravité sur les parois) -->
+  <path d="M 46 122 Q 200 112 430 114 Q 680 116 822 130 L 822 156 Q 680 144 430 142 Q 200 140 46 150 Z" fill="#111d33" fill-opacity="0.88" stroke="#1e3a5f" stroke-width="1"/>
+  <path d="M 46 296 Q 200 306 430 304 Q 680 302 822 288 L 822 316 Q 680 330 430 332 Q 200 334 46 324 Z" fill="#111d33" fill-opacity="0.88" stroke="#1e3a5f" stroke-width="1"/>
+
+  <!-- Éclatement planétaire Z1 -->
+  <ellipse cx="86" cy="223" rx="48" ry="62" fill="url(#impactBurst)"/>
+  <circle cx="72" cy="222" r="14" fill="#f59e0b" fill-opacity="0.45" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="72" y="250" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#fde68a">ASTRE</text>
+  <text x="72" y="260" text-anchor="middle" font-family="monospace" font-size="8" fill="#fda4af">EXPLOSÉ</text>
+
+  <!-- Séparateurs des 7 Zones -->
+  <g stroke="#38bdf8" stroke-width="1" stroke-dasharray="4,4" opacity="0.55">
+    <line x1="146" y1="118" x2="146" y2="328"/>
+    <line x1="258" y1="115" x2="258" y2="331"/>
+    <line x1="370" y1="114" x2="370" y2="332"/>
+    <line x1="482" y1="114" x2="482" y2="332"/>
+    <line x1="594" y1="116" x2="594" y2="330"/>
+    <line x1="706" y1="120" x2="706" y2="326"/>
+  </g>
+
+  <!-- Surbrillance Zone 2 (Zone du Crash) -->
+  <rect x="146" y="116" width="112" height="214" fill="#22d3ee" fill-opacity="0.11" stroke="#22d3ee" stroke-width="1.8"/>
+
+  <!-- Axe central Zéro-G : Train de Débris (ligne droite) -->
+  <line x1="100" y1="223" x2="795" y2="223" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,5" opacity="0.65"/>
+  <g fill="#cbd5e1" opacity="0.85">
+    <circle cx="160" cy="221" r="2.5"/><rect x="184" y="220" width="6" height="4" rx="1"/>
+    <circle cx="215" cy="225" r="2"/><circle cx="242" cy="221" r="3"/>
+    <rect x="275" y="219" width="7" height="5" rx="1"/><circle cx="310" cy="224" r="2.2"/>
+    <circle cx="348" cy="221" r="3.2"/><rect x="386" y="220" width="8" height="4" rx="1"/>
+    <circle cx="428" cy="223" r="2.6"/><circle cx="462" cy="221" r="3.5"/>
+    <rect x="502" y="220" width="6" height="4" rx="1"/><circle cx="545" cy="225" r="2.5"/>
+    <circle cx="585" cy="222" r="2"/><rect x="625" y="220" width="7" height="4" rx="1"/>
+    <circle cx="670" cy="224" r="2.4"/><circle cx="725" cy="222" r="2"/>
+  </g>
+  <rect x="332" y="206" width="234" height="16" rx="4" fill="#070d19" fill-opacity="0.9" stroke="#64748b" stroke-width="0.9"/>
+  <text x="449" y="217" text-anchor="middle" font-family="monospace" font-size="8.8" font-weight="700" fill="#e2e8f0">AXE ZÉRO-G · TRAIN DE DÉBRIS LINÉAIRE</text>
+
+  <!-- Flèches de gravité radiale vers les parois -->
+  <g font-family="monospace" font-size="9" font-weight="700" fill="#7dd3fc" text-anchor="middle">
+    <text x="202" y="168">▲ GRAVITÉ</text>
+    <text x="202" y="286">▼ GRAVITÉ</text>
+    <text x="426" y="168">▲ GRAVITÉ PAROIS</text>
+    <text x="426" y="286">▼ GRAVITÉ PAROIS</text>
+    <text x="650" y="168">▲ GRAVITÉ</text>
+    <text x="650" y="286">▼ GRAVITÉ</text>
+  </g>
+
+  <!-- Étiquettes Z1 à Z7 -->
+  <g font-family="monospace" font-size="10" font-weight="800" text-anchor="middle">
+    <text x="96" y="137" fill="#fda4af">Z1 · GUEULE</text>
+    <text x="202" y="137" fill="#67e8f9">Z2 · GOSIER</text>
+    <text x="314" y="137" fill="#94a3b8">Z3 · ŒSOPHAGE</text>
+    <text x="426" y="137" fill="#94a3b8">Z4 · JABOT</text>
+    <text x="538" y="137" fill="#fbbf24">Z5 · ESTOMAC</text>
+    <text x="650" y="137" fill="#c084fc">Z6 · INTESTIN</text>
+    <text x="764" y="137" fill="#e879f9">Z7 · CŒUR 5D</text>
+  </g>
+
+  <!-- Marqueur Crash du Nadir en Z2 -->
+  <circle cx="202" cy="312" r="9" fill="#083344" stroke="#22d3ee" stroke-width="2" filter="url(#softGlow)"/>
+  <text x="202" y="346" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#22d3ee">CRASH DU NADIR (Z2)</text>
+
+  <!-- Lignes de projection Zoom Z2 -->
+  <line x1="146" y1="330" x2="48" y2="380" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.75"/>
+  <line x1="258" y1="330" x2="822" y2="380" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.75"/>
+
+  <!-- Section Inférieure : Zoom Parcelle Zone 2 (3 sites de crash) -->
+  <rect x="46" y="380" width="776" height="224" rx="8" fill="#081224" stroke="#22d3ee" stroke-width="1.6"/>
+  <text x="64" y="403" font-family="monospace" font-size="11.5" font-weight="800" fill="#67e8f9">ZOOM ZONE 2 (INFIME PARCELLE DU VER) — 3 SITES DE CRASH SELON LE DÉFI D'ATTERRISSAGE</text>
+  <text x="64" y="419" font-family="sans-serif" font-size="10.2" fill="#94a3b8">Pluies de débris permanentes (pires quand le ver mange) ; chutes parfois destructrices depuis le Train central.</text>
+
+  <!-- Carte A : Cité de Survivants -->
+  <rect x="64" y="434" width="234" height="154" rx="6" fill="#0b1f33" stroke="#10b981" stroke-width="1.6"/>
+  <circle cx="84" cy="456" r="12" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-width="1.6"/>
+  <text x="84" y="460" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#6ee7b7">A</text>
+  <text x="104" y="454" font-family="sans-serif" font-size="12" font-weight="700" fill="#f1f5f9">Cité de Survivants</text>
+  <text x="104" y="469" font-family="monospace" font-size="9.5" fill="#6ee7b7">MEILLEUR SCORE DÉFI (+ MAX)</text>
+  <text x="76" y="492" font-family="sans-serif" font-size="10.2" fill="#cbd5e1">• Multiethnique, majorité humaine.</text>
+  <text x="76" y="510" font-family="sans-serif" font-size="10.2" fill="#cbd5e1">• Soins, pièces &amp; abri dans l'urgence.</text>
+  <text x="76" y="528" font-family="sans-serif" font-size="10.2" fill="#fcd34d">• Forte contrainte à moyen terme :</text>
+  <text x="76" y="544" font-family="sans-serif" font-size="10" fill="#fcd34d">  taxes, lois de cité, factions, surveillance.</text>
+  <rect x="76" y="558" width="210" height="20" rx="4" fill="#064e3b" fill-opacity="0.55"/>
+  <text x="181" y="572" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="#6ee7b7">SÛR À COURT TERME · POLITIQUE</text>
+
+  <!-- Carte B : Canyon Isolé -->
+  <rect x="316" y="434" width="234" height="154" rx="6" fill="#0f1b2e" stroke="#f59e0b" stroke-width="1.6"/>
+  <circle cx="336" cy="456" r="12" fill="#f59e0b" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="336" y="460" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#fcd34d">B</text>
+  <text x="356" y="454" font-family="sans-serif" font-size="12" font-weight="700" fill="#f1f5f9">Canyon Isolé</text>
+  <text x="356" y="469" font-family="monospace" font-size="9.5" fill="#fcd34d">SCORE INTERMÉDIAIRE</text>
+  <text x="328" y="492" font-family="sans-serif" font-size="10.2" fill="#cbd5e1">• Loin de la cité, parois rocheuses.</text>
+  <text x="328" y="510" font-family="sans-serif" font-size="10.2" fill="#6ee7b7">• Le Nadir est caché des lumières et</text>
+  <text x="328" y="526" font-family="sans-serif" font-size="10.2" fill="#6ee7b7">  des regards indiscrets.</text>
+  <text x="328" y="544" font-family="sans-serif" font-size="10.2" fill="#fda4af">• Terrain hostile, faune &amp; isolement.</text>
+  <rect x="328" y="558" width="210" height="20" rx="4" fill="#451a03" fill-opacity="0.7"/>
+  <text x="433" y="572" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="#fcd34d">VAISSEAU CACHÉ · SURVIE RUDE</text>
+
+  <!-- Carte C : Ranch Local -->
+  <rect x="568" y="434" width="234" height="154" rx="6" fill="#220f1c" stroke="#f43f5e" stroke-width="1.6"/>
+  <circle cx="588" cy="456" r="12" fill="#f43f5e" fill-opacity="0.22" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="588" y="460" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#fda4af">C</text>
+  <text x="608" y="454" font-family="sans-serif" font-size="12" font-weight="700" fill="#f1f5f9">Ranch Local (Collision)</text>
+  <text x="608" y="469" font-family="monospace" font-size="9.5" fill="#fda4af">PIRE CRASH (ÉCHEC DÉFI)</text>
+  <text x="580" y="492" font-family="sans-serif" font-size="10.2" fill="#cbd5e1">• Plusieurs locaux tués à l'impact.</text>
+  <text x="580" y="510" font-family="sans-serif" font-size="10.2" fill="#fda4af">• Ennemis immédiats au débarquement.</text>
+  <text x="580" y="528" font-family="sans-serif" font-size="10.2" fill="#fda4af">• Le Nadir reste à découvert (feux</text>
+  <text x="580" y="544" font-family="sans-serif" font-size="10" fill="#fda4af">  visibles à des km dans le noir absolu).</text>
+  <rect x="580" y="558" width="210" height="20" rx="4" fill="#4c0519" fill-opacity="0.75"/>
+  <text x="685" y="572" text-anchor="middle" font-family="monospace" font-size="9.2" font-weight="700" fill="#fda4af">DÉBARQUEMENT HOSTILE · EXPOSÉ</text>
+
+  <!-- Panneau Droit : 7 Zones & Physique -->
+  <rect x="854" y="84" width="318" height="534" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="872" y="110" font-family="monospace" font-size="12.5" font-weight="800" fill="#38bdf8">LES 7 ZONES DU VER</text>
+  <line x1="872" y1="119" x2="1154" y2="119" stroke="#1d3557" stroke-width="1"/>
+
+  <g transform="translate(872, 134)" font-family="sans-serif">
+    <text x="0" y="8" font-size="11" font-weight="700" fill="#fda4af">Z1 · Gueule &amp; Broyage</text>
+    <text x="0" y="23" font-size="9.8" fill="#94a3b8">Planètes &amp; astres détruits à l'impact.</text>
+
+    <text x="0" y="48" font-size="11" font-weight="700" fill="#67e8f9">Z2 · Gosier &amp; Terrasses (Crash Nadir)</text>
+    <text x="0" y="63" font-size="9.8" fill="#94a3b8">Pluies de débris permanentes (pires en repas).</text>
+
+    <text x="0" y="88" font-size="11" font-weight="700" fill="#e2e8f0">Z3 · Œsophage Péristaltique</text>
+    <text x="0" y="103" font-size="9.8" fill="#94a3b8">Ondes musculaires géantes, enclaves mobiles.</text>
+
+    <text x="0" y="128" font-size="11" font-weight="700" fill="#e2e8f0">Z4 · Jabot / Cimetière des Mondes</text>
+    <text x="0" y="143" font-size="9.8" fill="#94a3b8">Plaques continentales, épaves, faune sauvage.</text>
+
+    <text x="0" y="168" font-size="11" font-weight="700" fill="#fbbf24">Z5 · Estomac &amp; Bassins Acides</text>
+    <text x="0" y="183" font-size="9.8" fill="#94a3b8">Digestion lente, radiations type trou noir.</text>
+
+    <text x="0" y="208" font-size="11" font-weight="700" fill="#c084fc">Z6 · Intestin &amp; Puits 5e Force</text>
+    <text x="0" y="223" font-size="9.8" fill="#94a3b8">Compression extrême, conversion énergétique.</text>
+
+    <text x="0" y="248" font-size="11" font-weight="700" fill="#e879f9">Z7 · Cœur Hyperdimensionnel</text>
+    <text x="0" y="263" font-size="9.8" fill="#94a3b8">Singularité inter-univers, sortie théorique.</text>
+  </g>
+
+  <line x1="872" y1="418" x2="1154" y2="418" stroke="#1d3557" stroke-width="1"/>
+  <text x="872" y="440" font-family="monospace" font-size="12" font-weight="800" fill="#f59e0b">LOIS PHYSIQUES INTERNES</text>
+
+  <g transform="translate(872, 452)" font-family="sans-serif" font-size="10" fill="#cbd5e1">
+    <text x="0" y="6" font-weight="700" fill="#f8fafc">• Noir absolu :</text>
+    <text x="10" y="20" fill="#94a3b8">Zéro étoile ; tout feu ou phare se repère à km.</text>
+
+    <text x="0" y="38" font-weight="700" fill="#f8fafc">• Gravité sur les parois :</text>
+    <text x="10" y="52" fill="#94a3b8">On marche sur la courbure ; le centre flotte.</text>
+
+    <text x="0" y="70" font-weight="700" fill="#f8fafc">• Train de Débris &amp; Pluies (Zéro-G) :</text>
+    <text x="10" y="84" fill="#94a3b8">Ligne droite centrale ; chutes parfois lourdes.</text>
+
+    <text x="0" y="102" font-weight="700" fill="#f8fafc">• Poussée &amp; Terrain mouvant :</text>
+    <text x="10" y="116" fill="#94a3b8">Vers intestins (M années) ; cités déplacées.</text>
+
+    <text x="0" y="134" font-weight="700" fill="#f8fafc">• Créature hyperdimensionnelle :</text>
+    <text x="10" y="148" fill="#94a3b8">Taille petite galaxie ; avale et broie des mondes.</text>
+  </g>
+
+  <!-- Pied de page -->
+  <rect x="28" y="628" width="1144" height="34" rx="6" fill="#0b1426" stroke="#1d3557" stroke-width="1"/>
+  <text x="48" y="649" font-family="monospace" font-size="11" fill="#38bdf8">◀ ENTRÉE (Z1 GUEULE)</text>
+  <text x="580" y="649" text-anchor="middle" font-family="monospace" font-size="10.2" fill="#94a3b8">POUSSÉE VERS LE FOND (PARFOIS VIOLENTE) ➔ MILLIONS D'ANNÉES JUSQU'AUX INTESTINS</text>
+  <text x="1154" y="649" text-anchor="end" font-family="monospace" font-size="11" fill="#e879f9">PROFONDEUR 5D (Z7) ▶</text>
+</svg>

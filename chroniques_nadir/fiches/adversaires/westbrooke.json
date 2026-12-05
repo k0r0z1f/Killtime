@@ -1,0 +1,80 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Westbrooke",
+  "age": "41",
+  "sexe": "M",
+  "monde": "Flotte marchande Haman (Mission 2)",
+  "race": "humain",
+  "gift": 4,
+  "profile": "elite",
+  "pillarMajor": "con",
+  "pillarMinor": "for",
+  "attributes": {
+    "for": "4",
+    "agi": "2",
+    "con": "4",
+    "rap": "2",
+    "int": "3",
+    "cha": "3",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "3",
+  "ouie": "3",
+  "enfanceEpoque": "E4",
+  "enfance": "3",
+  "metierEpoque": "E4",
+  "metier": "6",
+  "evenement": "2",
+  "pureHistoryRoll": false,
+  "ancrage": "Officier tactique du Cargo Haman (Mission 2). Verrouille l'accès à la soute centrale et coordonne la riposte sous son armure lourde.",
+  "skills": [
+    "skStrategie-1",
+    "skTir-1",
+    "skDefense-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "fusil-d-assaut-laser",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-lourde-3",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-5-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 6,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

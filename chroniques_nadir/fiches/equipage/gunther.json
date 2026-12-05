@@ -1,0 +1,96 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Gunther",
+  "age": "48",
+  "sexe": "M",
+  "monde": "Nexus d'Aurion",
+  "race": "humain",
+  "gift": 1,
+  "profile": "elite",
+  "pillarMajor": "int",
+  "pillarMinor": "rap",
+  "attributes": {
+    "for": "2",
+    "agi": "3",
+    "con": "3",
+    "rap": "3",
+    "int": "5",
+    "cha": "2",
+    "ins": "3",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "5",
+  "metierEpoque": "E4",
+  "metier": "2",
+  "evenement": "4",
+  "pureHistoryRoll": false,
+  "ancrage": "Médecin du bord (Pont 3 #4). Sarrau taché, grosses lunettes fumées et humour cynique — chirurgien hors pair.",
+  "skills": [
+    "skMedecineAv-1",
+    "skMedecineAv-2",
+    "skMedecineAv-3",
+    "skPremiersSoins-1",
+    "skPremiersSoins-2",
+    "skAcademie-1",
+    "skObservation-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-tranquillisant",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-1",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "coffret-d-apothicaire-kit-de-chirurgie",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "trousse-de-premiers-soins-5-usages",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-10-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 10,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

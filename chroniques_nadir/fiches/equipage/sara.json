@@ -1,0 +1,91 @@
+{
+  "v": 3,
+  "mode": "evolution",
+  "_rev": 1,
+  "name": "Sara",
+  "age": "23",
+  "sexe": "F",
+  "monde": "Marges d'Aurion",
+  "race": "humain",
+  "gift": 3,
+  "profile": "hero",
+  "pillarMajor": "agi",
+  "pillarMinor": "rap",
+  "attributes": {
+    "for": "3",
+    "agi": "5",
+    "con": "3",
+    "rap": "4",
+    "int": "3",
+    "cha": "4",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "5",
+  "enfanceEpoque": "E4",
+  "enfance": "3",
+  "metierEpoque": "E4",
+  "metier": "7",
+  "evenement": "2",
+  "pureHistoryRoll": false,
+  "ancrage": "Bras droit du Capitaine balafré et recruteuse des héros des joueurs. Combattante féroce aux cheveux pourpres.",
+  "skills": [
+    "skTir-1",
+    "skTir-2",
+    "skTir-3",
+    "skEsquive-1",
+    "skEsquive-2",
+    "skAcrobatie-1",
+    "skCommunication-1",
+    "skManiement-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "pistolet-lourd",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "dague-de-maitre-stylet",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "seringue-de-soins-5-degats",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 11,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

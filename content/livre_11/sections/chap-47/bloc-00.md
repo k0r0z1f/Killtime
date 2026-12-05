@@ -143,12 +143,12 @@ livre: 11
 
                         <div class="poi-card">
                             <div class="poi-title">
-                                <span>Poste Céleste de l'Aeschylus</span>
+                                <span>Poste Céleste du Nadir</span>
                                 <span class="pill-badge cyan">Passerelle &amp; Salle Warp</span>
                             </div>
                             <div class="poi-sub">Espace Profond // Flotte Indépendante</div>
                             <p class="poi-desc">
-                                À bord de l'<em>Aeschylus</em>, la table de conférence holographique du Capitaine
+                                À bord du <em>Nadir</em> (ex-<em>INS Tacitus</em>), la table de conférence holographique du Capitaine
                                 balafré et la baie des moteurs où Max surveille la jauge critique du convertisseur Warp
                                 constituent le foyer opérationnel des aventuriers de l'espace.
                             </p>
@@ -184,7 +184,7 @@ livre: 11
                             <strong>LIVRE XI DU CODEX UNIVERSEL</strong><br>
                             Cosmologie Fondamentale &amp; Atlas Cartographique Réel<br>
                             <em>Compilé d'après les archives de l'Académie de Kingston, les chroniques de Brum'korath et
-                                les relevés de bord de l'Aeschylus.</em>
+                                les relevés de bord du Nadir.</em>
                         </div>
                         <div class="sig-stamp">
                             <span class="stamp-title">CARTOGRAPHIE OFFICIELLE</span>

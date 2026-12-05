@@ -1,0 +1,92 @@
+{
+  "v": 3,
+  "mode": "creation",
+  "_rev": 1,
+  "name": "Nyx Valen",
+  "age": "24",
+  "sexe": "F",
+  "monde": "Nefris (Ruines)",
+  "race": "vardien",
+  "gift": 4,
+  "profile": "hero",
+  "pillarMajor": "int",
+  "pillarMinor": "agi",
+  "attributes": {
+    "for": "2",
+    "agi": "4",
+    "con": "2",
+    "rap": "3",
+    "int": "5",
+    "cha": "3",
+    "ins": "2",
+    "mag": "0"
+  },
+  "vision": "4",
+  "ouie": "4",
+  "enfanceEpoque": "E4",
+  "enfance": "3",
+  "metierEpoque": "E4",
+  "metier": "7",
+  "evenement": "3",
+  "pureHistoryRoll": false,
+  "ancrage": "Saboteuse et perceuse de coffres issue des bas-niveaux de Nefris ; entre là où les lasers ne passent pas.",
+  "skills": [
+    "skDiscretion-1",
+    "skSubterfuge-1",
+    "skIngenierie-1"
+  ],
+  "specializations": {
+    "martial": [],
+    "arcane": []
+  },
+  "spells": [],
+  "equipment": {
+    "items": [
+      {
+        "id": "fusil-laser-leger",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "couteau-dague",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "armure-legere-2",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "brouilleur-de-signature-voile",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      },
+      {
+        "id": "trousse-de-crochetage",
+        "qty": 1,
+        "equipped": true,
+        "selfForged": false
+      }
+    ]
+  },
+  "live": {
+    "pa": 10,
+    "pe": 0,
+    "freeReaction": true,
+    "zones": {
+      "head": 0,
+      "torso": 0,
+      "armL": 0,
+      "armR": 0,
+      "legL": 0,
+      "legR": 0
+    },
+    "statuses": [],
+    "dots": {}
+  }
+}

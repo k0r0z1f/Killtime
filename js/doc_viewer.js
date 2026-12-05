@@ -16,6 +16,15 @@
             title: "What's New — Changelog Système RP & Codex",
             lead: 'Journal versionné (SemVer) des évolutions mécaniques et plateforme depuis la baseline 6f497f7 jusqu’à la version courante.'
         },
+        'whats-new-campagne': {
+            key: 'whats-new-campagne',
+            file: 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md',
+            navLabel: "What's New (Campagne Nadir)",
+            badgeTag: 'Campagne I — Chroniques du Nadir',
+            badgeStatus: 'v0.1.0',
+            title: "What's New — Campagne Chroniques du Nadir",
+            lead: 'Journal de développement de la campagne Chroniques du Nadir (ex-INS Tacitus) : vaisseau, fiches SysRP v0.9.0, Mission 1, Avaleur de Mondes et Kanban.'
+        },
         baseline: {
             key: 'baseline',
             file: 'docs/mecaniques_systeme_rp_6f497f7.md',
@@ -38,6 +47,8 @@
 
     var MD_LINK_MAP = {
         'whats_new.md': 'doc_viewer.html?doc=whats-new',
+        'chroniques_nadir/WHATS_NEW_CAMPAGNE.md': 'doc_viewer.html?doc=whats-new-campagne',
+        'whats_new_campagne.md': 'doc_viewer.html?doc=whats-new-campagne',
         'README.md': 'doc_viewer.html?doc=readme',
         'readme.md': 'doc_viewer.html?doc=readme',
         'docs/mecaniques_systeme_rp_6f497f7.md': 'doc_viewer.html?doc=baseline',
