@@ -12,7 +12,7 @@ format: raw
                         <li><strong>Nom :</strong> le titre de ta technique (gratuit). <em>Ex : Fente Basse, Suture Réflexe.</em></li>
                         <li><strong>Ensemble ◆ :</strong> un seul, lié à une compétence entraînée (table ci-dessous). Il dit quand ça se déclenche — et tes PA de base. Sans compétence liée, rien ne se branche.</li>
                         <li><strong>Pièces :</strong> 1 à 3, 3 logements max. Recopie leurs textes : ta technique est écrite. Les 8 cartes Conditions (contact, arme en main, immobile, critique, Δ≥2, 1/combat, essoufflement, entraînement) se branchent gratis, hors logements.</li>
-                        <li><strong>Famille :</strong> un seul type par technique — le 1er effet posé fixe le type (affiché sous ◆). Ta compétence liée n'ouvre que ses familles (Esquive = défensif pur). Deux types = +1 XP d'hybride, jamais de PA en plus.</li>
+                        <li><strong>Famille :</strong> ta compétence liée n'ouvre que ses familles (<em>Esquive</em> = défensif pur ; <em>Mains Nues</em> = offensif, défensif ou utilitaire). Combiner deux familles sur une compétence mixte est autorisé et coûte <strong>+1 XP d'hybride (M6)</strong> par famille additionnelle, jamais de PA en plus.</li>
                         <li><strong>Finitions :</strong> sur chaque carte, pas à côté — portée, zone, durée, hors-compétence (voir 15.7).</li>
                         <li><strong>Coûts :</strong> l'addition XP d'un côté, l'addition PA de l'autre. Montre les deux au MJ.</li>
                         <li><strong>Accord MJ :</strong> il vérifie les 9 règles ci-dessous, il signe, tu paies.</li>

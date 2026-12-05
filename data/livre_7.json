@@ -989,12 +989,12 @@
      "<strong>7</strong>",
      "<strong>Guerre vue de l'intérieur</strong>",
      "+2 à tout jet de sang-froid face à la violence",
-     "Stress : fracas de bataille = test INS ou +1 Essoufflement"
+     "Stress : fracas de bataille = test Intuition ou +1 Essoufflement"
     ],
     [
      "<strong>8</strong>",
      "<strong>Crime impuni</strong>",
-     "+2 Discrétion ou Subterfuge pour couvrir ses traces",
+     "+2 Discrétion ou Subterfuge Manuel pour couvrir ses traces",
      "Un témoin existe, et il sait"
     ],
     [
@@ -1012,7 +1012,7 @@
     [
      "<strong>11</strong>",
      "<strong>Ruine &amp; misère</strong>",
-     "+2 pour improviser avec rien (Artisanat, Subterfuge)",
+     "+2 pour improviser avec rien (Artisanat / Connaissance, Subterfuge Manuel)",
      "Réputation de misère : −2 au premier contact en milieu huppé"
     ],
     [
@@ -2136,12 +2136,12 @@
     "d12": 7,
     "evenement": "Guerre vue de l'intérieur",
     "effet": "+2 à tout jet de sang-froid face à la violence",
-    "sequelle": "Stress : fracas de bataille = test INS ou +1 Essoufflement"
+    "sequelle": "Stress : fracas de bataille = test Intuition ou +1 Essoufflement"
    },
    {
     "d12": 8,
     "evenement": "Crime impuni",
-    "effet": "+2 Discrétion ou Subterfuge pour couvrir ses traces",
+    "effet": "+2 Discrétion ou Subterfuge Manuel pour couvrir ses traces",
     "sequelle": "Un témoin existe, et il sait"
    },
    {
@@ -2159,7 +2159,7 @@
    {
     "d12": 11,
     "evenement": "Ruine & misère",
-    "effet": "+2 pour improviser avec rien (Artisanat, Subterfuge)",
+    "effet": "+2 pour improviser avec rien (Artisanat / Connaissance, Subterfuge Manuel)",
     "sequelle": "Réputation de misère : −2 au premier contact en milieu huppé"
    },
    {
@@ -2210,12 +2210,12 @@
     "d12": 7,
     "evenement": "Guerre vue de l'intérieur",
     "effet": "+2 à tout jet de sang-froid face à la violence",
-    "sequelle": "Stress : fracas de bataille = test INS ou +1 Essoufflement"
+    "sequelle": "Stress : fracas de bataille = test Intuition ou +1 Essoufflement"
    },
    "8": {
     "d12": 8,
     "evenement": "Crime impuni",
-    "effet": "+2 Discrétion ou Subterfuge pour couvrir ses traces",
+    "effet": "+2 Discrétion ou Subterfuge Manuel pour couvrir ses traces",
     "sequelle": "Un témoin existe, et il sait"
    },
    "9": {
@@ -2233,7 +2233,7 @@
    "11": {
     "d12": 11,
     "evenement": "Ruine & misère",
-    "effet": "+2 pour improviser avec rien (Artisanat, Subterfuge)",
+    "effet": "+2 pour improviser avec rien (Artisanat / Connaissance, Subterfuge Manuel)",
     "sequelle": "Réputation de misère : −2 au premier contact en milieu huppé"
    },
    "12": {

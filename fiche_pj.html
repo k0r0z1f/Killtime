@@ -344,7 +344,7 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                     <span
                         style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">
-                        Compétences de Base Entraînées (+1 niveau de dé &amp; +1 Effort max, 27 bases Livre III)
+                        Compétences de Base Entraînées (+1 niveau de dé &amp; +1 Effort max, 27 bases Livre III + 3 Voies Arcaniques Livre IV)
                     </span>
                     <span class="pill-badge cyan" id="trainedSkillsChecked">0 / 3</span>
                 </div>
@@ -404,6 +404,12 @@
                     <label style="display: flex; align-items: center; gap: 4px;" title="Livre III §13.3 — base = moyenne INS/INT"><input type="checkbox" class="skill-check" id="skSurvie-1" data-skill="Nature & Survie" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skSurvie-2" data-skill="Nature & Survie" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skSurvie-3" data-skill="Nature & Survie" data-attrs="ins,int"> Nature & Survie (INS/INT) <span class="pill-badge cyan skill-die" data-skillref="skSurvie">—</span></label>
                     <label style="display: flex; align-items: center; gap: 4px;" title="Livre III §13.3 — base = moyenne INS/INT"><input type="checkbox" class="skill-check" id="skArtisanat-1" data-skill="Artisanat / Connaissance" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skArtisanat-2" data-skill="Artisanat / Connaissance" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skArtisanat-3" data-skill="Artisanat / Connaissance" data-attrs="ins,int"> Artisanat / Connaissance (INS/INT) <span class="pill-badge cyan skill-die" data-skillref="skArtisanat">—</span></label>
                 </div>
+                <h5 style="margin: 14px 0 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--temporal-amber); text-transform: uppercase;">Voies Arcaniques (5e Force) — Livre IV §18.1</h5>
+                <div class="tool-grid-4" style="font-size: 0.82rem;">
+                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagieElem-1" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieElem-2" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieElem-3" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane> Magie Élémentale (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagieElem">—</span></label>
+                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagiePrimale-1" data-skill="Magie Primale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagiePrimale-2" data-skill="Magie Primale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagiePrimale-3" data-skill="Magie Primale" data-attrs="mag,int" data-arcane> Magie Primale (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagiePrimale">—</span></label>
+                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagieEsprit-1" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieEsprit-2" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieEsprit-3" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane> Magie de l'Esprit (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagieEsprit">—</span></label>
+                </div>
             </div>
 
             <!-- TECHNIQUES ASSOCIÉES (Fabrique puzzle, Livre III §15 / chap-38) -->
@@ -455,12 +461,12 @@
                 <div class="vital-metric-card cyan">
                     <div class="vital-metric-title">Points d'Action (PA)</div>
                     <div class="vital-metric-num" id="vitalPa">7</div>
-                    <div class="vital-metric-sub">Max(Agi, Int) + Rap + Min(attr. &gt; 0)</div>
+                    <div class="vital-metric-sub">Max(Agi, Int) + Rap + Min(attr. &gt; 0) + don</div>
                 </div>
                 <div class="vital-metric-card emerald">
                     <div class="vital-metric-title">Encaissement (CAP)</div>
                     <div class="vital-metric-num" id="vitalCap">8</div>
-                    <div class="vital-metric-sub">Constitution × 2</div>
+                    <div class="vital-metric-sub">Constitution × 2 + don</div>
                 </div>
                 <div class="vital-metric-card ruby">
                     <div class="vital-metric-title">Maximum Létal (MAX)</div>
@@ -469,8 +475,8 @@
                 </div>
                 <div class="vital-metric-card amber">
                     <div class="vital-metric-title">Essoufflement</div>
-                    <div class="vital-metric-num" id="vitalEss">4 tours</div>
-                    <div class="vital-metric-sub">Plafond d'effort continu (CON + don)</div>
+                    <div class="vital-metric-num" id="vitalEss">4 pts</div>
+                    <div class="vital-metric-sub">Réserve d'Essoufflement (CON + don)</div>
                 </div>
                 <div class="vital-metric-card cyan">
                     <div class="vital-metric-title">Initiative</div>
@@ -669,8 +675,8 @@
 
     <!-- Scripts partagés : le créateur réutilise le même moteur (mêmes IDs) -->
     <script src="js/codex.js"></script>
-    <script src="js/fabrique.js?v=24"></script>
-    <script src="js/tools.js?v=12"></script>
+    <script src="js/fabrique.js?v=25"></script>
+    <script src="js/tools.js?v=13"></script>
 
     <!-- Scripts Authentification -->
     <script src="users/user_store.js"></script>

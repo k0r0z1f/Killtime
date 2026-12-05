@@ -122,7 +122,7 @@ function initCharacterSheet() {
             giftNotes: ['+1 point de réserve d\u2019Essoufflement (au-delà de ta Constitution) ; ignore le climat léger (Livre II §8.1).', '+1 Bagage à la création (compétence non-magique).', '+2 Nature & Survie ; +1 Observation.', '+2 Communication (négocier, interroger) en zone civilisée ; 1 contact par station.', '1×/session : annule 1 Essoufflement ou ignore un échec de moral/peur.'] },
         derek: { label: 'Derek', sensMin: 3, magie: 'Limitée', note: 'Robuste des profondeurs, sens min 3',
             gifts: ['Ossature Dense', 'Sang des Profondeurs', 'Maître-Fondeur', 'Sens de la Pierre', 'Gueule de Granit'],
-            giftNotes: ['+2 Encaissement ; -1 dégâts contondants et chutes.', 'Vision nocturne ; +2 Constitution vs froid, -2 dégâts de froid ; ébloui 1 tour en entrant dans une lumière vive.', '+2 Forger (Artisanat) ; armure forgée par soi +1 protection.', 'Sent le danger de la roche à ~30 m (gaz, éboulement, poches) ; +2 Nature & Survie en souterrain.', '+2 Constitution vs gaz et poisons des mines ; apnée 4× CON tours.'] },
+            giftNotes: ['+2 Encaissement ; -1 dégâts contondants et chutes.', 'Vision nocturne ; +2 Constitution vs froid, -2 dégâts de froid ; Aveugle 1 tour en entrant dans une lumière vive.', '+2 Forger (Artisanat) ; armure forgée par soi +1 protection.', 'Sent le danger de la roche à ~30 m (gaz, éboulement, poches) ; +2 Nature & Survie en souterrain.', '+2 Constitution vs gaz et poisons des mines ; apnée 4× CON tours.'] },
         taurien: { label: 'Taurien', sensMin: 3, magie: 'Normale', note: 'Sylvestre, affinité élémentaire, sens min 3',
             gifts: ['Accord Sylvestre', 'Grâce Féline', 'Sens des Flux', 'Pas Feuillu', 'Sève Vive'],
             giftNotes: ['-1 PA et +1 Magie Élémentale (terre/eau/vent/feu).', '+1 esquive en milieu naturel ; -2 dégâts de chute.', 'Sent eau/vie/magie à ~50 m (Observation) ; +2 Observation en nature, -2 en milieu pollué/artificiel.', '+2 discrétion en nature ; ignore les terrains difficiles naturels.', '1×/jour au contact du sol naturel : purge 1 Essoufflement ou 1 résiduel de 2 ou moins.'] },
@@ -134,7 +134,7 @@ function initCharacterSheet() {
             giftNotes: ['+1 Armure naturelle contre tranchant/perforant ; +2 Encaissement ; +1 dégât froid subi.', '1×/combat : -1 valeur d\u2019un résiduel posé ; stoppe un Saignement de valeur 1 sans soin.', '+2 Armes Lourdes et r\u00e9paration imp\u00e9riale ; ignore 1 point d\u2019encombrement.', 'Griffes et crocs (2 dégâts, jamais désarmé) ; +1 Athlétisme pour grimper.', '3e main (5 kg max, pas d\u2019attaque) ; +1 Athl\u00e9tisme pour grimper/nager.'] },
         vardien: { label: 'Vardien / Frontalier', sensMin: 3, magie: 'Variable', note: 'Volonté d\u2019acier des bordures, sens min 3',
             gifts: ['Trempe des Bordures', 'Gueule des Mines', 'Système Récup', 'Ne Lâche Rien', 'Contrebandier'],
-            giftNotes: ['+2 Intimidation, pour intimider comme pour résister ; +1 aux épreuves de moral et de peur.', '+2 Système Immunitaire (toxines, gaz, radiations faibles) ; réduit de 1 la valeur des résiduels Empoisonné et Asphyxie.', '+2 pour bricoler, récupérer et saboter ; réparations à moitié prix.', '1×/session : à 0 PV sur coup sous Encaissement, conscient 1 tour en Dernier Souffle gratuit.', '+2 Discrétion pour faux papiers et douanes ; 1 contact marché noir par zone.'] },
+            giftNotes: ['+2 Intimidation, pour intimider comme pour résister ; +1 aux épreuves de moral et de peur.', '+2 Système Immunitaire (toxines, gaz, radiations faibles) ; réduit de 1 la valeur des résiduels Empoisonné et Asphyxie.', '+2 pour bricoler, récupérer et saboter ; réparations à moitié prix.', '1×/session : au Seuil Létal (CON × 5) sur un coup qui ne dépasse pas ton Encaissement, reste conscient et agis 1 tour en Dernier Souffle, sans son coût d\u2019Essoufflement.', '+2 Discrétion pour faux papiers et douanes ; 1 contact marché noir par zone.'] },
         nain: { label: 'Nain', sensMin: 3, magie: 'Limitée à Normale', note: 'Forgeron des crêtes, sens min 3',
             gifts: ['Mémoire des Cages', 'Sang des Forges', 'Oreille de la Surfréquence', 'Pas des Crêtes', 'Longue Mémoire'],
             giftNotes: ['-2 dégâts explosions et éboulements ; +2 Constitution contre projections et ondes de choc.', '+2 Constitution contre chaleur et fumées ; -1 dégât de feu ; ignore le climat chaud léger.', 'Sent la nytharite en résonance à ~50 m (Observation) ; +2 Observation arcanotech dissimulée/en panne/piégée.', '+2 Athlétisme en montagne ; ignore terrains escarpés, neige et glace.', '+2 Académie (histoire, métallurgie, généalogies) ; 1 contact érudit ou artisan par cité naine.'] }
@@ -277,7 +277,7 @@ function initCharacterSheet() {
     function currentMetiers() {
         return METIERS_PAR_EPOQUE[currentMetierEpoque()] || METIERS;
     }
-    const EVENEMENTS = [{n:'Frôlé la mort',d:'1×/session : ignore 1 échec de Choc Traumatique (Encaissement) ou annule 1 Essoufflement ; cauchemars.'},{n:'Dette de vie',d:'+2 pour protéger un allié ; créancier rappelable.'},{n:'Trahison subie',d:'Relance un jet intuition ; traître actif.'},{n:'Long exil',d:'+2 Survie en terrain inconnu ; −2 premier contact.'},{n:'Contact 5e Force',d:'1 question fermée au MJ ; repérable par sens magiques.'},{n:'Miracle inexpliqué',d:'Ignore 1 échec moral/peur ; un culte s’intéresse à toi.'},{n:'Guerre intérieure',d:'+2 sang-froid (violence) ; fracas = test INS ou +1 Essoufflement.'},{n:'Crime impuni',d:'+2 couvrir ses traces ; un témoin existe.'},{n:'Mentor perdu',d:'+2 domaine du mentor ; promesse à honorer.'},{n:'Écho temporel',d:'1 question fermée (danger) ; +1 Essoufflement/usage.'},{n:'Ruine & misère',d:'+2 improviser avec rien ; −2 contact huppé.'},{n:'Gloire locale',d:'+2 Communication (zone exploit) ; rival jaloux.'}];
+    const EVENEMENTS = [{n:'Frôlé la mort',d:'1×/session : ignore 1 échec de Choc Traumatique (Encaissement) ou annule 1 Essoufflement ; cauchemars.'},{n:'Dette de vie',d:'+2 pour protéger un allié ; créancier rappelable.'},{n:'Trahison subie',d:'Relance un jet intuition ; traître actif.'},{n:'Long exil',d:'+2 Nature & Survie en terrain inconnu ; −2 premier contact.'},{n:'Contact 5e Force',d:'1 question fermée au MJ ; repérable par sens magiques.'},{n:'Miracle inexpliqué',d:'Ignore 1 échec moral/peur ; un culte s’intéresse à toi.'},{n:'Guerre intérieure',d:'+2 sang-froid (violence) ; fracas = test Intuition ou +1 Essoufflement.'},{n:'Crime impuni',d:'+2 Discrétion ou Subterfuge Manuel pour couvrir ses traces ; un témoin existe.'},{n:'Mentor perdu',d:'+2 domaine du mentor ; promesse à honorer.'},{n:'Écho temporel',d:'1 question fermée (danger) ; +1 Essoufflement/usage.'},{n:'Ruine & misère',d:'+2 improviser avec rien (Artisanat / Connaissance, Subterfuge Manuel) ; −2 contact huppé.'},{n:'Gloire locale',d:'+2 Communication (zone exploit) ; rival jaloux.'}];
 
     // Échelle Livre II §6.1 : valeur d'attribut -> dé sans entraînement.
     // Source : data/livre_2.json (crans_base), repli seuils codés.
@@ -442,11 +442,12 @@ function initCharacterSheet() {
     // Infos canon d'une compétence depuis sa première case (data-attrs).
     function skillBaseInfo(skillName) {
         const el = document.querySelector('.skill-check[data-skill="' + skillName + '"]');
-        if (!el) return { attrs: [], mag: false };
+        if (!el) return { attrs: [], mag: false, arcane: false };
         const raw = el.getAttribute('data-attrs') || el.getAttribute('data-attr') || '';
         return {
             attrs: raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
-            mag: el.hasAttribute('data-mag')
+            mag: el.hasAttribute('data-mag'),
+            arcane: el.hasAttribute('data-arcane')
         };
     }
 
@@ -463,7 +464,8 @@ function initCharacterSheet() {
                 byBase[base] = {
                     boxes: [],
                     attrs: raw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean),
-                    mag: cb.hasAttribute('data-mag')
+                    mag: cb.hasAttribute('data-mag'),
+                    arcane: cb.hasAttribute('data-arcane')
                 };
             }
             if (cb.checked) byBase[base].boxes.push(cb);
@@ -472,12 +474,29 @@ function initCharacterSheet() {
             const el = document.querySelector('.skill-die[data-skillref="' + base + '"]');
             if (!el) continue;
             const g = byBase[base];
+            const lvl = g.boxes.length;
+            if (g.arcane && eff.mag <= 0) {
+                el.textContent = '— (MAG 0)';
+                el.className = 'pill-badge skill-die cyan';
+                if (el.parentElement) {
+                    el.parentElement.style.flexWrap = 'wrap';
+                    let effEl = el.parentElement.querySelector('.skill-effort[data-effortref="' + base + '"]');
+                    if (!effEl) {
+                        effEl = document.createElement('span');
+                        effEl.setAttribute('data-effortref', base);
+                        el.after(effEl);
+                    }
+                    effEl.textContent = '—';
+                    effEl.className = 'pill-badge skill-effort cyan';
+                    effEl.title = 'Voie arcanique verrouillée tant que MAG = 0 (Livre IV §18).';
+                }
+                continue;
+            }
             let score = skillBaseScore(g.attrs, ext);
             // Corps Augmenté (Livre III §12.1) : en offensif, un éveillé retient
             // le meilleur entre sa MAG et la moyenne FOR/AGI.
             if (g.mag && ext.mag > 0) score = Math.max(score, ext.mag);
             const baseDie = dieForValue(score);
-            const lvl = g.boxes.length;
             const effortMax = 1 + lvl;
             el.textContent = stepDie(baseDie, lvl);
             el.className = 'pill-badge skill-die ' + (lvl > 0 ? 'amber' : 'cyan');
@@ -498,11 +517,12 @@ function initCharacterSheet() {
 
     // Bonus mécaniques directs de certains dons raciaux + calcul du Bagage (Livre I Étape 6).
     function giftMechanics(race, gi) {
-        if ((race === 'derek' && gi === 0) || (race === 'mikyai' && gi === 0)) return { cap: 2, ess: 0, bagage: 0 };
-        if (race === 'humain' && gi === 0) return { cap: 0, ess: 1, bagage: 0 };
-        if (race === 'humain' && gi === 1) return { cap: 0, ess: 0, bagage: 1 };
-        if (race === 'vardien' && gi === 0) return { cap: 0, ess: 1, bagage: 0 };
-        return { cap: 0, ess: 0, bagage: 0 };
+        if ((race === 'derek' && gi === 0) || (race === 'mikyai' && gi === 0)) return { pa: 0, cap: 2, ess: 0, bagage: 0 };
+        if (race === 'cleien' && gi === 0) return { pa: 0, cap: -1, ess: 0, bagage: 0 };
+        if (race === 'taurien' && gi === 0) return { pa: -1, cap: 0, ess: 0, bagage: 0 };
+        if (race === 'humain' && gi === 0) return { pa: 0, cap: 0, ess: 1, bagage: 0 };
+        if (race === 'humain' && gi === 1) return { pa: 0, cap: 0, ess: 0, bagage: 1 };
+        return { pa: 0, cap: 0, ess: 0, bagage: 0 };
     }
     function computeBagage(race, giftIdx) {
         const mech = giftMechanics(race, giftIdx);
@@ -1234,15 +1254,15 @@ function initCharacterSheet() {
         // Dérivés (Livre I §4) + bonus mécaniques du don racial + Bagage de création.
         const mech = giftMechanics(race, giftIdx);
         const bagage = computeBagage(race, giftIdx);
-        const paBase = Math.max(eff.agi, eff.int) + eff.rap + minCore;
-        const capBase = eff.con * 2 + mech.cap;
+        const paBase = Math.max(1, Math.max(eff.agi, eff.int) + eff.rap + minCore + mech.pa);
+        const capBase = Math.max(1, eff.con * 2 + mech.cap);
         const maxBase = eff.con * 5;
         const essBase = eff.con + mech.ess;
 
         if (vitals.pa) vitals.pa.textContent = paBase;
         if (vitals.cap) vitals.cap.textContent = capBase;
         if (vitals.max) vitals.max.textContent = maxBase;
-        if (vitals.ess) vitals.ess.textContent = essBase + ' tours';
+        if (vitals.ess) vitals.ess.textContent = essBase + ' pts';
         if (vitals.trainedCount) vitals.trainedCount.textContent = bagage;
 
         // Initiative (Livre I §4.3) : Max(RAP, AGI, INT) converti en dé.
@@ -1723,6 +1743,7 @@ function initCharacterSheet() {
                 const attrs = boxes[0].getAttribute('data-attrs') || boxes[0].getAttribute('data-attr');
                 if (attrs) c.setAttribute('data-attrs', attrs);
                 if (boxes[0].hasAttribute('data-mag')) c.setAttribute('data-mag', '');
+                if (boxes[0].hasAttribute('data-arcane')) c.setAttribute('data-arcane', '');
                 c.title = 'Cases 4-6 : déblocables quand ton dé atteint 2d6 (Livre II §6.1).';
                 ref.after(c);
                 ref = c;
@@ -1744,6 +1765,12 @@ function initCharacterSheet() {
     document.querySelectorAll('.skill-check').forEach(cb => {
         cb.addEventListener('change', () => {
             if (cb.checked) {
+                if (cb.hasAttribute('data-arcane') && (parseInt(attrInputs.mag ? attrInputs.mag.value : '0') || 0) <= 0) {
+                    cb.checked = false;
+                    showStepBlockTip(cb, 'Compétence arcanique : place au moins 1 point en Magie (MAG) pour entraîner une voie (Livre IV §18).');
+                    updateCharacterCalculations();
+                    return;
+                }
                 const m = cb.id.match(/-(\d+)$/);
                 if (m && parseInt(m[1], 10) > 3) {
                     const info = skillBaseInfo(cb.getAttribute('data-skill') || cb.id);
@@ -1761,13 +1788,25 @@ function initCharacterSheet() {
                     }
                 }
             }
-            const bagageMax = computeBagage(currentRace(), giftSelect ? (parseInt(giftSelect.value) || 0) : 0);
+            const giftIdxNow = giftSelect ? (parseInt(giftSelect.value) || 0) : 0;
+            const raceNow = currentRace();
+            const mechNow = giftMechanics(raceNow, giftIdxNow);
+            const bagageMax = computeBagage(raceNow, giftIdxNow);
             if (cb.checked && document.querySelectorAll('.skill-check:checked').length > bagageMax) {
                 cb.checked = false;
                 const n = document.querySelectorAll('.skill-check:checked').length;
                 showStepBlockTip(cb, 'Bagage de création plein : ' + n + '/' + bagageMax + ' (fixé à la création, jamais farmable en jeu). Décoche 1 case ailleurs pour en cocher ici.');
                 updateSkillsLimit(bagageMax);
                 return;
+            }
+            if (cb.checked && cb.hasAttribute('data-arcane') && mechNow.bagage > 0) {
+                const arcaneChecked = document.querySelectorAll('.skill-check[data-arcane]:checked').length;
+                if (arcaneChecked > bagageMax - mechNow.bagage) {
+                    cb.checked = false;
+                    showStepBlockTip(cb, 'Le +1 Bagage du don Humain Touche-à-tout doit être placé sur une compétence non-magique (Livre I §2.2).');
+                    updateSkillsLimit(bagageMax);
+                    return;
+                }
             }
             updateCharacterCalculations();
         });
@@ -2000,6 +2039,7 @@ function initCharacterSheet() {
             for (const k of Object.keys(d.attributes)) ext[k] = +d.attributes[k] || 0;
             ext.vision = +d.vision || 3;
             ext.ouie = +d.ouie || 3;
+            if (info.arcane && ext.mag <= 0) return `${name} +${lvl} (verrouillée : MAG 0)`;
             let score = skillBaseScore(info.attrs, ext);
             if (info.mag && ext.mag > 0) score = Math.max(score, ext.mag);
             return `${name} +${lvl} (${stepDie(dieForValue(score), lvl)}, effort max +${1 + lvl})`;
@@ -2021,7 +2061,7 @@ function initCharacterSheet() {
             `INT: ${d.attributes.int} (${dieForValue(+d.attributes.int)}) | CHA: ${d.attributes.cha} (${dieForValue(+d.attributes.cha)}) | INS: ${d.attributes.ins} (${dieForValue(+d.attributes.ins)})\n` +
             `MAGIE: ${d.attributes.mag} (${+d.attributes.mag > 0 ? dieForValue(+d.attributes.mag) : 'non éveillée'}) | Vision: ${d.vision} | Ouïe: ${d.ouie} | Bagage: ${computeBagage(d.race, d.gift)}\n\n` +
             `-- JAUGES VITALES & TACTIQUES (Livre I §4) --\n` +
-            `PA/tour : ${vitals.pa.textContent} (= Max(AGI,INT) + RAP + Min(attr. > 0))\n` +
+            `PA/tour : ${vitals.pa.textContent} (= Max(AGI,INT) + RAP + Min(attr. > 0) + don)\n` +
             `Encaissement : ${vitals.cap.textContent} (CON×2 + don) | Maximum Létal : ${vitals.max.textContent} (CON×5)\n` +
             `Essoufflement : ${vitals.ess.textContent} | Initiative : ${document.getElementById('vitalInit').textContent} | Miracle : ${document.getElementById('vitalMiracle').textContent}\n` +
             `Effort max / jet : ${vitals.effortMax ? vitals.effortMax.textContent : '+1'} (1 + entraînements, PA+PE+bonus inclus)\n\n` +
@@ -2346,21 +2386,24 @@ function initSpellWorkshop() {
             if (input.type === 'checkbox') {
                 if (input.checked) val = 1;
             } else {
-                val = parseInt(input.value) || 0;
+                val = Math.max(0, parseInt(input.value) || 0);
             }
 
             if (val > 0) {
                 const costPerUnit = parseInt(input.getAttribute('data-cost')) || 1;
-                const category = input.getAttribute('data-category') || 'offensif';
+                const category = (input.getAttribute('data-category') || '').trim();
                 const label = input.getAttribute('data-label') || 'Effet';
                 const unitText = input.getAttribute('data-unit') || '';
 
-                categoriesUsed.add(category);
+                if (category && category !== 'neutre') categoriesUsed.add(category);
                 const cost = val * costPerUnit;
                 totalEffectCost += cost;
 
+                const descTxt = (input.type === 'checkbox')
+                    ? `${label} (${cost} XP)`
+                    : `${label} : ${val} ${unitText || 'cran(s)'} (${cost} XP)`;
                 activeEffects.push({
-                    text: `${label} : ${val > 1 ? val + ' ' + unitText : unitText || 'Actif'} (${cost} XP)`,
+                    text: descTxt,
                     cost: cost
                 });
             }
@@ -2370,12 +2413,14 @@ function initSpellWorkshop() {
         const hybridSurcharge = Math.max(0, categoriesUsed.size - 1);
         const totalXp = totalEffectCost + hybridSurcharge;
         const activationPa = totalEffectCost; // Rule: hybrid surcharge doesn't count towards combat PA
+        const reactionCheck = document.getElementById('spReaction');
+        const isReaction = !!(reactionCheck && reactionCheck.checked);
 
         // Update previews
         previewName.textContent = spellName.value.trim() || 'Sortilège Modulaire';
         const catArray = Array.from(categoriesUsed).map(c => c.toUpperCase());
         const catStr = catArray.length > 0 ? catArray.join(' / ') : 'UTILITAIRE';
-        previewType.textContent = `${catStr} — Source : ${spellAttr.value}`;
+        previewType.textContent = `${catStr}${isReaction ? ' · Réaction' : ''} — Source : ${spellAttr.value}`;
         previewDesc.textContent = spellDesc.value.trim() || 'Aucune description narrative spécifiée.';
 
         previewPa.textContent = `${activationPa} PA`;
@@ -2402,7 +2447,10 @@ function initSpellWorkshop() {
     spellName.addEventListener('input', updateSpellCalculations);
     spellDesc.addEventListener('input', updateSpellCalculations);
     spellAttr.addEventListener('change', updateSpellCalculations);
-    effectInputs.forEach(inp => inp.addEventListener('input', updateSpellCalculations));
+    effectInputs.forEach(inp => {
+        inp.addEventListener('input', updateSpellCalculations);
+        inp.addEventListener('change', updateSpellCalculations);
+    });
 
     if (btnCopySpell) {
         btnCopySpell.addEventListener('click', () => {
@@ -2471,19 +2519,11 @@ function initDiceRoller() {
     }
     const dieSteps = {
         'd2': { count: 1, sides: 2, mod: 0, label: '1d2' },
-        'd4-1': { count: 1, sides: 4, mod: -1, label: '1d4 - 1' },
         'd4': { count: 1, sides: 4, mod: 0, label: '1d4' },
-        'd4+1': { count: 1, sides: 4, mod: 1, label: '1d4 + 1' },
-        'd4+2': { count: 1, sides: 4, mod: 2, label: '1d4 + 2' },
-        'd4+3': { count: 1, sides: 4, mod: 3, label: '1d4 + 3' },
         'd6': { count: 1, sides: 6, mod: 0, label: '1d6' },
-        'd6+1': { count: 1, sides: 6, mod: 1, label: '1d6 + 1' },
-        'd6+2': { count: 1, sides: 6, mod: 2, label: '1d6 + 2' },
         'd8': { count: 1, sides: 8, mod: 0, label: '1d8' },
-        'd8+2': { count: 1, sides: 8, mod: 2, label: '1d8 + 2' },
         'd10': { count: 1, sides: 10, mod: 0, label: '1d10' },
         'd12': { count: 1, sides: 12, mod: 0, label: '1d12' },
-        'd12+2': { count: 1, sides: 12, mod: 2, label: '1d12 + 2' },
         '2d6': { count: 2, sides: 6, mod: 0, label: '2d6' },
         '2d8': { count: 2, sides: 8, mod: 0, label: '2d8' },
         '2d10': { count: 2, sides: 10, mod: 0, label: '2d10' },
@@ -2496,17 +2536,11 @@ function initDiceRoller() {
     // rabattus sur le palier inférieur par la surcouche ci-dessous).
     const critTable = {};
 
-    // Surcouche Livre II (RP-082) : paliers + critiques canoniques.
+    // Surcouche Livre II (RP-082) : échelle canonique (11 paliers) + critiques.
     // Critiques : 13 paliers canoniques, valeurs intermédiaires rabattues
     // sur le palier inférieur (le livre ne définit que ces 13 résultats).
     (function overlayDiceCanon() {
         const M = CodexData.l2 && CodexData.l2.mecaniques;
-        if (M && M.seuils) {
-            (M.seuils.detail || []).forEach(s => {
-                const p = parseNdM(s.tirage_repere);
-                if (p) dieSteps[p.key] = { count: p.count, sides: p.sides, mod: p.mod, label: p.label };
-            });
-        }
         if (CodexData.l2 && CodexData.l2.echelle_des) {
             CodexData.l2.echelle_des.forEach(dd => {
                 const p = parseNdM(dd);
@@ -2567,6 +2601,7 @@ function initDiceRoller() {
             const rawDiceSum = rolls.reduce((a, b) => a + b, 0);
             const totalScore = rawDiceSum + cfg.mod + paBonus + otherMod;
             const diff = totalScore - defScore;
+            const diffStr = diff >= 0 ? `+${diff}` : `${diff}`;
 
             dieFaceVal.textContent = totalScore;
             dieSubText.textContent = `Dés [${rolls.join(', ')}] ${cfg.mod !== 0 ? (cfg.mod > 0 ? '+' + cfg.mod : cfg.mod) : ''} + ${paBonus} effort (≤ 1+entr.) + ${otherMod} situationnel (jamais mod carac)`;
@@ -2576,13 +2611,14 @@ function initDiceRoller() {
             critCard.classList.remove('visible');
 
             if (isCritFail) {
-                bannerTotal.textContent = `ÉCHEC CRITIQUE ! (Total : ${totalScore} vs ND ${defScore} — Diff : ${diff})`;
+                bannerTotal.textContent = `ÉCHEC CRITIQUE ! (Total : ${totalScore} vs ND ${defScore} — Diff : ${diffStr})`;
                 bannerTotal.classList.add('fail');
                 showToast('Échec critique détecté (1 naturel sur le dé) ! Pénalité de tour.');
             } else if (isCritSuccess) {
                 // Determine consequence roll (roll second die of same calibre up to d24)
                 let consequenceRoll = Math.floor(Math.random() * Math.min(24, cfg.sides * cfg.count)) + 1;
-                bannerTotal.textContent = `RÉUSSITE CRITIQUE ! (Total : ${totalScore} vs ND ${defScore} — Diff : +${diff})`;
+                const critNote = (isOpposed && diff < 0) ? ' — Duel perdu : conséquence critique seule (sans dégâts ni effet de spé)' : '';
+                bannerTotal.textContent = `RÉUSSITE CRITIQUE ! (Total : ${totalScore} vs ND ${defScore} — Diff : ${diffStr}${critNote})`;
                 bannerTotal.classList.add('crit-success');
 
                 // Reveal consequence card
@@ -2596,10 +2632,7 @@ function initDiceRoller() {
                 showToast(`Réussite critique ! Conséquence n°${consequenceRoll} déclenchée.`);
             } else if (diff >= 0) {
                 if (isOpposed && diff === 0) {
-                    // Differential 0 in opposed combat: deviance hit location
-                    const devianceLocations = ['Tête / Capteur', 'Bras droit', 'Bras gauche', 'Torse / Plastron', 'Jambe droite', 'Jambe gauche'];
-                    const loc = devianceLocations[Math.floor(Math.random() * devianceLocations.length)];
-                    bannerTotal.textContent = `SUCCÈS DE JUSTESSE (Diff : 0) — Impact dévié : ${loc}`;
+                    bannerTotal.textContent = `ÉGALITÉ GAGNANTE / TOUCHE SUPERFICIELLE (Δ = 0) — Pas de dégâts de base, mais les effets spéciaux ou l'action initiée s'appliquent.`;
                     bannerTotal.classList.add('success');
                 } else {
                     bannerTotal.textContent = `RÉUSSITE (Total : ${totalScore} vs ND ${defScore} — Diff : +${diff})`;
@@ -2656,13 +2689,13 @@ function initChallengeResolver() {
                     <div class="step-index-pill">${i}</div>
                     <div class="step-details">
                         <h5>Étape ${i} : Épreuve Tactique</h5>
-                        <span id="stepMeta_${i}">Statut : En attente | Retries : 0</span>
+                        <span id="stepMeta_${i}">Statut : En attente | Rattrapages : 0</span>
                     </div>
                 </div>
                 <div class="step-actions">
                     <button class="step-btn" data-action="success" data-step="${i}">Réussite</button>
                     <button class="step-btn" data-action="fail" data-step="${i}">Échec</button>
-                    <button class="step-btn" data-action="retry" data-step="${i}">+1 Retry</button>
+                    <button class="step-btn" data-action="retry" data-step="${i}">+1 Rattrapage</button>
                 </div>
             `;
             stepsContainer.appendChild(row);
@@ -2695,7 +2728,7 @@ function initChallengeResolver() {
                     step.retries++;
                 }
 
-                meta.textContent = `Statut : ${step.status.toUpperCase()} | Retries : ${step.retries}`;
+                meta.textContent = `Statut : ${step.status.toUpperCase()} | Rattrapages : ${step.retries}`;
                 calculateReward();
             });
         });

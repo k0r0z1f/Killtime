@@ -2832,7 +2832,7 @@
           "id": "RP-187",
           "title": "P3-1 Créateur PJ (giftMechanics, 3 arcanes, ESS pts)",
           "epic": "P3 — Outils Web",
-          "status": "todo",
+          "status": "done",
           "priority": "high",
           "order": 184,
           "scene": "",
@@ -2842,13 +2842,13 @@
           "scale": null,
           "suggestedAsset": "",
           "updated": "2026-11-22",
-          "details": "Corriger giftMechanics() dans js/tools.js: Cléien Don 1 (-1 Encaissement), Taurien Don 1 (-1 PA), Humain Touche-à-tout (+1 entraînement gratuit bloqué par updateSkillsLimit()); ajouter 3 compétences arcaniques (Magie Élémentale/Primale/Esprit) dans fiche_pj.html + livre_9.html + SKILLS fabrique.js; afficher ESS en pts. + resync Unity RD-211 si touché. (Audit sysRP 2026-11-10.) | MAJ 2026-11-22 (synchro L.V–VI) : purger aussi les reliquats post-audit dans js/tools.js (« à 0 PV » sur le don Frontalier Ne Lâche Rien L.134 → Seuil Létal CON×5 ; « test INS » sur Guerre intérieure L.149 → Intuition ; alignement seuils & états sur Livres V–VI finaux)."
+          "details": "Corriger giftMechanics() dans js/tools.js: Cléien Don 1 (-1 Encaissement), Taurien Don 1 (-1 PA), Humain Touche-à-tout (+1 entraînement gratuit bloqué par updateSkillsLimit()); ajouter 3 compétences arcaniques (Magie Élémentale/Primale/Esprit) dans fiche_pj.html + livre_9.html + SKILLS fabrique.js; afficher ESS en pts. + resync Unity RD-211 si touché. (Audit sysRP 2026-11-10.) | MAJ 2026-11-22 (synchro L.V–VI) : purger aussi les reliquats post-audit dans js/tools.js (« à 0 PV » sur le don Frontalier Ne Lâche Rien L.134 → Seuil Létal CON×5 ; « test INS » sur Guerre intérieure L.149 → Intuition ; alignement seuils & états sur Livres V–VI finaux). | FAIT (2026-11-26) : giftMechanics() corrigé (Cléien -1 CAP, Taurien -1 PA, retrait +1 ESS erroné sur Vardien don A + sync data/livre_1.json, Touche-à-tout non-magique appliqué aux cases arcaniques) ; 3 voies arcaniques ajoutées dans fiche_pj.html, livre_9.html et js/fabrique.js (avec blocage si MAG = 0) ; ESS affiché en pts ; reliquats '0 PV', 'ébloui', 'test INS' purgés."
         },
         {
           "id": "RP-188",
           "title": "P3-2 Fabrique fabrique.js (M6 Hybride, MOD_ZONE_IDS O21/O7)",
           "epic": "P3 — Outils Web",
-          "status": "todo",
+          "status": "done",
           "priority": "high",
           "order": 185,
           "scene": "",
@@ -2858,13 +2858,13 @@
           "scale": null,
           "suggestedAsset": "",
           "updated": "2026-11-10",
-          "details": "Débloquer M6 Hybride (verrou mono-famille bloque à 100%); ajouter O21 dans MOD_ZONE_IDS et retirer case Zone M3 sur O7. Fichiers: js/fabrique.js (+ miroir content §15). (Audit sysRP 2026-11-10.)"
+          "details": "Débloquer M6 Hybride (verrou mono-famille bloque à 100%); ajouter O21 dans MOD_ZONE_IDS et retirer case Zone M3 sur O7. Fichiers: js/fabrique.js (+ miroir content §15). (Audit sysRP 2026-11-10.) | FAIT (2026-11-26) : M6 Hybride débloqué (+1 XP par famille additionnelle, 0 PA ; verrou mono-famille supprimé dans FabriqueEngine.compute, lockInfo et slot menu, conservant ensAllow) ; MOD_ZONE_IDS mis à jour (+O21, -O7 avec garde explicite Règle 8) ; 3 voies arcaniques ajoutées à SKILLS/COMP ; content/livre_3/sections/chap-15/bloc-02.md synchronisé et compilé."
         },
         {
           "id": "RP-189",
           "title": "P3-3 Atelier sorts + lanceur (data-category, number, Réaction, paliers)",
           "epic": "P3 — Outils Web",
-          "status": "todo",
+          "status": "done",
           "priority": "medium",
           "order": 186,
           "scene": "",
@@ -2874,13 +2874,13 @@
           "scale": null,
           "suggestedAsset": "",
           "updated": "2026-11-22",
-          "details": "Retirer data-category=defensif sur Portée Étendue (+1 XP hybride à tort); passer 9 modules cumulables en <input type=number>; ajouter option Réaction (+2 XP/+2 PA); MAJ séquence duel; retirer 8 paliers obsolètes lanceur (1d4-1, 1d4+1, 1d6+2…). Fichiers: livre_9.html, js/tools.js. (Audit sysRP 2026-11-10.) | MAJ 2026-11-22 (synchro L.V–VI) : corriger aussi les reliquats dans livre_9.html (« Cible Débalancée » L.1210 → état canonique Livre VI §24.1 ; « Soins Arcaniques (+4 PV / point) » / « Rend 4 PV » L.1278–1282 → dégâts effacés sans mention PV ; vérifier tous états/résiduels/coûts PA de l'Atelier et du Résolveur)."
+          "details": "Retirer data-category=defensif sur Portée Étendue (+1 XP hybride à tort); passer 9 modules cumulables en <input type=number>; ajouter option Réaction (+2 XP/+2 PA); MAJ séquence duel; retirer 8 paliers obsolètes lanceur (1d4-1, 1d4+1, 1d6+2…). Fichiers: livre_9.html, js/tools.js. (Audit sysRP 2026-11-10.) | MAJ 2026-11-22 (synchro L.V–VI) : corriger aussi les reliquats dans livre_9.html (« Cible Débalancée » L.1210 → état canonique Livre VI §24.1 ; « Soins Arcaniques (+4 PV / point) » / « Rend 4 PV » L.1278–1282 → dégâts effacés sans mention PV ; vérifier tous états/résiduels/coûts PA de l'Atelier et du Résolveur). | FAIT (2026-11-26) : Portée Étendue passée en data-category='neutre' ; 9 modules cumulables convertis en <input type='number'> ; option Réaction (+2 XP/+2 PA, #spReaction) ajoutée ; 'PV' purgé sur Soins Arcaniques ; séquence duel §20.2/§7.3 actualisée ; 8 paliers obsolètes retirés du lanceur et d'overlayDiceCanon() ; Δ=0 corrigé ('ÉGALITÉ GAGNANTE / TOUCHE SUPERFICIELLE') ; pied de page livre_9.html ('LIVRE IX', 'v0.8.0', '12 LIVRES', Livre X) et 'Rattrapages' synchronisés."
         },
         {
           "id": "RP-190",
           "title": "P4-1 Livre VII (INS→Intuition, noms, 17 pts Éveillé)",
           "epic": "P4 — Livres VII/VIII/X/XI/XII",
-          "status": "todo",
+          "status": "done",
           "priority": "medium",
           "order": 187,
           "scene": "",
@@ -2890,7 +2890,7 @@
           "scale": null,
           "suggestedAsset": "",
           "updated": "2026-11-22",
-          "details": "Événement 7 test INS→Intuition (brut); noms complets (Ingénierie, Artisanat, SubterfugeManuel…); note 17 pts Éveillé. Fichiers: data/livre_7.json + content/livre_7/. (Audit sysRP 2026-11-10 ; mention Cran retirée 2026-11-12 suite retrait §20.9.) | MAJ 2026-11-22 : noms complets Enfances/Métiers faits (RP-234/235) et ex-section Magie §29 supprimée (RP-237) ; ne restent que Événement 7 (test INS→Intuition) et noms complets Événements 8/11 (Subterfuge Manuel, Artisanat / Connaissance)."
+          "details": "Événement 7 test INS→Intuition (brut); noms complets (Ingénierie, Artisanat, SubterfugeManuel…); note 17 pts Éveillé. Fichiers: data/livre_7.json + content/livre_7/. (Audit sysRP 2026-11-10 ; mention Cran retirée 2026-11-12 suite retrait §20.9.) | MAJ 2026-11-22 : noms complets Enfances/Métiers faits (RP-234/235) et ex-section Magie §29 supprimée (RP-237) ; ne restent que Événement 7 (test INS→Intuition) et noms complets Événements 8/11 (Subterfuge Manuel, Artisanat / Connaissance). | FAIT (2026-11-26) : Événement 7 ('test INS' -> 'test Intuition'), Événements 8 & 11 ('Subterfuge' -> 'Subterfuge Manuel', 'Artisanat' -> 'Artisanat / Connaissance') corrigés dans data/livre_7.json (tableaux, donnees, mecaniques.evenements) + repli EVENEMENTS de js/tools.js."
         },
         {
           "id": "RP-191",

@@ -7,13 +7,11 @@
    Graphe : 1 ensemble (racine ◆) (châssis) + 1 à 3 pièces dans 3 logements.
    Modificateurs sur la carte effet (pas hors graphe) : Portée totale 1 à 3 cases
    (base 1 gratuite, +2 XP/case), Zone M3
-   (O7 O20 O22 O23 O24 O25 O26 O27 O28 — O7 + zone
-   refusé règle 8), Durée M4 (O9/O20/D1/D2/D3/D5/D8 « durée cumulable », 2 crans max), M7 ×2 (toute carte).
-   Familles acceptées par compétence liée (types en mecaniques.competences_par_nom,
+   (statuts offensifs O20 à O28 — O7 + zone refusé règle 8), Durée M4 (O9/O20/D1/D2/D3/D5/D8 « durée cumulable », 2 crans max), M7 ×2 (toute carte).
+   Familles acceptées par compétence liée (types en mecaniques.competences_par_nom + voies arcaniques L.IV,
    canon Livre II §7.3 / Livre V §20 : Esquive = défensif pur, ni utilitaire ni social) ;
    D9 = repousse défensive (miroir de O13).
-   Un seul type par technique : le 1er effet posé fixe (off/def/soc/uti, affiché sous ◆),
-   les suivants suivent (familles incompatibles masquées du menu).
+   Combiner plusieurs familles admises par la compétence liée déclenche M6 Hybride (+1 XP par famille additionnelle, 0 PA).
    ========================================================================== */
 (function () {
 'use strict';
@@ -140,12 +138,12 @@ var REPLACE = {};
 
 /* Compatibilité des modificateurs par carte effet (M1-M4/M7 sur la carte, pas hors graphe).
    Portée : base 1 case gratuite, +1 case (+2 XP, total 2) ou +2 cases (+4 XP, total 3 max).
-   Zone M3 : dégâts, statuts ou repoussée (O7 O20 O22 O23 O24 O25 O26 O27 O28) ; O7 + zone
-   refusé règle 8 (Absolus multi-cible, comme O7 + O15).
+   Zone M3 : statuts offensifs uniquement (O20 à O28) ; O7 (Absolus) + zone
+   refusé règle 8 (comme O7 + O15).
    Durée M4 : là où la table dit « durée cumulable » (O9, O20, D1, D2, D3, D5, D8), 2 crans max.
    Hors-compétence M7 ×2 : toute carte (pièce d'une autre compétence). */
 var MOD_RANGE_EXCL = { O1: 'dégât instantané mono-attaque, sans portée propre', O13: 'repoussée : la distance, c’est la quantité (x3)', O18: 'passif de critique, pas de portée', O20: 'statut délivré par la frappe, sans portée propre', O21: 'statut délivré par la frappe, sans portée propre', O22: 'statut délivré par la frappe, sans portée propre', O23: 'statut délivré par la frappe, sans portée propre', O24: 'statut délivré par la frappe, sans portée propre', O25: 'statut délivré par la frappe, sans portée propre', O26: 'statut délivré par la frappe, sans portée propre', O27: 'statut délivré par la frappe, sans portée propre', O28: 'saignement posé par la frappe, sans portée propre' };
-var MOD_ZONE_IDS = { O7: 1, O20: 1, O22: 1, O23: 1, O24: 1, O25: 1, O26: 1, O27: 1, O28: 1 };
+var MOD_ZONE_IDS = { O20: 1, O21: 1, O22: 1, O23: 1, O24: 1, O25: 1, O26: 1, O27: 1, O28: 1 };
 var MOD_DUR_IDS = { O9: 1, O20: 1, D1: 1, D2: 1, D3: 1, D5: 1, D8: 1 };
 function modRangeOk(p) {
     if (!p) return { ok: false, reason: 'Carte inconnue.' };
@@ -155,8 +153,9 @@ function modRangeOk(p) {
 }
 function modZoneOk(p) {
     if (!p) return { ok: false, reason: 'Carte inconnue.' };
+    if (p.id === 'O7') return { ok: false, reason: 'Zone : O7 (Dégâts Absolus) est incompatible avec la zone (règle 8).' };
     if (p.id === 'O15') return { ok: false, reason: 'Zone : O15 est déjà multi-cible.' };
-    if (!MOD_ZONE_IDS[p.id]) return { ok: false, reason: 'Zone : dégâts, statuts ou repoussée uniquement (O7 O20 O22 O23 O24 O25 O26 O27 O28).' };
+    if (!MOD_ZONE_IDS[p.id]) return { ok: false, reason: 'Zone : statuts offensifs uniquement (O20 à O28).' };
     return { ok: true };
 }
 function modDurOk(p) {
@@ -302,7 +301,7 @@ var FabriqueEngine = {
         });
         /* Familles acceptées : la compétence liée n'ouvre que ses familles
            (canon §7.3/§20 : Esquive = défensif pur, pas d'utilitaire ni de social).
-           Utilitaire/social ne passent plus partout : ils suivent le type. */
+           Combiner plusieurs familles admises est autorisé (surcoût M6 Hybride). */
         if (ensAllow) {
             var skillNm = sel.ensSkill || 'Ta compétence';
             var typeStr = sel.ensType || '';
@@ -312,20 +311,6 @@ var FabriqueEngine = {
                 var p = P(id);
                 if (p && famRefuse(p, ensAllow))
                     errors.push(skillNm + (typeStr ? ' (' + typeStr + ')' : '') + ' : pas d’effet ' + (FAM_SG[p.famille] || p.famille) + ' (' + id + ' ' + p.nom + ').');
-            });
-        }
-        /* Un seul type par technique : le 1er effet posé fixe l'orientation
-           (off/def/soc/uti), les suivants doivent suivre. */
-        var techOri = null;
-        var oriTops = (sel.order && sel.order.length ? sel.order : Object.keys(qty))
-            .filter(function (id) { return (qty[id] | 0) > 0 && P(id); });
-        if (oriTops.length) techOri = effFam(P(oriTops[0]), ensAllow);
-        if (techOri) {
-            var FAM_NM = { offensif: 'offensif', defensif: 'défensif', utilitaire: 'utilitaire', social: 'social' };
-            oriTops.slice(1).forEach(function (id) {
-                var p = P(id);
-                if (p && effFam(p, ensAllow) !== techOri)
-                    errors.push('Un seul type par technique (' + (FAM_NM[techOri] || techOri) + ' ici) : ' + id + ' ' + p.nom + ' est ' + (FAM_NM[p.famille] || p.famille) + '.');
             });
         }
 
@@ -405,10 +390,10 @@ var FabriqueEngine = {
             if ((sel.dur | 0) > 0) lines.push({ id: 'M4', label: 'Durée +' + sel.dur + ' tour(s)', xp: sel.dur | 0, pa: sel.dur | 0, kind: 'mod' });
         }
 
-        /* 7. Hybride auto (M6). */
+        /* 7. Hybride auto (M6) : +1 XP par famille additionnelle (0 PA). */
         var famKeys = Object.keys(fams);
         if (famKeys.length > 1)
-            lines.push({ id: 'M6', label: 'Hybride (' + famKeys.join(' + ') + ')', xp: 1, pa: 0, kind: 'mod' });
+            lines.push({ id: 'M6', label: 'Hybride (' + famKeys.join(' + ') + ')', xp: famKeys.length - 1, pa: 0, kind: 'mod' });
 
         /* 8. Totaux. */
         var xp = 0, pa = 0;
@@ -676,14 +661,15 @@ var CONDITIONS = [
     { id: 'essouf', nom: 'Avec essoufflement', texte: 'Tu prends 1 essoufflement.' },
     { id: 'compet', nom: 'Compétence entraînée', texte: 'Tu as l\u2019entraînement requis.' }
 ];
-/* Compétences de base (Livre III, arbres FOR/AGI/CON/INT/CHA/INS-SAG). */
+/* Compétences de base (Livre III + 3 Voies Arcaniques Livre IV §18.1). */
 var SKILLS = [
     ['FOR', ['Mains Nues', "Maniement d'Arme", 'Athlétisme', 'Défense Corporelle']],
     ['AGI', ['Acrobatie', 'Discrétion', 'Esquive', 'Armes Perçantes & Fines', 'Ballistique / Tir', 'Conduite & Pilotage', 'Subterfuge Manuel']],
     ['CON', ['Endurance Physique', 'Cardio', 'Système Immunitaire']],
     ['INT', ['Académie', 'Premiers Soins', 'Médecine Avancée', 'Ingénierie & Arcanotech', 'Penser / Stratégie']],
     ['CHA', ['Communication', 'Intimidation', 'Leadership']],
-    ['INS-SAG', ['Observation', 'Écoute', 'Intuition', 'Nature & Survie', 'Artisanat / Connaissance']]
+    ['INS-SAG', ['Observation', 'Écoute', 'Intuition', 'Nature & Survie', 'Artisanat / Connaissance']],
+    ['MAG', ['Magie Élémentale', 'Magie Primale', "Magie de l'Esprit"]]
 ];
 var DEFAULT_SKILL = "Maniement d'Arme";
 function conditionById(id) {
@@ -769,7 +755,21 @@ function initFabrique() {
     var CAT = window.CodexData && window.CodexData.l3 &&
               window.CodexData.l3.mecaniques && window.CodexData.l3.mecaniques.fabrique;
     var MEC = window.CodexData && window.CodexData.l3 && window.CodexData.l3.mecaniques;
-    var COMP = (MEC && MEC.competences_par_nom) || {};
+    var COMP = Object.assign({}, (MEC && MEC.competences_par_nom) || {});
+    var ARCANE_FALLBACK = {
+        'Magie Élémentale': { type: 'Offensif, Défensif, Utilitaire' },
+        'Magie Primale': { type: 'Offensif, Défensif, Utilitaire' },
+        "Magie de l'Esprit": { type: 'Offensif, Défensif, Social, Utilitaire' }
+    };
+    var L4MAG = window.CodexData && window.CodexData.l4 && window.CodexData.l4.mecaniques && window.CodexData.l4.mecaniques.magies;
+    if (Array.isArray(L4MAG) && L4MAG.length) {
+        L4MAG.forEach(function (m) {
+            if (m && m.magie && !COMP[m.magie]) COMP[m.magie] = { type: m.type || 'Offensif, Défensif, Utilitaire' };
+        });
+    }
+    Object.keys(ARCANE_FALLBACK).forEach(function (k) {
+        if (!COMP[k]) COMP[k] = ARCANE_FALLBACK[k];
+    });
     if (!CAT) {
         graphEl.innerHTML = '<div class="callout warning"><div class="callout-body">' +
             'Données de la Fabrique introuvables (data/livre_3.json). Ouvre cette page via le site, pas en fichier seul.' +
@@ -820,15 +820,6 @@ function initFabrique() {
         state.order.forEach(function (id) { n += spanOf(id); });
         return n;
     }
-    /* Type de la technique : famille du 1er effet posé (un seul type admis). */
-    function techOriPlaced() {
-        var allow = allowedFams(COMP, state.ensSkill);
-        for (var i = 0; i < state.order.length; i++) {
-            var oid = state.order[i];
-            if ((state.qty[oid] | 0) > 0) { var op = P(oid); if (op) return effFam(op, allow); }
-        }
-        return null;
-    }
     function incompWith(id) {
         for (var i = 0; i < INCOMP.length; i++) {
             var a = INCOMP[i][0], b = INCOMP[i][1];
@@ -858,9 +849,6 @@ function initFabrique() {
         var q = state.qty[id] | 0;
         if (!state.chassis) return { lock: true, reason: 'Choisis d\u2019abord un ensemble (◆).' };
         var allowL = allowedFams(COMP, state.ensSkill);
-        var techOriL = techOriPlaced();
-        if (techOriL && effFam(p, allowL) !== techOriL)
-            return { lock: true, reason: 'Un seul type par technique (' + (FAM_LABEL[techOriL] || techOriL) + ' ici).' };
         if (famRefuse(p, allowL)) {
             var typeL = compType(COMP, state.ensSkill);
             var adjL = { offensif: 'offensif', defensif: 'défensif', utilitaire: 'utilitaire', social: 'social' }[p.famille] || p.famille;
@@ -1186,12 +1174,20 @@ function initFabrique() {
         dots += '</span>';
         if (ch) {
             var ensSkillTxt = sel.ensSkill ? esc(sel.ensSkill) : '⚠ choisis ta compétence entraînée';
-            var techOriTxt = techOriPlaced();
+            var famListTxt = (r && r.familles && r.familles.length)
+                ? r.familles.map(function (f) { return esc(FAM_LABEL[f] || f); }).join(' + ')
+                : '';
+            var famLine = '';
+            if (r && r.familles && r.familles.length > 1) {
+                famLine = '<small>Hybride (M6 +' + (r.familles.length - 1) + ' XP) : <b>' + famListTxt + '</b></small>';
+            } else if (famListTxt) {
+                famLine = '<small>Type : <b>' + famListTxt + '</b></small>';
+            }
             root.innerHTML = '<span class="fab-ens-top"><span class="fab-ens-id">◆ ' + esc(ch.id) + '</span>' +
                 '<span class="fab-ens-cost">' + esc(ch.cout_xp) + ' XP + ' + esc(ch.cout_pa) + ' PA</span></span>' +
                 '<strong>' + esc(ch.nom) + '</strong><small>' + esc(ch.cadre) + '</small>' +
                 '<small>Compétence : ' + ensSkillTxt + '</small>' +
-                (techOriTxt ? '<small>Type : <b>' + esc(FAM_LABEL[techOriTxt] || techOriTxt) + '</b> — un seul admis</small>' : '') + dots;
+                famLine + dots;
         } else {
             root.innerHTML = '<span class="fab-ens-top"><span class="fab-ens-id">◆ Ensemble</span></span>' +
                 '<strong>Choisis ton ensemble</strong><small>Clique ici : il dit quand ta technique part.</small>' + dots;
@@ -1456,12 +1452,10 @@ function initFabrique() {
             ctxEl.appendChild(s2);
             var q2 = normSearch(menu.search);
             var allowH = allowedFams(COMP, state.ensSkill);
-            var techOriH = techOriPlaced();
             var groups = { offensif: [], defensif: [], utilitaire: [], social: [] };
             slotOptions().forEach(function (o) {
                 if (q2 && normSearch(o.p.nom + ' ' + o.p.id).indexOf(q2) < 0) return;
                 if (famRefuse(o.p, allowH)) return; /* famille incompatible : masquée, pas grisée */
-                if (techOriH && effFam(o.p, allowH) !== techOriH) return; /* 2e type : masqué */
                 groups[o.p.famille].push(o);
             });
             Object.keys(groups).forEach(function (k) {

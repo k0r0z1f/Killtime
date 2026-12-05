@@ -877,7 +877,7 @@
                                     style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
                                     <span
                                         style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--text-primary);">
-                                        Compétences de Base Entraînées (+1 niveau de dé &amp; +1 Effort max, 27 bases Livre III)
+                                        Compétences de Base Entraînées (+1 niveau de dé &amp; +1 Effort max, 27 bases Livre III + 3 Voies Arcaniques Livre IV)
                                     </span>
                                     <span class="pill-badge cyan" id="trainedSkillsChecked">0 / 3</span>
                                 </div>
@@ -937,6 +937,12 @@
                                     <label style="display: flex; align-items: center; gap: 4px;" title="Livre III §13.3 — base = moyenne INS/INT"><input type="checkbox" class="skill-check" id="skSurvie-1" data-skill="Nature & Survie" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skSurvie-2" data-skill="Nature & Survie" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skSurvie-3" data-skill="Nature & Survie" data-attrs="ins,int"> Nature & Survie (INS/INT) <span class="pill-badge cyan skill-die" data-skillref="skSurvie">—</span></label>
                                     <label style="display: flex; align-items: center; gap: 4px;" title="Livre III §13.3 — base = moyenne INS/INT"><input type="checkbox" class="skill-check" id="skArtisanat-1" data-skill="Artisanat / Connaissance" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skArtisanat-2" data-skill="Artisanat / Connaissance" data-attrs="ins,int"><input type="checkbox" class="skill-check" id="skArtisanat-3" data-skill="Artisanat / Connaissance" data-attrs="ins,int"> Artisanat / Connaissance (INS/INT) <span class="pill-badge cyan skill-die" data-skillref="skArtisanat">—</span></label>
                                 </div>
+                                <h5 style="margin: 14px 0 8px; font-family: var(--font-mono); font-size: 0.78rem; color: var(--temporal-amber); text-transform: uppercase;">Voies Arcaniques (5e Force) — Livre IV §18.1</h5>
+                                <div class="tool-grid-4" style="font-size: 0.82rem;">
+                                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagieElem-1" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieElem-2" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieElem-3" data-skill="Magie Élémentale" data-attrs="mag,int" data-arcane> Magie Élémentale (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagieElem">—</span></label>
+                                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagiePrimale-1" data-skill="Magie Primale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagiePrimale-2" data-skill="Magie Primale" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagiePrimale-3" data-skill="Magie Primale" data-attrs="mag,int" data-arcane> Magie Primale (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagiePrimale">—</span></label>
+                                    <label style="display: flex; align-items: center; gap: 4px;" title="Livre IV §18.1 — base = moyenne MAG/INT (requiert MAG ≥ 1)"><input type="checkbox" class="skill-check" id="skMagieEsprit-1" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieEsprit-2" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane><input type="checkbox" class="skill-check" id="skMagieEsprit-3" data-skill="Magie de l'Esprit" data-attrs="mag,int" data-arcane> Magie de l'Esprit (MAG/INT) <span class="pill-badge cyan skill-die" data-skillref="skMagieEsprit">—</span></label>
+                                </div>
                             </div>
 
                             <!-- TECHNIQUES ASSOCIÉES (Fabrique puzzle, Livre III §15 / chap-38) -->
@@ -990,12 +996,12 @@
                                 <div class="vital-metric-card cyan">
                                     <div class="vital-metric-title">Points d'Action (PA)</div>
                                     <div class="vital-metric-num" id="vitalPa">7</div>
-                                    <div class="vital-metric-sub">Max(Agi, Int) + Rap + Min(attr. &gt; 0)</div>
+                                    <div class="vital-metric-sub">Max(Agi, Int) + Rap + Min(attr. &gt; 0) + don</div>
                                 </div>
                                 <div class="vital-metric-card emerald">
                                     <div class="vital-metric-title">Encaissement (CAP)</div>
                                     <div class="vital-metric-num" id="vitalCap">8</div>
-                                    <div class="vital-metric-sub">Constitution × 2</div>
+                                    <div class="vital-metric-sub">Constitution × 2 + don</div>
                                 </div>
                                 <div class="vital-metric-card ruby">
                                     <div class="vital-metric-title">Maximum Létal (MAX)</div>
@@ -1004,8 +1010,8 @@
                                 </div>
                                 <div class="vital-metric-card amber">
                                     <div class="vital-metric-title">Essoufflement</div>
-                                    <div class="vital-metric-num" id="vitalEss">4 tours</div>
-                                    <div class="vital-metric-sub">Plafond d'effort continu (CON + don)</div>
+                                    <div class="vital-metric-num" id="vitalEss">4 pts</div>
+                                    <div class="vital-metric-sub">Réserve d'Essoufflement (CON + don)</div>
                                 </div>
                                 <div class="vital-metric-card cyan">
                                     <div class="vital-metric-title">Initiative</div>
@@ -1212,43 +1218,94 @@
                                             data-unit="cran(s)" min="0" max="5" value="0">
                                     </div>
 
-                                    <div class="tool-grid-2" style="font-size: 0.8rem; margin-top: 8px;">
+                                    <div class="tool-grid-2" style="gap: 8px; margin-top: 8px;">
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>−1 Prochaine Défense</span>
+                                                <span class="tool-label-hint">1 XP / PA</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="1"
+                                                data-category="offensif" data-label="−1 à la prochaine défense"
+                                                data-unit="cran(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>Cible Déstabilisée (-2 EC)</span>
+                                                <span class="tool-label-hint">3 XP / PA par tour</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="3"
+                                                data-category="offensif" data-label="Cible Déstabilisée (-2 EC)"
+                                                data-unit="tour(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>Cible Immobilisée</span>
+                                                <span class="tool-label-hint">3 XP / PA par tour</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="3"
+                                                data-category="offensif" data-label="Cible Immobilisée"
+                                                data-unit="tour(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>+1 Absolu Zone (1 case)</span>
+                                                <span class="tool-label-hint">3 XP / PA par cran</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="3"
+                                                data-category="offensif" data-label="+1 Dégât Absolu en zone (1 case)"
+                                                data-unit="cran(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>Cible Ralentie (×2, +1 PA/case)</span>
+                                                <span class="tool-label-hint">4 XP / PA par tour</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="4"
+                                                data-category="offensif" data-label="Cible Ralentie (actions ×2, +1 PA/case)"
+                                                data-unit="tour(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>+1 Rayon Zone (dégâts aussi)</span>
+                                                <span class="tool-label-hint">4 XP / PA par case</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="4"
+                                                data-category="offensif" data-label="Frappe +1 case de rayon (dégâts aussi)"
+                                                data-unit="case(s)" min="0" max="5" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>Cible Paralysée</span>
+                                                <span class="tool-label-hint">7 XP / PA par tour</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="7"
+                                                data-category="offensif" data-label="Cible Paralysée"
+                                                data-unit="tour(s)" min="0" max="4" value="0">
+                                        </div>
+                                        <div class="tool-form-group" style="margin: 0;">
+                                            <label class="tool-label">
+                                                <span>Cible Sonnée (incapacité + À Terre)</span>
+                                                <span class="tool-label-hint">8 XP / PA par tour</span>
+                                            </label>
+                                            <input type="number" class="tool-input spell-effect-input" data-cost="8"
+                                                data-category="offensif" data-label="Cible Sonnée (aucune action + À Terre)"
+                                                data-unit="tour(s)" min="0" max="4" value="0">
+                                        </div>
+                                    </div>
+
+                                    <div class="tool-grid-2" style="font-size: 0.8rem; margin-top: 10px;">
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="1"
                                                 data-category="offensif" data-label="Teinte élémentaire (type de dégâts)"
                                                 data-unit="actif"> Teinte Élémentaire (1 pt)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="1"
-                                                data-category="offensif" data-label="−1 à la prochaine défense"
-                                                data-unit="actif"> −1 Prochaine Défense (1 pt)</label>
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="2"
                                                 data-category="offensif" data-label="Cible Tombe au sol (À terre)"
                                                 data-unit="actif"> Cible À Terre (2 pts)</label>
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="3"
                                                 data-category="offensif" data-label="2 Dégâts Résiduels continus"
                                                 data-unit="actif"> 2 Résiduels (3 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="3"
-                                                data-category="offensif" data-label="Cible Déstabilisée (-2 EC)"
-                                                data-unit="actif"> Cible Déstabilisée (3 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="3"
-                                                data-category="offensif" data-label="Cible Immobilisée (1 tour)"
-                                                data-unit="actif"> Cible Immobilisée (3 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="3"
-                                                data-category="offensif" data-label="+1 Dégât Absolu en zone (1 case)"
-                                                data-unit="actif"> +1 Absolu Zone (3 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="4"
-                                                data-category="offensif" data-label="Cible Ralentie (actions ×2, +1 PA/case)"
-                                                data-unit="actif"> Cible Ralentie (4 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="4"
-                                                data-category="offensif" data-label="Frappe +1 case de rayon (dégâts aussi)"
-                                                data-unit="actif"> +1 Rayon Zone (4 pts)</label>
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="6"
                                                 data-category="offensif" data-label="3 Dégâts Résiduels continus"
                                                 data-unit="actif"> 3 Résiduels (6 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="7"
-                                                data-category="offensif" data-label="Cible Paralysée (1 tour)"
-                                                data-unit="actif"> Cible Paralysée (7 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="8"
-                                                data-category="offensif" data-label="Cible Sonnée (paralysée + chute)"
-                                                data-unit="actif"> Cible Sonnée (8 pts)</label>
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="10"
                                                 data-category="offensif" data-label="4 Dégâts Résiduels continus"
                                                 data-unit="actif"> 4 Résiduels (10 pts)</label>
@@ -1285,11 +1342,11 @@
 
                                     <div class="tool-form-group">
                                         <label class="tool-label">
-                                            <span>Soins Arcaniques (+4 PV / point)</span>
+                                            <span>Soins Arcaniques (−4 dégâts / point)</span>
                                             <span class="tool-label-hint">2 XP / PA par cran</span>
                                         </label>
                                         <input type="number" class="tool-input spell-effect-input" data-cost="2"
-                                            data-category="defensif" data-label="Rend 4 PV (allié ou soi)"
+                                            data-category="defensif" data-label="Retire 4 dégâts (allié ou soi)"
                                             data-unit="cran(s)" min="0" max="10" value="0">
                                     </div>
 
@@ -1299,7 +1356,7 @@
                                             <span class="tool-label-hint">2 XP / PA par cran</span>
                                         </label>
                                         <input type="number" class="tool-input spell-effect-input" data-cost="2"
-                                            data-category="defensif" data-label="Porte +MAG cases plus loin"
+                                            data-category="neutre" data-label="Porte +MAG cases plus loin"
                                             data-unit="cran(s)" min="0" max="5" value="0">
                                     </div>
 
@@ -1313,13 +1370,20 @@
                                             data-unit="cran(s)" min="0" max="5" value="0">
                                     </div>
 
+                                    <div class="tool-form-group">
+                                        <label class="tool-label">
+                                            <span>Armure +2 naturelle (toi ou allié)</span>
+                                            <span class="tool-label-hint">3 XP / PA par tour</span>
+                                        </label>
+                                        <input type="number" class="tool-input spell-effect-input" data-cost="3"
+                                            data-category="defensif" data-label="+2 armure naturelle"
+                                            data-unit="tour(s)" min="0" max="5" value="0">
+                                    </div>
+
                                     <div class="tool-grid-2" style="font-size: 0.8rem; margin-top: 8px;">
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="2"
                                                 data-category="defensif" data-label="Dissipe 1 état préjudiciable"
                                                 data-unit="actif"> Purge d'État (2 pts)</label>
-                                        <label><input type="checkbox" class="spell-effect-input" data-cost="3"
-                                                data-category="defensif" data-label="+2 armure naturelle (1 tour)"
-                                                data-unit="actif"> Armure +2 (3 pts)</label>
                                         <label><input type="checkbox" class="spell-effect-input" data-cost="3"
                                                 data-category="utilitaire" data-label="État Rapide (+3 PA déplacement)"
                                                 data-unit="actif"> État Rapide (3 pts)</label>
@@ -1343,19 +1407,33 @@
                                 </div>
                             </div>
 
-                            <div style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px; margin-top: 12px;">
-                                <h5
-                                    style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: 10px; text-transform: uppercase;">
-                                    Effets Sociaux
-                                </h5>
-                                <div class="tool-form-group">
-                                    <label class="tool-label">
-                                        <span>Bonus au Jet Social (+1 EC / point)</span>
-                                        <span class="tool-label-hint">1 XP / PA par cran</span>
+                            <div class="tool-grid-2" style="margin-top: 12px;">
+                                <div style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px;">
+                                    <h5
+                                        style="color: var(--text-secondary); font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: 10px; text-transform: uppercase;">
+                                        Effets Sociaux
+                                    </h5>
+                                    <div class="tool-form-group" style="margin-bottom: 0;">
+                                        <label class="tool-label">
+                                            <span>Bonus au Jet Social (+1 EC / point)</span>
+                                            <span class="tool-label-hint">1 XP / PA par cran</span>
+                                        </label>
+                                        <input type="number" class="tool-input spell-effect-input" data-cost="1"
+                                            data-category="social" data-label="+1 à l'épreuve sociale"
+                                            data-unit="cran(s)" min="0" max="6" value="0">
+                                    </div>
+                                </div>
+                                <div style="background: var(--bg-canvas); border: 1px solid var(--border-subtle); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: center;">
+                                    <h5
+                                        style="color: var(--temporal-amber); font-family: var(--font-mono); font-size: 0.82rem; margin-bottom: 8px; text-transform: uppercase;">
+                                        Déclenchement hors de ton tour
+                                    </h5>
+                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.82rem; cursor: pointer;">
+                                        <input type="checkbox" id="spReaction" class="spell-effect-input" data-cost="2"
+                                            data-category="neutre" data-label="Lancement en Réaction (hors de ton tour, 1/cycle)"
+                                            data-unit="actif">
+                                        <span><strong>Réaction (+2 XP / +2 PA)</strong> — permet de lancer ce sort hors de ton tour (1/cycle, Livre IV §19.3).</span>
                                     </label>
-                                    <input type="number" class="tool-input spell-effect-input" data-cost="1"
-                                        data-category="social" data-label="+1 à l'épreuve sociale"
-                                        data-unit="cran(s)" min="0" max="6" value="0">
                                 </div>
                             </div>
 
@@ -1409,12 +1487,16 @@
                             <strong>Règle officielle :</strong> <strong>aucun modificateur de caractéristique n'est
                                 ajouté</strong> — le champ « situationnel » ci-dessous sert uniquement aux malus de
                             visée / états, jamais à un mod carac.<br>
-                            <strong>En combat (duel) :</strong> l'injection des PA suit la séquence officielle du
-                            <strong>Livre V §20.2</strong> — l'attaquant lance son dé puis <strong>peut ajouter des PA
-                                après avoir vu son résultat</strong>, la cible lance ensuite son dé puis <strong>peut
-                                ajouter des PA après avoir vu son résultat</strong>, et l'attaque se conclut
-                            normalement. Ce simulateur mono-jet illustre un seul côté du duel : enchaînez deux lancers
-                            (attaque puis défense) pour rejouer le duel complet.
+                            <strong>En combat (duel / Face-à-Face) :</strong> la résolution suit la procédure officielle du
+                            <strong>Livre II §7.3 &amp; Livre V §20.2</strong> — avant tout lancer, l'attaquant et le
+                            défenseur engagent en secret leur mise d'effort (jetons dans le poing fermé, <code>PA + PE +
+                                bonus ≤ 1 + entraînements</code>), puis révèlent et lancent simultanément (variante sans
+                            jetons : l'attaquant déclare et lance, puis le défenseur réagit).
+                            <code>Δ &lt; 0</code> = échec ; <code>Δ = 0</code> = égalité gagnante pour l'initiateur
+                            (touche superficielle sans dégâts de base, effets spéciaux ou action initiée appliqués) ;
+                            <code>Δ &gt; 0</code> = touche franche (<code>dégâts de base + Δ</code>, avant armure). Ce
+                            simulateur mono-jet illustre un seul côté du duel : enchaînez deux lancers pour rejouer le
+                            duel complet.
                         </p>
 
                         <div class="tool-section">
@@ -1441,19 +1523,11 @@
                                     <label class="tool-label" for="diceStepSelect">Échelon de Dé</label>
                                     <select id="diceStepSelect" class="tool-select">
                                         <option value="d2">1d2 (Échelon Infime)</option>
-                                        <option value="d4-1">1d4 - 1</option>
                                         <option value="d4">1d4 (Échelon Faible)</option>
-                                        <option value="d4+1">1d4 + 1</option>
-                                        <option value="d4+2">1d4 + 2</option>
-                                        <option value="d4+3">1d4 + 3</option>
                                         <option value="d6" selected>1d6 (Échelon Moyen / Standard)</option>
-                                        <option value="d6+1">1d6 + 1</option>
-                                        <option value="d6+2">1d6 + 2</option>
                                         <option value="d8">1d8 (Échelon Supérieur)</option>
-                                        <option value="d8+2">1d8 + 2</option>
                                         <option value="d10">1d10 (Échelon Avancé)</option>
                                         <option value="d12">1d12 (Échelon Maître)</option>
-                                        <option value="d12+2">1d12 + 2</option>
                                         <option value="2d6">2d6 (Double attaque débloquée)</option>
                                         <option value="2d8">2d8 (Échelon Héroïque)</option>
                                         <option value="2d10">2d10 (Échelon Légendaire)</option>
@@ -1557,7 +1631,7 @@
                         <p>
                             Gérez les infiltrations, courses-poursuites et réparations d'urgence. Le module applique la
                             formule officielle de récompense :
-                            <code>Récompense = (Étapes Réussies × 2) − Total Retries (min 2)</code>.
+                            <code>Récompense = (Étapes Réussies × 2) − Total Rattrapages (min 2)</code>.
                             La récompense = <strong>cases de progression</strong> à répartir entre les compétences
                             utilisées (Livre I §5 : piste pleine = +1 XP lié, dépense associée au coût normal,
                             croisée ×2). Les jets d'étapes ne cochent pas individuellement : seule la récompense
@@ -1617,7 +1691,7 @@
 
                         <p>
                             Visualisez la propagation du fleuve temporel et les risques de distorsion selon le palier de
-                            clairsentience mobilisé (Livre X, Chapitres 34 à 36).
+                            clairsentience mobilisé (Livre X, Chapitres 39 à 42).
                         </p>
 
                         <div class="tool-section">
@@ -1812,13 +1886,13 @@
                     <!-- SIGNATURE CODEX UNIVERSEL -->
                     <div class="codex-signature">
                         <div class="sig-meta">
-                            <strong>SUITE D'OUTILS OFFICIELLE — LIVRE VIII DU CODEX RP</strong><br>
+                            <strong>SUITE D'OUTILS OFFICIELLE — LIVRE IX DU CODEX RP</strong><br>
                             Moteurs Logiques Interactifs & Validateurs d'Arbitrage<br>
                             <em>Conçu pour les tables réelles, les parties virtuelles et l'arbitrage instantané.</em>
                         </div>
                         <div class="sig-stamp">
-                            <span class="stamp-title">CODEX INTÉGRAL V2.4</span>
-                            <span class="stamp-date">11 LIVRES HOMOLOGUÉS</span>
+                            <span class="stamp-title">CODEX INTÉGRAL v0.8.0</span>
+                            <span class="stamp-date">12 LIVRES HOMOLOGUÉS</span>
                         </div>
                     </div>
 
@@ -1910,11 +1984,11 @@
 
                 <div class="next-stage-card">
                     <h5>Livre Suivant</h5>
-                    <p>Livre XI : Cosmologie & Atlas des Mondes Connus (Univers, les 36 Élianes, galaxies, planètes et
-                        cités légendaires).</p>
-                    <a href="livre_11.html" class="btn-step"
+                    <p>Livre X : Temps & Causalité (Fleuve du Temps, Topologie des Chronotrames, Clairsentience sur 8
+                        échelons et Mécaniques Chronales).</p>
+                    <a href="livre_10.html" class="btn-step"
                         style="text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
-                        <span>Consulter Livre XI</span>
+                        <span>Consulter Livre X</span>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <polyline points="9 18 15 12 9 6" />
@@ -1928,8 +2002,8 @@
 
     <!-- Scripts partagés et interactifs -->
     <script src="js/codex.js"></script>
-    <script src="js/fabrique.js?v=24"></script>
-    <script src="js/tools.js?v=12"></script>
+    <script src="js/fabrique.js?v=25"></script>
+    <script src="js/tools.js?v=13"></script>
 
     <!-- Scripts Authentification -->
     <script src="users/user_store.js"></script>
