@@ -160,7 +160,10 @@ livre: chroniques_nadir
 
                     <p>
                         Les trois points d'impact possibles du <em>Nadir</em> occupent une <strong>infime fraction de la Zone 2</strong>,
-                        déterminée par le score du Défi Hors-Combat d'Atterrissage :
+                        déterminée par le score du Défi Hors-Combat d'Atterrissage. Dans tous les cas, <strong>le vaisseau
+                        reste habitable</strong> (serre, infirmerie et atelier fonctionnels), mais <strong>cloué au sol et
+                        hors d'état de vol</strong> — les réparations et la traque de l'intel d'évasion font l'objet
+                        de la <a href="#camp-missions-avaleur">section VIII</a> :
                     </p>
 
                     <div class="cards-grid-3" style="margin: 16px 0;">
@@ -174,7 +177,7 @@ livre: chroniques_nadir
                                 minage et industrie possibles mais <strong>ruineux</strong> à maintenir face aux secousses.
                                 Techno <code>[E3/E4]</code> recyclée. <em>PNJ :</em> Intendante <strong>Mara Vane</strong>,
                                 <strong>Borin Keld</strong> (mines), <strong>Lyra Solis</strong> (marché noir), Prévôt
-                                <strong>Drak Hoss</strong>. Sûr à court terme, lourd en taxes/contraintes à moyen terme.
+                                <strong>Drak Hoss</strong>, ainsi que <strong>5 gangs rivaux</strong> (<a href="#camp-missions-avaleur">§8.1</a>). Sûr à court terme, lourd en taxes/contraintes à moyen terme.
                             </p>
                         </div>
                         <div class="spec-card" style="margin: 0;">

@@ -21,9 +21,9 @@
             file: 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md',
             navLabel: "What's New (Campagne Nadir)",
             badgeTag: 'Campagne I — Chroniques du Nadir',
-            badgeStatus: 'v0.1.0',
+            badgeStatus: 'v0.1.2',
             title: "What's New — Campagne Chroniques du Nadir",
-            lead: 'Journal de développement de la campagne Chroniques du Nadir (ex-INS Tacitus) : vaisseau, fiches SysRP v0.9.0, Mission 1, Avaleur de Mondes et Kanban.'
+            lead: 'Journal de développement de la campagne Chroniques du Nadir (ex-INS Tacitus) : vaisseau, fiches SysRP v0.9.0, Mission 1, Avaleur de Mondes, 17 scénarios Acte II et Kanban.'
         },
         baseline: {
             key: 'baseline',

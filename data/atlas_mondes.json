@@ -696,8 +696,8 @@
       "magie": "Variable",
       "civilisation": "équipage clandestin",
       "affiliation": "Pirates (base : Avaleur de Mondes)",
-      "statut": "documenté + notes auteur 2026-10-19",
-      "notes": "Construit sur Ferron sur commande impériale sous le nom INS Tacitus, livré puis volé et rebaptisé Le Nadir par le Capitaine balafré. Passe la majorité de son existence à bord de l'Avaleur de Mondes. Base principale : ventre-refuge-monde de l'Avaleur (dérive lente vers le système digestif, villes près de l'entrée).",
+      "statut": "documenté + notes auteur 2026-10-19 + expansion 2026-12-06",
+      "notes": "Construit sur Ferron sur commande impériale sous le nom INS Tacitus, livré puis volé et rebaptisé Le Nadir par le Capitaine balafré. Après le crash en Zone 2 de l'Avaleur de Mondes, le vaisseau reste habitable (serre, infirmerie, atelier) mais cloué au sol (4 composants critiques manquants). L'Avaleur ne devient sa base secrète réutilisable en Acte III que si l'équipage débloque la sortie ultime par Portail / Trou de Ver (Zone 7), seule issue réversible.",
       "source": "livre_11.html:948-966 + notes auteur 2026-10-19",
       "liens": [
         {
@@ -733,8 +733,8 @@
       "magie": "Variable (transits hyperdimensionnels)",
       "civilisation": "aucune (entité — abrite survivants en Zone 2)",
       "affiliation": "—",
-      "statut": "notes auteur 2026-10-19 + expansion 2026-12-05",
-      "notes": "Entité hyperdimensionnelle de la taille d'une petite galaxie : avale des planètes entières qui explosent à l'impact dès la Zone 1 (Gueule). Divisée en 7 zones : noir absolu interne (tout feu/lumière visible au loin), gravité sur les parois, Zéro-G axial (Train de Débris) et pluies de débris permanentes (pires quand le ver mange, chutes parfois lourdes). Tout est poussé tranquillement mais parfois très violemment vers les intestins (voyage de millions d'années depuis la bouche), changeant rapidement le terrain à petite échelle pour les colonies.",
+      "statut": "notes auteur 2026-10-19 + expansion 2026-12-06",
+      "notes": "Entité hyperdimensionnelle de la taille d'une petite galaxie : avale des planètes entières qui explosent à l'impact dès la Zone 1 (Gueule). Divisée en 7 zones : noir absolu interne (tout feu/lumière visible au loin), gravité sur les parois, Zéro-G axial (Train de Débris) et pluies de débris permanentes (pires quand le ver mange, chutes parfois lourdes). Tout est poussé tranquillement mais parfois très violemment vers les intestins (voyage de millions d'années depuis la bouche), changeant rapidement le terrain à petite échelle pour les colonies (Havre-Vérin et ses 5 gangs : Grappins Rouges, Syndicat du Flux, Brise-Vérins, Gueules-Noires, Écoutants du Fond). Trois issues possibles : Gueule (Zone 1, aller simple brutal), Évent 5e Force (Zone 6, aller simple aléatoire) ou Portail / Trou de Ver du Cœur (Zone 7, seule sortie réversible).",
       "source": "notes auteur 2026-10-19",
       "liens": [
         {

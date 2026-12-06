@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "activeId": "board-revue-rp",
   "boards": [
     {
@@ -5440,6 +5440,38 @@
           "suggestedAsset": "chroniques_nadir/WHATS_NEW_CAMPAGNE.md",
           "updated": "2026-12-05",
           "details": "DONE 2026-12-05 — Création de chroniques_nadir/WHATS_NEW_CAMPAGNE.md (v0.1.0), mise à jour de WHATS_NEW.md (SysRP v0.9.0 + infra Campagnes sur 22 pages), branchement dans doc_viewer.html, js/doc_viewer.js et build_nav.py."
+        },
+        {
+          "id": "CAM-019",
+          "title": "Structurer l'Acte II (Avaleur : 7 Main M3–M9, 10 Sides S1–S10, 5 gangs, XP & Portail Z7)",
+          "epic": "04 — Scénarios & Narration",
+          "status": "done",
+          "priority": "high",
+          "order": 18,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/scenarios/missions_avaleur_de_mondes.md",
+          "updated": "2026-12-06",
+          "details": "DONE 2026-12-06 — Guide missions_avaleur_de_mondes.md + section VIII dans Livre Campagne (camp-missions-avaleur) + mise à jour lore_avaleur_de_mondes.md, arc_campagne.md, atlas_mondes.json et WHATS_NEW_CAMPAGNE.md (v0.1.1) : vaisseau habitable mais hors d'état de vol (4 composants), 5 gangs de Havre-Vérin, 7 Main Quests M3–M9, 10 Side Quests S1–S10, courbe XP SysRP v0.9.0 (9–15 séances, 50–75 XP Total), et 3 voies d'évasion dont le Portail / Trou de Ver réversible en Zone 7."
+        },
+        {
+          "id": "CAM-020",
+          "title": "Rédiger les 17 scénarios complets Acte II (M3–M9 & Playbooks S1–S10) + fiches Livre Campagne",
+          "epic": "04 — Scénarios & Narration",
+          "status": "done",
+          "priority": "high",
+          "order": 19,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/scenarios/03_mission_3_lendemain_crash.md",
+          "updated": "2026-12-06",
+          "details": "DONE 2026-12-06 — Rédaction complète des 7 Main Quests (03_mission_3_lendemain_crash.md à 09_mission_9_point_non_retour.md) et des 2 Playbooks Side Quests (side_quests_s1_s5_strategiques.md & side_quests_s6_s10_exploration_equipage.md) avec défis §10, scènes tactiques 3-4 PJ, blocs adversaires SysRP v0.9.0 et 3 jauges MJ ; intégration des conducteurs dépliables et liens dans le Livre Campagne et WHATS_NEW_CAMPAGNE.md (v0.1.2)."
         }
       ]
     }

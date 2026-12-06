@@ -1,7 +1,25 @@
-# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.0`)
+# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.2`)
 
-> **Date : `2026-12-05`** · **Système :** SysRP [`v0.9.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
-> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-018`)
+> **Date : `2026-12-06`** · **Système :** SysRP [`v0.9.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
+> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-020`)
+
+---
+
+## `v0.1.2` — 2026-12-06 : Rédaction complète des 17 missions de l'Acte II (`M3–M9` & `S1–S10`) (`CAM-020`)
+
+- **7 Main Quests complètes prêtes à jouer (SysRP `v0.9.0`) :** [`03_mission_3_lendemain_crash.md`](scenarios/03_mission_3_lendemain_crash.md), [`04_mission_4_ombre_verins.md`](scenarios/04_mission_4_ombre_verins.md), [`05_mission_5_prix_nytharite.md`](scenarios/05_mission_5_prix_nytharite.md), [`06_mission_6_boite_noire_train.md`](scenarios/06_mission_6_boite_noire_train.md), [`07_mission_7_archives_du_fond.md`](scenarios/07_mission_7_archives_du_fond.md), [`08_mission_8_derniere_piece_traque.md`](scenarios/08_mission_8_derniere_piece_traque.md) et [`09_mission_9_point_non_retour.md`](scenarios/09_mission_9_point_non_retour.md) (briefing, défis `§10` étape par étape, scènes tactiques `3 vs 4 PJ`, blocs adversaires, et les 3 branches finales dont le **Portail / Trou de Ver réversible Z7**).
+- **2 Playbooks Side Quests (`10` scénarios complets) :** [`side_quests_s1_s5_strategiques.md`](scenarios/side_quests_s1_s5_strategiques.md) (`S1–S5`) et [`side_quests_s6_s10_exploration_equipage.md`](scenarios/side_quests_s6_s10_exploration_equipage.md) (`S6–S10`).
+- **Jauges MJ transversales & Intégration Codex :** Tableau des `3` jauges d'Acte II (Réparations `0/4➔4/4`, Intel `I-Gueule / I-Fond / I-Bonus`, Alerte `0➔5`) dans [`missions_avaleur_de_mondes.md`](scenarios/missions_avaleur_de_mondes.md), `7` fiches dépliables `M3–M9` + `2` playbooks dépliables `S1–S10` dans le Livre Campagne ([`#camp-missions-avaleur`](../campagne_nadir.html#camp-missions-avaleur)) et suivi `CAM-020`.
+
+---
+
+## `v0.1.1` — 2026-12-06 : Arc Acte II complet (*Missions, Gangs, XP & Évasion Réversible*) (`CAM-019`)
+
+- **Nouveau guide scénaristique & section VIII du Livre Campagne :** [`missions_avaleur_de_mondes.md`](scenarios/missions_avaleur_de_mondes.md) et section [`#camp-missions-avaleur`](../campagne_nadir.html#camp-missions-avaleur) intégrés dans `chroniques_nadir/livre_campagne.json` (`20` textes compilés, menus des `22` pages synchronisés).
+- **Postulat post-crash & 5 gangs de Havre-Vérin :** *Le Nadir* reste habitable mais cloué au sol (`4` composants manquants) ; progression en double compteur (Réparations + Intel d'Évasion) face aux `5` gangs urbains (*Grappins Rouges*, *Syndicat du Flux*, *Brise-Vérins*, *Gueules-Noires*, *Écoutants du Fond*).
+- **Catalogue de quêtes, XP SysRP v0.9.0 & Temps de jeu :** `7` Main Quests (`M3–M9`) et `10` Side Quests (`S1–S10`) calibrées sur le moteur `Livre I §5` (`9–11 séances / ~30–36 h / ~50–58 XP Total` en ligne droite ; `12–15 séances / ~40–50 h / ~62–75 XP Total` en campagne riche sur `4–8 semaines` in-game).
+- **3 voies d'évasion & Sortie Réversible (`M9`) :** **Route A** (*La Gueule Z1*, aller simple brutal), **Route B** (*Évent Intestinal Z6*, aller simple aléatoire) et **Route C** (*Portail / Trou de Ver du Cœur Z7*, exigeant `M6 + M7` + intel bonus `S3/S5` + convertisseur Warp réparé — seule sortie permettant au *Nadir* de **revenir** dans l'Avaleur en Acte III).
+- **Données synchronisées :** Mise à jour de [`lore_avaleur_de_mondes.md`](scenarios/lore_avaleur_de_mondes.md), [`arc_campagne.md`](scenarios/arc_campagne.md), `data/atlas_mondes.json` et `data/kanban_rp.json` (`CAM-019`).
 
 ---
 

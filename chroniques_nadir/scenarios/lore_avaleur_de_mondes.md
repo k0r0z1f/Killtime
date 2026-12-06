@@ -2,7 +2,8 @@
 
 > **Échelle :** Créature hyperdimensionnelle de la **taille d'une petite galaxie**.  
 > **Carte blueprint originale :** [`plans/avaleur_de_mondes_coupe.svg`](../plans/avaleur_de_mondes_coupe.svg)  
-> **Usage MJ :** Référence cosmologique et mécanique pour la bascule de la **Mission 2** et tout l'**Acte II** des *Chroniques du Nadir*.
+> **Usage MJ :** Référence cosmologique et mécanique pour la bascule de la **Mission 2** et tout l'**Acte II** des *Chroniques du Nadir*.  
+> **Missions & Évasion Acte II :** Voir [`missions_avaleur_de_mondes.md`](missions_avaleur_de_mondes.md) (`7` Main Quests `M3–M9`, `10` Side Quests `S1–S10`, courbe XP et `3` voies d'évasion dont le Portail / Trou de Ver réversible en Zone 7).
 
 ---
 
@@ -38,6 +39,8 @@ L'**Avaleur de Mondes** n'est pas un vaisseau ni un simple léviathan spatial : 
 
 Lors de la bascule de la **Mission 2**, le saut Warp raté éjecte *Le Nadir* droit dans l'Avaleur au moment où l'entité surgit dans notre dimension. Entraîné en **Zone 2**, l'équipage doit exécuter un **Défi Hors-Combat d'Atterrissage d'Urgence** ([Livre II §10](../../livre_2.html#chap-10)) pour sauver le vaisseau, amortir l'impact et choisir un site de pose sur une **infime parcelle de la Zone 2**.
 
+> **État du vaisseau après le crash :** Quel que soit le site, ***Le Nadir* reste habitable** (sa serre hydroponique de Darena, son infirmerie et l'atelier de Max continuent de servir de base d'opérations), mais il est **cloué au sol et hors d'état de vol** : plusieurs **pièces critiques manquent** (injecteurs subluminiques, matrice nytharite, composant terminal d'évasion et convertisseur Warp hors service). Pour repartir, l'équipage doit à la fois **réparer le vaisseau** et **collecter une intel d'évasion très difficile à obtenir** ([`missions_avaleur_de_mondes.md`](missions_avaleur_de_mondes.md)).
+
 > **Rappel Section 5.1 (Défi privé de Max) :** Si une recrue a réussi l'épreuve supervisée puis le défi privé sur le convertisseur Warp au début de la campagne, *Le Nadir* conserve assez de contrôle résiduel pour **éviter automatiquement le pire crash possible** (ou accorder un bonus décisif garantissant au minimum le site intermédiaire). En cas d'échec ou si personne n'a tenté le défi, le sort dépend uniquement du jet final.
 
 > **Enjeu vital — Pourquoi *Le Nadir* doit rester caché :** Dans un milieu où le minage et l'industrie coûtent extrêmement cher à maintenir contre la poussée du ver, le **scavenging** reste la voie la plus efficace à court et moyen terme. Or un croiseur furtif impérial quasi intact (blindage arcanotech, réacteurs, armurerie et bloc Warp de l'ex-*INS Tacitus*) représente la **prise de récupération ultime** pour toutes les guildes, charognards et factions armées de Zone 2 : rester dissimulé — y compris en éteignant tout phare ou flamme dans le noir absolu — est donc vital pour ne pas devenir la cible à désosser n°1 du secteur.
@@ -71,6 +74,14 @@ Selon le score atteint (et selon où ils crashent, les recrues n'auront pas acc�
 2. **Maître-Vérin Borin Keld** *(Nain, 118 ans — Chef de la Guilde d'Ancrage & des Mines)* : Dirige les foreuses, vérins géants et bulldozers qui empêchent la ville d'être broyée. Peut fournir alliages, soudure lourde et plans sismiques… contre l'accès aux outils militaires du *Nadir* ou un coup de main pour dégager une galerie critique.
 3. **Sœur-Courtière Lyra Solis** *(Cléienne, 39 ans — Maîtresse du Scavenging & Marché Noir)* : Contrôle les équipes qui moissonnent les débris frais tombés du Train central et filtre les composants *nytharite / Warp* hors taxes. Contact idéal (et dangereux) pour les achats discrets du Capitaine.
 4. **Capitaine-Prévôt Drak Hoss** *(Humain, 44 ans — Commandant de la Milice du Dôme)* : Maintient l'ordre et impose les saisies. Cherchera très vite à savoir d'où sort ce croiseur impérial sans transpondeur qui porte les stigmates d'un vol récent.
+
+### Gangs & Factions Urbaines de Havre-Vérin
+En parallèle des autorités officielles, **cinq gangs** se disputent les quais, les tunnels techniques et les pièces de vaisseau :
+1. **Les Grappins Rouges** *(Scavengers brutaux)* : Pillent le Train de Débris et les épaves fraîches, rackettent les équipes indépendantes et convoitent toute pièce subluminique tombée du ciel.
+2. **Le Syndicat du Flux** *(Contrebandiers tech & nytharite)* : Trafiquent les composants `[E4]` hors Dîme de la cité, en guerre froide permanente contre le réseau de Lyra Solis.
+3. **Les Brise-Vérins** *(Ex-mineurs endettés & saboteurs)* : Prolétaires armés des sous-plateformes qui contrôlent les galeries de maintenance et les soudures lourdes sous la ville.
+4. **Les Gueules-Noires** *(Mercenaires & racketteurs des docks)* : Tiennent les entrepôts portuaires, le trafic d'armes et les arènes clandestines ; servent parfois de bras officieux aux notables.
+5. **Les Écoutants du Fond** *(Culte / fanatiques du Ver)* : Vénèrent l'Avaleur et ses radiations profondes ; méprisés en cité, ils conservent pourtant des **archives et mythes étrangement exacts** sur les cycles digestifs et les Zones 5 à 7.
 
 ---
 

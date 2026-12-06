@@ -2,7 +2,7 @@
  "livre": "C.I",
  "titre": "Chroniques du Nadir",
  "version": 1,
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "source": "campagne_nadir.html",
  "entete_html": "",
  "sections": [
@@ -145,7 +145,7 @@
    "blocs": [
     {
      "type": "html",
-     "html": "\n\n                    <p>\n                        Une fois les recrues éprouvées, l'équipage passe à une prise de haute valeur — qui fait basculer\n                        la campagne du simple pillage spatial vers son véritable mystère cosmologique.\n                    </p>\n\n                    <h3>7.1 Mission 2 — L'Abordage du Cargo Haman</h3>\n                    <div class=\"cards-grid-2\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Le Cargo Haman (12 Compartiments)</div>\n                                <div class=\"spec-card-world\">Plan original à produire (CAM-010)</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Cargo lourd civil reconverti en transport armé : poste de pilotage avant, baie de\n                                communications, soute centrale, infirmerie, dortoirs bâbord/tribord, salle des\n                                machines, tourelle et rampe d'accès. Abordage simultané par la navette du <em>Nadir</em>\n                                (Pont 4 #3) et les sas latéraux.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">L'Équipage Haman &amp; La Poursuite</div>\n                                <div class=\"spec-card-world\">Archives DeuxiemeMission</div>\n                            </div>\n                            <p style=\"margin: 8px 0;\">\n                                À bord : les chefs <strong>Westbrooke</strong>, <strong>Jack Blyss</strong> et\n                                <strong>Niki</strong>, appuyés par les <strong>Gardes Haman</strong> (armures lourdes,\n                                pistolets et tasers).\n                            </p>\n                            <p style=\"margin: 0;\">\n                                En pleine opération, des <strong>patrouilles locales</strong> convergent sur la balise de\n                                détresse — avec les destroyers impériaux de Ferron en embuscade.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.2 Le Saut Warp Raté &amp; L'Avaleur de Mondes</h3>\n                    <div class=\"callout warning\" style=\"margin: 18px 0;\">\n                        <div class=\"callout-header\">Point de Bascule — Déchirure Dimensionnelle &amp; Défi de Crash</div>\n                        <div class=\"callout-body\">\n                            <p style=\"margin-top: 0;\">\n                                Poursuivi par les patrouilles, le Capitaine ordonne à Babushka et Max d'engager un\n                                <strong>saut Warp d'urgence</strong>. Le <strong>convertisseur du warp drive fait des\n                                siennes</strong> en plein transit : la trajectoire dévie violemment et <em>Le Nadir</em>\n                                émerge dans un secteur inconnu <strong>au moment précis où un Avaleur de Mondes sort de\n                                sa dimension supérieure pour surgir dans la nôtre</strong>.\n                            </p>\n                            <p style=\"margin-bottom: 0;\">\n                                Happé en <strong>Zone 2</strong> du ver, l'équipage doit mener un <strong>Défi Hors-Combat\n                                d'Atterrissage d'Urgence</strong> (<a href=\"livre_2.html#chap-10\">§10</a>) pour sauver le\n                                vaisseau et limiter la casse. <strong>Selon l'endroit où ils crashent, les recrues n'auront\n                                pas accès aux mêmes ressources</strong>. Si une recrue a réussi le défi privé sur le\n                                convertisseur avec Max (<strong>section 5.1</strong>), elle protège <em>Le Nadir</em>\n                                contre le pire crash possible ; en cas d'échec, rien ne change.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.3 Acte II — L'Avaleur de Mondes (7 Zones) &amp; Les 3 Sites de Crash</h3>\n                    <figure class=\"spec-card\" style=\"margin: 16px 0; padding: 12px;\">\n                        <a href=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\" target=\"_blank\">\n                            <img src=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\"\n                                alt=\"Coupe anatomique en 7 zones de l'Avaleur de Mondes et zoom sur les 3 sites de crash en Zone 2\"\n                                style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                        </a>\n                        <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                            <strong>Coupe longitudinale (7 zones) &amp; Zoom Zone 2</strong> — Entité hyperdimensionnelle de la\n                            taille d'une petite galaxie (<a href=\"atlas_mondes.html\">Atlas des Mondes</a>) : physique radiale,\n                            <em>Train de Débris</em> en Zéro-G et parcelle du crash.\n                        </figcaption>\n                    </figure>\n\n                    <ul>\n                        <li><strong>Échelle &amp; Prédateur Hyperdimensionnel :</strong> Littéralement de la <strong>taille\n                            d'une petite galaxie</strong>, l'Avaleur peut engloutir des <strong>planètes entières</strong>\n                            qui se désintègrent et explosent dès qu'elles crashent dans sa gueule (Zone 1).</li>\n                        <li><strong>Noir Absolu :</strong> Aucune lumière naturelle à l'intérieur : l'obscurité est totale.\n                            Allumer un feu, des projecteurs ou des réacteurs permet d'être repéré à très grande distance\n                            par quiconque observe les parois.</li>\n                        <li><strong>Gravité sur les Parois, Train de Débris &amp; Pluies Permanentes :</strong> La gravité\n                            tire tout vers la paroi externe du tunnel ; plus on monte vers l'axe central, plus on\n                            flotte en Zéro-G. Il <strong>pleut toujours des débris</strong> dans l'Avaleur — c'est pire\n                            pendant les <strong>phases de repas du ver</strong>, mais toujours présent. C'est de là que\n                            vient la légende du <strong>Train de Débris</strong> (une ligne droite de blocs dans le vide\n                            central) : des débris parfois <strong>assez importants s'en détachent et causent de lourds\n                            dégâts en s'écrasant</strong> sur les parois.</li>\n                        <li><strong>Poussée Digestive &amp; Terrain Mouvant :</strong> De la manière dont le ver se\n                            nourrit et digère, tout est poussé <strong>tranquillement, mais parfois très\n                            violemment</strong> vers le fond (les intestins) — un voyage qui prend des <strong>millions\n                            d'années</strong> depuis la bouche. À petite échelle de temps, cette mécanique <strong>change\n                            rapidement le terrain</strong> : villes et villages doivent constamment <strong>repousser le\n                            terrain ou déplacer leurs installations</strong>.</li>\n                    </ul>\n\n                    <table class=\"codex-table\" style=\"margin: 16px 0;\">\n                        <thead>\n                            <tr>\n                                <th>Zone</th>\n                                <th>Secteur du Ver</th>\n                                <th>Milieu, Menaces &amp; Ressources</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                            <tr>\n                                <td><strong>Zone 1</strong></td>\n                                <td>Gueule &amp; Broyage</td>\n                                <td>Planètes et astres broyés/explosés à l'entrée ; pluies permanentes de débris et flashs thermiques.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 2</strong></td>\n                                <td>Gosier &amp; Terrasses <em>(Crash)</em></td>\n                                <td>Hors du broyage de Z1, mais <strong>toujours exposée aux pluies de débris</strong> (pires en phase de repas) ainsi qu'aux chutes massives du Train central et aux explosions de gros astres avalés en Z1. Abrite cités-refuges, canyons et ranchs.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 3</strong></td>\n                                <td>Œsophage Péristaltique</td>\n                                <td>Contractions lentes des parois ; colonies mobiles et accès privilégié vers l'axe du <strong>Train de Débris</strong>.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 4</strong></td>\n                                <td>Jabot / Cimetière des Mondes</td>\n                                <td>Plaques continentales avalées, vieilles épaves et terrains sauvages (<em>Motsikos</em>, <em>Slimeys</em>, <em>SaleLamandres</em>, <em>Spaceworm</em>).</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 5</strong></td>\n                                <td>Estomac &amp; Bassins Acides</td>\n                                <td>Digestion très lente, mers corrosives et premiers rayonnements progressifs de type trou noir et 5e Force.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 6</strong></td>\n                                <td>Intestin &amp; Puits 5e Force</td>\n                                <td>Compression gravitationnelle extrême et décomposition énergétique de la matière.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 7</strong></td>\n                                <td>Cœur Hyperdimensionnel</td>\n                                <td>Singularité inter-univers où l'entité ouvre ses transits dimensionnels : issue ou gouffre final.</td>\n                            </tr>\n                        </tbody>\n                    </table>\n\n                    <div class=\"callout\" style=\"margin: 16px 0;\">\n                        <div class=\"callout-header\">Règle d'Or de Survie — Rester Caché face à l'Économie de Scavenging</div>\n                        <div class=\"callout-body\">\n                            Comme le <strong>scavenging</strong> est l'activité la plus efficace à court et moyen terme\n                            dans l'Avaleur (face au coût exorbitant du minage et de l'industrie sur un terrain mouvant),\n                            toute carcasse ou technologie avancée attire immédiatement convoitise et raid. Pour\n                            <em>Le Nadir</em> — croiseur furtif impérial intact (ex-<em>INS Tacitus</em>) — <strong>rester\n                            caché est vital</strong> (tant par sa position que par un blackout strict dans le noir\n                            absolu), sans quoi il devient la cible de récupération n°1 de toutes les factions locales.\n                        </div>\n                    </div>\n\n                    <p>\n                        Les trois points d'impact possibles du <em>Nadir</em> occupent une <strong>infime fraction de la Zone 2</strong>,\n                        déterminée par le score du Défi Hors-Combat d'Atterrissage :\n                    </p>\n\n                    <div class=\"cards-grid-3\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">A. Havre-Vérin (Cité)</div>\n                                <div class=\"spec-card-world\">4 500–6 000 hab. · Multiethnique</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Bâtie sur vérins géants et bulldozers repoussant le terrain. <strong>Scavenging</strong> roi ;\n                                minage et industrie possibles mais <strong>ruineux</strong> à maintenir face aux secousses.\n                                Techno <code>[E3/E4]</code> recyclée. <em>PNJ :</em> Intendante <strong>Mara Vane</strong>,\n                                <strong>Borin Keld</strong> (mines), <strong>Lyra Solis</strong> (marché noir), Prévôt\n                                <strong>Drak Hoss</strong>. Sûr à court terme, lourd en taxes/contraintes à moyen terme.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">B. Faille Muette (Canyon)</div>\n                                <div class=\"spec-card-world\">120–180 hab. · Tribu secrète</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Terrain dangereux, mais <strong>vaisseau caché</strong>. Abrite une tribu secrète\n                                (<strong>Veilleurs d'Ombre</strong>, blackout intégral, capteurs sismiques, pont via\n                                <strong>Darena</strong>) qui peut cacher le <em>Nadir</em> et guider les PJ s'ils la\n                                trouvent. <em>PNJ :</em> <strong>Ancienne Naeva</strong>, <strong>Kael</strong>,\n                                <strong>Tikk</strong>.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">C. Ranch Kallor (Crash)</div>\n                                <div class=\"spec-card-world\">60–90 hab. · Pire crash</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Exploitation sur remorques chenillées et serres anti-débris (<code>[E2/E3]</code>).\n                                <strong>Plusieurs locaux meurent</strong> à l'impact, <strong>ennemis immédiats au\n                                débarquement</strong> et <strong>épave visible au loin</strong> dans le noir.\n                                <em>PNJ :</em> <strong>Harlen</strong> &amp; <strong>Jora Kallor</strong>,\n                                <strong>Mekka</strong> (trêve/soins possible).\n                            </p>\n                        </div>\n                    </div>\n\n                    <p style=\"margin: 10px 0 18px;\">\n                        <a href=\"chroniques_nadir/scenarios/lore_avaleur_de_mondes.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger le dossier complet de l'Avaleur de Mondes (lore_avaleur_de_mondes.md)</a>\n                    </p>\n\n                    <h3>7.4 Forces du Cargo Haman (Fiches Adversaires v0.9.0)</h3>\n                    "
+     "html": "\n\n                    <p>\n                        Une fois les recrues éprouvées, l'équipage passe à une prise de haute valeur — qui fait basculer\n                        la campagne du simple pillage spatial vers son véritable mystère cosmologique.\n                    </p>\n\n                    <h3>7.1 Mission 2 — L'Abordage du Cargo Haman</h3>\n                    <div class=\"cards-grid-2\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Le Cargo Haman (12 Compartiments)</div>\n                                <div class=\"spec-card-world\">Plan original à produire (CAM-010)</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Cargo lourd civil reconverti en transport armé : poste de pilotage avant, baie de\n                                communications, soute centrale, infirmerie, dortoirs bâbord/tribord, salle des\n                                machines, tourelle et rampe d'accès. Abordage simultané par la navette du <em>Nadir</em>\n                                (Pont 4 #3) et les sas latéraux.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">L'Équipage Haman &amp; La Poursuite</div>\n                                <div class=\"spec-card-world\">Archives DeuxiemeMission</div>\n                            </div>\n                            <p style=\"margin: 8px 0;\">\n                                À bord : les chefs <strong>Westbrooke</strong>, <strong>Jack Blyss</strong> et\n                                <strong>Niki</strong>, appuyés par les <strong>Gardes Haman</strong> (armures lourdes,\n                                pistolets et tasers).\n                            </p>\n                            <p style=\"margin: 0;\">\n                                En pleine opération, des <strong>patrouilles locales</strong> convergent sur la balise de\n                                détresse — avec les destroyers impériaux de Ferron en embuscade.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.2 Le Saut Warp Raté &amp; L'Avaleur de Mondes</h3>\n                    <div class=\"callout warning\" style=\"margin: 18px 0;\">\n                        <div class=\"callout-header\">Point de Bascule — Déchirure Dimensionnelle &amp; Défi de Crash</div>\n                        <div class=\"callout-body\">\n                            <p style=\"margin-top: 0;\">\n                                Poursuivi par les patrouilles, le Capitaine ordonne à Babushka et Max d'engager un\n                                <strong>saut Warp d'urgence</strong>. Le <strong>convertisseur du warp drive fait des\n                                siennes</strong> en plein transit : la trajectoire dévie violemment et <em>Le Nadir</em>\n                                émerge dans un secteur inconnu <strong>au moment précis où un Avaleur de Mondes sort de\n                                sa dimension supérieure pour surgir dans la nôtre</strong>.\n                            </p>\n                            <p style=\"margin-bottom: 0;\">\n                                Happé en <strong>Zone 2</strong> du ver, l'équipage doit mener un <strong>Défi Hors-Combat\n                                d'Atterrissage d'Urgence</strong> (<a href=\"livre_2.html#chap-10\">§10</a>) pour sauver le\n                                vaisseau et limiter la casse. <strong>Selon l'endroit où ils crashent, les recrues n'auront\n                                pas accès aux mêmes ressources</strong>. Si une recrue a réussi le défi privé sur le\n                                convertisseur avec Max (<strong>section 5.1</strong>), elle protège <em>Le Nadir</em>\n                                contre le pire crash possible ; en cas d'échec, rien ne change.\n                            </p>\n                        </div>\n                    </div>\n\n                    <h3>7.3 Acte II — L'Avaleur de Mondes (7 Zones) &amp; Les 3 Sites de Crash</h3>\n                    <figure class=\"spec-card\" style=\"margin: 16px 0; padding: 12px;\">\n                        <a href=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\" target=\"_blank\">\n                            <img src=\"chroniques_nadir/plans/avaleur_de_mondes_coupe.svg\"\n                                alt=\"Coupe anatomique en 7 zones de l'Avaleur de Mondes et zoom sur les 3 sites de crash en Zone 2\"\n                                style=\"width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);\">\n                        </a>\n                        <figcaption style=\"margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);\">\n                            <strong>Coupe longitudinale (7 zones) &amp; Zoom Zone 2</strong> — Entité hyperdimensionnelle de la\n                            taille d'une petite galaxie (<a href=\"atlas_mondes.html\">Atlas des Mondes</a>) : physique radiale,\n                            <em>Train de Débris</em> en Zéro-G et parcelle du crash.\n                        </figcaption>\n                    </figure>\n\n                    <ul>\n                        <li><strong>Échelle &amp; Prédateur Hyperdimensionnel :</strong> Littéralement de la <strong>taille\n                            d'une petite galaxie</strong>, l'Avaleur peut engloutir des <strong>planètes entières</strong>\n                            qui se désintègrent et explosent dès qu'elles crashent dans sa gueule (Zone 1).</li>\n                        <li><strong>Noir Absolu :</strong> Aucune lumière naturelle à l'intérieur : l'obscurité est totale.\n                            Allumer un feu, des projecteurs ou des réacteurs permet d'être repéré à très grande distance\n                            par quiconque observe les parois.</li>\n                        <li><strong>Gravité sur les Parois, Train de Débris &amp; Pluies Permanentes :</strong> La gravité\n                            tire tout vers la paroi externe du tunnel ; plus on monte vers l'axe central, plus on\n                            flotte en Zéro-G. Il <strong>pleut toujours des débris</strong> dans l'Avaleur — c'est pire\n                            pendant les <strong>phases de repas du ver</strong>, mais toujours présent. C'est de là que\n                            vient la légende du <strong>Train de Débris</strong> (une ligne droite de blocs dans le vide\n                            central) : des débris parfois <strong>assez importants s'en détachent et causent de lourds\n                            dégâts en s'écrasant</strong> sur les parois.</li>\n                        <li><strong>Poussée Digestive &amp; Terrain Mouvant :</strong> De la manière dont le ver se\n                            nourrit et digère, tout est poussé <strong>tranquillement, mais parfois très\n                            violemment</strong> vers le fond (les intestins) — un voyage qui prend des <strong>millions\n                            d'années</strong> depuis la bouche. À petite échelle de temps, cette mécanique <strong>change\n                            rapidement le terrain</strong> : villes et villages doivent constamment <strong>repousser le\n                            terrain ou déplacer leurs installations</strong>.</li>\n                    </ul>\n\n                    <table class=\"codex-table\" style=\"margin: 16px 0;\">\n                        <thead>\n                            <tr>\n                                <th>Zone</th>\n                                <th>Secteur du Ver</th>\n                                <th>Milieu, Menaces &amp; Ressources</th>\n                            </tr>\n                        </thead>\n                        <tbody>\n                            <tr>\n                                <td><strong>Zone 1</strong></td>\n                                <td>Gueule &amp; Broyage</td>\n                                <td>Planètes et astres broyés/explosés à l'entrée ; pluies permanentes de débris et flashs thermiques.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 2</strong></td>\n                                <td>Gosier &amp; Terrasses <em>(Crash)</em></td>\n                                <td>Hors du broyage de Z1, mais <strong>toujours exposée aux pluies de débris</strong> (pires en phase de repas) ainsi qu'aux chutes massives du Train central et aux explosions de gros astres avalés en Z1. Abrite cités-refuges, canyons et ranchs.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 3</strong></td>\n                                <td>Œsophage Péristaltique</td>\n                                <td>Contractions lentes des parois ; colonies mobiles et accès privilégié vers l'axe du <strong>Train de Débris</strong>.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 4</strong></td>\n                                <td>Jabot / Cimetière des Mondes</td>\n                                <td>Plaques continentales avalées, vieilles épaves et terrains sauvages (<em>Motsikos</em>, <em>Slimeys</em>, <em>SaleLamandres</em>, <em>Spaceworm</em>).</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 5</strong></td>\n                                <td>Estomac &amp; Bassins Acides</td>\n                                <td>Digestion très lente, mers corrosives et premiers rayonnements progressifs de type trou noir et 5e Force.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 6</strong></td>\n                                <td>Intestin &amp; Puits 5e Force</td>\n                                <td>Compression gravitationnelle extrême et décomposition énergétique de la matière.</td>\n                            </tr>\n                            <tr>\n                                <td><strong>Zone 7</strong></td>\n                                <td>Cœur Hyperdimensionnel</td>\n                                <td>Singularité inter-univers où l'entité ouvre ses transits dimensionnels : issue ou gouffre final.</td>\n                            </tr>\n                        </tbody>\n                    </table>\n\n                    <div class=\"callout\" style=\"margin: 16px 0;\">\n                        <div class=\"callout-header\">Règle d'Or de Survie — Rester Caché face à l'Économie de Scavenging</div>\n                        <div class=\"callout-body\">\n                            Comme le <strong>scavenging</strong> est l'activité la plus efficace à court et moyen terme\n                            dans l'Avaleur (face au coût exorbitant du minage et de l'industrie sur un terrain mouvant),\n                            toute carcasse ou technologie avancée attire immédiatement convoitise et raid. Pour\n                            <em>Le Nadir</em> — croiseur furtif impérial intact (ex-<em>INS Tacitus</em>) — <strong>rester\n                            caché est vital</strong> (tant par sa position que par un blackout strict dans le noir\n                            absolu), sans quoi il devient la cible de récupération n°1 de toutes les factions locales.\n                        </div>\n                    </div>\n\n                    <p>\n                        Les trois points d'impact possibles du <em>Nadir</em> occupent une <strong>infime fraction de la Zone 2</strong>,\n                        déterminée par le score du Défi Hors-Combat d'Atterrissage. Dans tous les cas, <strong>le vaisseau\n                        reste habitable</strong> (serre, infirmerie et atelier fonctionnels), mais <strong>cloué au sol et\n                        hors d'état de vol</strong> — les réparations et la traque de l'intel d'évasion font l'objet\n                        de la <a href=\"#camp-missions-avaleur\">section VIII</a> :\n                    </p>\n\n                    <div class=\"cards-grid-3\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">A. Havre-Vérin (Cité)</div>\n                                <div class=\"spec-card-world\">4 500–6 000 hab. · Multiethnique</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Bâtie sur vérins géants et bulldozers repoussant le terrain. <strong>Scavenging</strong> roi ;\n                                minage et industrie possibles mais <strong>ruineux</strong> à maintenir face aux secousses.\n                                Techno <code>[E3/E4]</code> recyclée. <em>PNJ :</em> Intendante <strong>Mara Vane</strong>,\n                                <strong>Borin Keld</strong> (mines), <strong>Lyra Solis</strong> (marché noir), Prévôt\n                                <strong>Drak Hoss</strong>, ainsi que <strong>5 gangs rivaux</strong> (<a href=\"#camp-missions-avaleur\">§8.1</a>). Sûr à court terme, lourd en taxes/contraintes à moyen terme.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">B. Faille Muette (Canyon)</div>\n                                <div class=\"spec-card-world\">120–180 hab. · Tribu secrète</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Terrain dangereux, mais <strong>vaisseau caché</strong>. Abrite une tribu secrète\n                                (<strong>Veilleurs d'Ombre</strong>, blackout intégral, capteurs sismiques, pont via\n                                <strong>Darena</strong>) qui peut cacher le <em>Nadir</em> et guider les PJ s'ils la\n                                trouvent. <em>PNJ :</em> <strong>Ancienne Naeva</strong>, <strong>Kael</strong>,\n                                <strong>Tikk</strong>.\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">C. Ranch Kallor (Crash)</div>\n                                <div class=\"spec-card-world\">60–90 hab. · Pire crash</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                Exploitation sur remorques chenillées et serres anti-débris (<code>[E2/E3]</code>).\n                                <strong>Plusieurs locaux meurent</strong> à l'impact, <strong>ennemis immédiats au\n                                débarquement</strong> et <strong>épave visible au loin</strong> dans le noir.\n                                <em>PNJ :</em> <strong>Harlen</strong> &amp; <strong>Jora Kallor</strong>,\n                                <strong>Mekka</strong> (trêve/soins possible).\n                            </p>\n                        </div>\n                    </div>\n\n                    <p style=\"margin: 10px 0 18px;\">\n                        <a href=\"chroniques_nadir/scenarios/lore_avaleur_de_mondes.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger le dossier complet de l'Avaleur de Mondes (lore_avaleur_de_mondes.md)</a>\n                    </p>\n\n                    <h3>7.4 Forces du Cargo Haman (Fiches Adversaires v0.9.0)</h3>\n                    "
     },
     {
      "type": "ref",
@@ -158,6 +158,50 @@
     {
      "type": "ref",
      "cible": "faune_acte2_tableau"
+    }
+   ]
+  },
+  {
+   "id": "camp-missions-avaleur",
+   "symbole": "VIII.",
+   "nav": "Acte II : Missions & Évasion",
+   "titre": "Acte II — Missions de l'Avaleur, Gangs, Progression XP & Évasion",
+   "blocs": [
+    {
+     "type": "html",
+     "html": "\n\n                    <p>\n                        Une fois le crash stabilisé en <strong>Zone 2</strong>, <strong><em>Le Nadir</em> reste\n                        habitable</strong> (la serre hydroponique de Darena, l'infirmerie de Gunther et l'atelier de Max\n                        servent de base sûre dans le noir absolu), mais le vaisseau est <strong>hors d'état de\n                        vol</strong> : <strong>4 composants critiques manquent</strong> (injecteurs subluminiques, matrice\n                        nytharite auxiliaire, composant terminal d'évasion et convertisseur Warp hors service). Pour\n                        quitter l'Avaleur de Mondes, l'équipage doit faire avancer <strong>deux compteurs en\n                        parallèle</strong> : <strong>remettre le navire en état</strong> et <strong>collecter une intel\n                        d'évasion rare et fragmentée</strong>.\n                    </p>\n\n                    <h3>8.1 Les 5 Gangs de Havre-Vérin</h3>\n                    <p>\n                        Sous la façade du Conseil des Vérins (<em>Mara Vane</em>, <em>Borin Keld</em>, <em>Lyra\n                        Solis</em> et <em>Drak Hoss</em>), <strong>cinq gangs majeurs</strong> se disputent les quais,\n                        les tunnels et chaque composant spatial arraché au Train de Débris :\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "gangs_havre_verin_cartes"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>8.2 Trame Principale (M3–M9) &amp; Quêtes Secondaires (S1–S10)</h3>\n                    <p>\n                        L'Acte II s'articule autour de <strong>7 Main Quests</strong> en 4 phases (de la survie au\n                        siège du vaisseau, puis à l'évasion). En parallèle, le MJ propose jusqu'à <strong>10 Side\n                        Quests</strong> (une table en joue en moyenne <strong>3 à 5</strong> selon ses besoins en pièces,\n                        alliés, camouflage ou intel bonus).\n                    </p>\n\n                    <h4>Trame Principale (Main Quests M3–M9)</h4>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "missions_avaleur_main_tableau"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h4>Conducteurs MJ Détaillés — Main Quests M3 à M9 (SysRP v0.9.0)</h4>\n                    <p>\n                        Chaque mission ci-dessous dispose d'un scénario complet prêt à jouer (briefing, défis\n                        hors-combat <a href=\"livre_2.html#chap-10\">§10</a>, scène tactique étalonnée 3–4 PJ et blocs\n                        adversaires <a href=\"livre_5.html#chap-20\">§20</a>) :\n                    </p>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M3 — Lendemain de Crash (1 séance · 3 h · Facile 4 / Std 6 · ~4 XP)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I (3 ouvertures selon le site) :</strong> Contrôle du Prévôt <em>Drak Hoss</em> (Site A Havre-Vérin), premier contact des <em>Veilleurs d'Ombre</em> via <strong>Darena</strong> (Site B Faille Muette), ou combat/trêve d'urgence avec <em>Jora &amp; Harlen Kallor</em> (Site C Ranch).</li>\n                                <li><strong>Acte II — Défi §10 (4 étapes) :</strong> Coupure lumineuse, camouflage thermique, purge nytharite et veille sismique, suivis du bilan de <strong>Max</strong> listant les <strong>4 composants manquants</strong> (<code>P1–P4</code>).</li>\n                                <li><strong>Acte III (Scène Tactique) :</strong> Escarmouche nocturne contre un Chef d'équipe et 2–3 Pilleurs <strong>Grappins Rouges</strong> (ou gardes du Ranch Kallor en Site C) avant le déclenchement d'une fusée de signalisation au Tour 3.</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/03_mission_3_lendemain_crash.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M3 complet (03_mission_3_lendemain_crash.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M4 — L'Ombre sur les Vérins (1–2 séances · 4–5 h · Std 6 / Diff 8 · ~5 XP · Pièce P1)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I (3 voies d'approche) :</strong> Marché noir avec <em>Lyra Solis</em> (codes + chariot antigrav contre dette future), tunnels souterrains des <em>Brise-Vérins</em>, ou casse nocturne pendant le réancrage des vérins.</li>\n                                <li><strong>Acte II — Défi §10 (4 étapes) :</strong> Barrage de Milice, saut entre plateformes mobiles, serrure magnétique et décrochage de la palette <strong><code>P1</code> (Injecteurs subluminiques, 350 kg)</strong>.</li>\n                                <li><strong>Acte III &amp; Hameçons :</strong> Combat dans l'Entrepôt-Vérin 4 (glissement hydraulique au Tour 3, <strong>Krag « Mâchoire »</strong> des Gueules-Noires, renforts Milice Tour 5). Dévoile les pistes de <code>M5</code> et du <em>Vaisseau-Sonde Aethel-9</em> (<code>M6</code>).</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/04_mission_4_ombre_verins.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M4 complet (04_mission_4_ombre_verins.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M5 — Le Prix du Nytharite (1–2 séances · 4–5 h · Std 6 / Diff 8 · ~6 XP · Pièce P2)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I–II — Défi §10 (5 étapes) :</strong> Infiltrer l'Ancienne Raffinerie K-7 suspendue au-dessus d'un gouffre (accès câbles, brouillage, faux acheteurs ou pacte avec Lyra Solis, sabotage des projecteurs).</li>\n                                <li><strong>Acte III (Embuscade à 3 Camps) :</strong> Arène verticale face à <strong>Vex « Câble-Froid »</strong> (Syndicat du Flux), coupure de courant au Tour 2 (noir absolu) et arrivée de la Milice du Dôme au Tour 3.</li>\n                                <li><strong>Déblocage :</strong> La pose de <strong><code>P2</code> (Matrice nytharite)</strong> rend au <em>Nadir</em> le vol court à basse altitude en Zones 2–3 (débloque <code>M6</code>, <code>M7</code>, <code>S6</code>, <code>S7</code>).</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/05_mission_5_prix_nytharite.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M5 complet (05_mission_5_prix_nytharite.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M6 — La Boîte Noire du Train de Débris (1 séance · 3–4 h · Diff 8 · ~5 XP · Intel I-Gueule)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I–II — Défi §10 (4 étapes en Zéro-G) :</strong> Largage EVA en blackout avec <strong>Babushka</strong>, slalom entre blocs du Train de Débris, sas dépressurisé et extraction du cœur de l'<em>Aethel-9</em>.</li>\n                                <li><strong>Acte III (Abordage Zéro-G) :</strong> Affrontement en apesanteur (règles recul balistique &amp; pluies de débris) contre <strong>Raza la Griffe</strong> et ses Découpeurs Grappins Rouges sous un compte à rebours de <code>5 tours</code> avant pulvérisation de l'épave.</li>\n                                <li><strong>Intel acquise :</strong> Modèle des <strong>cycles de repas de la Gueule (Z1)</strong> (débloque <strong>Route A</strong> et prérequis <strong>Route C</strong>).</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/06_mission_6_boite_noire_train.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M6 complet (06_mission_6_boite_noire_train.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M7 — Les Archives du Fond (1–2 séances · 4–5 h · Diff 8 / Très Diff 10 · ~6 XP · Intel I-Fond)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I–II — Défi §10 (5 étapes) :</strong> Négocier/voler la Clé de Quartz du Prophète <strong>Malakor le Sourd</strong> (Écoutants du Fond), puis descendre en <strong>Zone 4 (Jabot)</strong> : marche bioluminescente, mares de <em>Slimeys</em>, Observatoire Englouti.</li>\n                                <li><strong>Acte III (Le Sanctuaire des Cendres) :</strong> Combat triangulaire face à une <strong>SaleLamandre Alpha</strong> (souffle thermique), des <em>Motsikos</em> et des Zélotes Écoutants.</li>\n                                <li><strong>Intel acquise :</strong> Cartographie des <strong>Évents 5e Force (Z6)</strong> et du <strong>Cœur Hyperdimensionnel (Z7)</strong> (débloque <strong>Route B</strong> et prérequis <strong>Route C</strong>).</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/07_mission_7_archives_du_fond.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M7 complet (07_mission_7_archives_du_fond.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M8 — La Dernière Pièce &amp; La Traque (1–2 séances · 4–5 h · Diff 8–10 · ~6 XP · Pièces P3 + P4)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Acte I–II — Défi §10 (4 étapes) :</strong> Raid éclair à Havre-Vérin pour arracher <strong><code>P3</code></strong> (selon Route A ou B/C) et les cristaux harmoniques <strong><code>P4</code></strong> juste avant le bouclage complet de la cité.</li>\n                                <li><strong>Acte III (Le Siège du Nadir — 6 tours) :</strong> Défendre les rampes du Pont 4 avec l'appui des tourelles (<a href=\"livre_5.html#chap-22\">§22</a>) et d'éventuels alliés (<code>S1</code>, <code>S3</code>, <code>S4</code>) contre le <strong>Capitaine-Prévôt Drak Hoss</strong> et un <strong>Exosquelette de Chantier Blindé</strong> pendant que Max chauffe les réacteurs.</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/08_mission_8_derniere_piece_traque.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M8 complet (08_mission_8_derniere_piece_traque.md)</a>\n                        </div>\n                    </details>\n\n                    <details class=\"spec-card\" style=\"margin: 10px 0;\">\n                        <summary style=\"cursor: pointer; font-weight: 700;\">M9 — Point de Non-Retour (1–2 séances · 4–6 h · Diff 10–12 · ~8 XP · Finale 3 Routes)</summary>\n                        <div style=\"margin-top: 10px; font-size: 0.92rem;\">\n                            <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                <li><strong>Branche 1 — Route A (Gueule Z1) :</strong> Défi 6 étapes + brèche incendiaire en <em>Pont 3</em>. Sortie brutale (aller simple, coque à 40–60 %).</li>\n                                <li><strong>Branche 2 — Route B (Évent Z6) :</strong> Défi 6 étapes (Z5–Z6) + combat EVA contre un <strong>Spaceworm Léviathan</strong> (<code>12 PA · 20/50 · Carapace 4</code>) agrippé aux nacelles. Expulsion aléatoire sans retour.</li>\n                                <li><strong>Branche 3 — Route C (Portail / Trou de Ver Z7) :</strong> Défi 7 étapes (raccourci <code>S3/S5</code>, bouclier <strong>Darena</strong>, calibrage <code>P4</code>) + défense finale de la <em>Salle Warp (Pont 3 #2)</em> pendant <code>5 tours</code> contre <em>Swarms</em> et manifestations 5e Force. Sortie choisie et <strong>réversible en Acte III</strong>.</li>\n                            </ul>\n                            <a href=\"chroniques_nadir/scenarios/09_mission_9_point_non_retour.md\" download class=\"tag-pill amber\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger M9 complet (09_mission_9_point_non_retour.md)</a>\n                        </div>\n                    </details>\n\n                    <h4>Quêtes Secondaires (Side Quests S1–S10 — 3 à 5 jouées en moyenne)</h4>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "missions_avaleur_side_tableau"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h4>Playbooks MJ Détaillés — Side Quests S1 à S10</h4>\n                    <div class=\"cards-grid-2\" style=\"margin: 12px 0 22px;\">\n                        <details class=\"spec-card\" style=\"margin: 0;\">\n                            <summary style=\"cursor: pointer; font-weight: 700;\">Playbook S1–S5 — Quêtes Stratégiques (Gangs, Sites &amp; Intel Route C)</summary>\n                            <div style=\"margin-top: 10px; font-size: 0.9rem;\">\n                                <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                    <li><strong>S1 (Borin Keld / Brise-Vérins) :</strong> Défi 4 étapes + tunnel minier ; blindage lourd hors Dîme &amp; soutien en <code>M8</code>.</li>\n                                    <li><strong>S2 (Gueules-Noires vs Syndicat) :</strong> Défi 4 étapes + carrefour d'égouts ; faux laissez-passer &amp; <strong>Alerte -2</strong>.</li>\n                                    <li><strong>S3 (Veilleurs d'Ombre / Darena) :</strong> Défi 5 étapes blackout ; camouflage coque (<strong>Alerte -1</strong>), renforts de Kael en <code>M8</code> et <strong>Capteurs de Tikk (Intel Bonus Route C)</strong>.</li>\n                                    <li><strong>S4 (Ranch Kallor) :</strong> Défi 4 étapes + raid motorisé Grappins Rouges ; vivres, relais radio &amp; couverture en <code>M8</code>.</li>\n                                    <li><strong>S5 (Cartographe Fou Oren Vahl) :</strong> Défi 4 étapes d'évasion de geôle ; <strong>Croquis Z3➔Z5 (Intel Bonus Route C)</strong>.</li>\n                                </ul>\n                                <a href=\"chroniques_nadir/scenarios/side_quests_s1_s5_strategiques.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger Playbook S1–S5 (side_quests_s1_s5_strategiques.md)</a>\n                            </div>\n                        </details>\n\n                        <details class=\"spec-card\" style=\"margin: 0;\">\n                            <summary style=\"cursor: pointer; font-weight: 700;\">Playbook S6–S10 — Exploration, Faune &amp; Équipage (Loot &amp; RP)</summary>\n                            <div style=\"margin-top: 10px; font-size: 0.9rem;\">\n                                <ul style=\"margin: 0 0 10px; padding-left: 18px;\">\n                                    <li><strong>S6 (Chasse au Spaceworm) :</strong> Traque sismique Z3–Z4 &amp; mines thermiques ; <code>2 000 cr</code> + <strong>glandes anti-acide</strong> (<code>+1d</code> en Z5–Z6).</li>\n                                    <li><strong>S7 (Épave de l'Autre Empire) :</strong> Destroyer de Ferron en Z4 (<em>Slimeys</em> &amp; <em>Swarms Glace/Feu</em>) ; loot <code>[E4/E5]</code> + schémas Warp (<code>+1d</code> sur <code>P4</code>).</li>\n                                    <li><strong>S8 (Les Racines dans le Noir) :</strong> Quête de <strong>Darena</strong> sur fragment forestier (<em>Alpha Motsiko</em>) ; sauve la serre &amp; <code>+1d</code> bouclier arcanique en <code>M9</code>.</li>\n                                    <li><strong>S9 (Secret Capitaine / Dette Sara) :</strong> Chantage sur l'<em>INS Tacitus</em> par Corvus Rell ; <strong>Alerte -1</strong> &amp; RP équipage.</li>\n                                    <li><strong>S10 (Arène Fosse-8) :</strong> Tournoi en 3 vagues contre les Gueules-Noires (<em>Broyeur Vane</em>) ; jusqu'à <code>1 200 cr/PJ</code>.</li>\n                                </ul>\n                                <a href=\"chroniques_nadir/scenarios/side_quests_s6_s10_exploration_equipage.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger Playbook S6–S10 (side_quests_s6_s10_exploration_equipage.md)</a>\n                            </div>\n                        </details>\n                    </div>\n\n                    <h3>8.3 Progression XP (SysRP v0.9.0) &amp; Temps de Jeu</h3>\n                    <p>\n                        Calibrée sur le moteur de progression du <a href=\"livre_1.html#chap-5\">Livre I §5</a> : départ à\n                        <code>0 XP Total</code> (Bagage à <code>0 XP</code>), <strong>5 XP</strong> par entraînement ou\n                        spécialisation, <strong>X XP = X PA</strong> par pouvoir arcanique et <strong>N+1 XP</strong> par\n                        point d'attribut (coût doublé <code>×2</code> hors domaine). Avec <strong>~1 à 3 XP liés</strong>\n                        par séance (cases cochées + max <code>1 XP/semaine</code> en jeu via drills à bord) et\n                        <strong>+1 à +3 XP libres</strong> de fin de mission (<code>+4 à +5 XP</code> au final), chaque\n                        PJ progresse au rythme de <strong>~3 à 5 XP / séance</strong> — soit <strong>1 amélioration\n                        majeure toutes les 1 à 2 séances</strong> sur <strong>4 à 8 semaines in-game</strong>.\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "progression_xp_tableau"
+    },
+    {
+     "type": "html",
+     "html": "\n\n                    <h3>8.4 Les 3 Voies d'Évasion &amp; Le Portail / Trou de Ver Réversible</h3>\n                    <p>\n                        Selon les pièces assemblées et la profondeur de l'intel réunie pendant l'Acte II, l'équipage\n                        tranche lors de la mission finale (<strong>M9 — Point de Non-Retour</strong>) entre trois\n                        issues aux conséquences radicalement différentes pour la suite de la campagne :\n                    </p>\n\n                    <div class=\"cards-grid-3\" style=\"margin: 16px 0;\">\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Route A — La Gueule (Z1)</div>\n                                <div class=\"spec-card-world\">Aller simple brutal</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                <strong>Prérequis :</strong> Intel <code>M6</code> (cycles de repas) + propulseurs et\n                                boucliers réparés.<br>\n                                <strong>Issue :</strong> Foncer hors des mâchoires à l'instant exact de l'ouverture dans\n                                l'ombre d'un astre happé. Lourds dégâts de débris et <strong>retour impossible</strong>\n                                (suicide garanti face aux planètes broyées).\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Route B — Évent Intestinal (Z6)</div>\n                                <div class=\"spec-card-world\">Aller simple aléatoire</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                <strong>Prérequis :</strong> Intel <code>M7</code> (archives du fond) + blindage\n                                anti-acide et protections 5e Force.<br>\n                                <strong>Issue :</strong> Traverser l'Estomac (<code>Z5</code>) et chevaucher un rejet\n                                gravitationnel de <strong>5e Force</strong> vers un secteur spatial inconnu ou lointain.\n                                <strong>Pas de retour possible</strong> (déchirure instable à sens unique).\n                            </p>\n                        </div>\n                        <div class=\"spec-card\" style=\"margin: 0;\">\n                            <div class=\"spec-card-top\">\n                                <div class=\"spec-card-title\">Route C — Portail / Trou de Ver (Z7)</div>\n                                <div class=\"spec-card-world\">Sortie Ultime &amp; Réversible</div>\n                            </div>\n                            <p style=\"margin: 8px 0 0;\">\n                                <strong>Prérequis :</strong> Intel complète (<code>M6 + M7</code> + <code>S3</code> ou\n                                <code>S5</code>) + <strong>convertisseur Warp réparé &amp; calibré 5e Force</strong>.<br>\n                                <strong>Issue :</strong> Ouvre au <strong>Cœur (Z7)</strong> un <strong>trou de ver\n                                stable</strong> vers la destination choisie et enregistre sa fréquence. <em>Le Nadir</em>\n                                devient le <strong>seul vaisseau capable d'y revenir</strong> — faisant de l'Avaleur sa\n                                <strong>base secrète imprenable</strong> en Acte III face à Ferron.\n                            </p>\n                        </div>\n                    </div>\n\n                    <p style=\"margin: 10px 0 18px;\">\n                        <a href=\"chroniques_nadir/scenarios/missions_avaleur_de_mondes.md\" download class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">⬇ Télécharger le guide complet des Missions &amp; Évasion (missions_avaleur_de_mondes.md)</a>\n                    </p>\n                    "
     }
    ]
   }
@@ -193,9 +237,9 @@
     ],
     [
      "<strong>Acte II</strong>",
-     "Dans le Ventre de l'Avaleur",
-     "Villes-Refuges &amp; monde avalé",
-     "Survie hors juridiction impériale, faune élémentaire/Motsikos/Spaceworm et réparation du convertisseur Warp."
+     "Dans le Ventre de l'Avaleur (M3–M9 &amp; S1–S10)",
+     "Havre-Vérin (5 gangs), Train de Débris &amp; Zones 1–7",
+     "Vaisseau habitable mais hors d'état de vol ; réparations + intel d'évasion ; 3 sorties (dont Portail Z7 réversible)."
     ]
    ]
   },
@@ -978,6 +1022,261 @@
      "Léviathan / Boss",
      "12 PA · 20 / 50 · Carapace 4",
      "Fouisseur du monde avalé ; engloutissement sur critique et onde sismique dans le sol."
+    ]
+   ]
+  },
+  "gangs_havre_verin_cartes": {
+   "type": "cartes",
+   "grille": 2,
+   "cartes": [
+    {
+     "titre": "1. Les Grappins Rouges",
+     "monde": "Bordures &amp; rampes · Scavengers brutaux",
+     "corps_html": "Pillent le <strong>Train de Débris</strong> et les épaves fraîches ; rackettent les équipes indépendantes. Disputent la Pièce 1 (<code>M4</code>), l'épave scientifique (<code>M6</code>) et raident le Ranch Kallor (<code>S4</code>).",
+     "pieds": [
+      {
+       "ton": "crimson",
+       "texte": "Pillards Zéro-G"
+      },
+      {
+       "ton": "amber",
+       "texte": "M4 · M6 · S4"
+      }
+     ]
+    },
+    {
+     "titre": "2. Le Syndicat du Flux",
+     "monde": "Quartiers techniques · Contrebandiers [E4]",
+     "corps_html": "Trafiquent cellules nytharites, avionique et pièces Warp hors Dîme, en guerre froide avec <strong>Lyra Solis</strong>. Détiennent ou négocient la Pièce 2 (<code>M5</code>) et affrontent les Gueules-Noires (<code>S2</code>).",
+     "pieds": [
+      {
+       "ton": "cyan",
+       "texte": "Tech &amp; Nytharite"
+      },
+      {
+       "ton": "amber",
+       "texte": "M5 · S2"
+      }
+     ]
+    },
+    {
+     "titre": "3. Les Brise-Vérins",
+     "monde": "Sous-plateformes · Ex-mineurs saboteurs",
+     "corps_html": "Prolétaires armés tenant les galeries de maintenance sous la cité. Contrôlent les accès clandestins (<code>M4</code>) et les soudures / plaques de blindage lourd hors Dîme (<code>S1</code>).",
+     "pieds": [
+      {
+       "ton": "emerald",
+       "texte": "Tunnels &amp; Vérins"
+      },
+      {
+       "ton": "amber",
+       "texte": "M4 · S1"
+      }
+     ]
+    },
+    {
+     "titre": "4. Les Gueules-Noires",
+     "monde": "Docks &amp; fosses · Mercenaires / Racketteurs",
+     "corps_html": "Tiennent entrepôts, armes lourdes et arènes clandestines (<code>S10</code>) ; servent de bras officieux aux notables. Adversaires urbains (<code>M4</code>, <code>M8</code>) en conflit avec le Syndicat (<code>S2</code>).",
+     "pieds": [
+      {
+       "ton": "crimson",
+       "texte": "Mercenaires &amp; Arène"
+      },
+      {
+       "ton": "amber",
+       "texte": "M4 · M8 · S2 · S10"
+      }
+     ]
+    },
+    {
+     "titre": "5. Les Écoutants du Fond",
+     "monde": "Bas-fonds &amp; fissures · Culte du Ver",
+     "corps_html": "Vénèrent l'Avaleur et ses radiations profondes ; méprisés en cité, ils gardent des <strong>archives étrangement exactes</strong> sur les cycles digestifs et les <strong>Zones 5–7</strong> (<code>M7</code>, <code>S5</code>).",
+     "pieds": [
+      {
+       "ton": "violet",
+       "texte": "Intel Z4–Z7"
+      },
+      {
+       "ton": "cyan",
+       "texte": "M7 · S5"
+      }
+     ]
+    }
+   ]
+  },
+  "missions_avaleur_main_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Code &amp; Phase",
+    "Mission Principale",
+    "Durée · Seuils · XP",
+    "Enjeu, Pièce &amp; Intel"
+   ],
+   "lignes": [
+    [
+     "<strong>M3</strong><br>Phase I",
+     "<strong>Lendemain de Crash</strong>",
+     "1 séance (3 h)<br><code>Facile 4 / Std 6</code><br>~2 XP liés + 2 XP libres",
+     "Cacher <em>Le Nadir</em> (blackout), gérer les suites du site A/B/C et dresser avec Max la liste des 4 pièces critiques manquantes."
+    ],
+    [
+     "<strong>M4</strong><br>Phase II",
+     "<strong>L'Ombre sur les Vérins</strong>",
+     "1–2 séances (4–5 h)<br><code>Std 6 / Diff 8</code><br>~3 XP liés + 2 XP libres",
+     "Infiltrer Havre-Vérin incognito, récupérer la <strong>Pièce 1</strong> (injecteurs subluminiques) et capter la première rumeur d'intel."
+    ],
+    [
+     "<strong>M5</strong><br>Phase II",
+     "<strong>Le Prix du Nytharite</strong>",
+     "1–2 séances (4–5 h)<br><code>Std 6 / Diff 8</code><br>~3 XP liés + 3 XP libres",
+     "Arracher la <strong>Pièce 2</strong> (matrice nytharite) entre Syndicat du Flux, Lyra Solis et Milice. Permet des vols courts en Z2–Z3."
+    ],
+    [
+     "<strong>M6</strong><br>Phase III",
+     "<strong>La Boîte Noire du Train de Débris</strong>",
+     "1 séance (3–4 h)<br><code>Difficile 8</code><br>~2 XP liés + 3 XP libres",
+     "Expédition Zéro-G avant les Grappins Rouges : modèle des <strong>cycles de repas</strong> pour tenter la sortie par la <strong>Gueule (Z1)</strong>."
+    ],
+    [
+     "<strong>M7</strong><br>Phase III",
+     "<strong>Les Archives du Fond</strong>",
+     "1–2 séances (4–5 h)<br><code>Diff 8 / Très Diff 10</code><br>~3 XP liés + 3 XP libres",
+     "Descente en <strong>Zone 4 (Jabot)</strong> via les Écoutants du Fond face à la faune alien : preuve d'issues par <strong>Z6 et Z7</strong>."
+    ],
+    [
+     "<strong>M8</strong><br>Phase III",
+     "<strong>La Dernière Pièce &amp; La Traque</strong>",
+     "1–2 séances (4–5 h)<br><code>Difficile 8–10</code><br>~3 XP liés + 3 XP libres",
+     "<em>Le Nadir</em> est localisé : sécuriser la <strong>Pièce 3</strong> (ou le <strong>convertisseur Warp</strong>) tout en repoussant le siège du site."
+    ],
+    [
+     "<strong>M9</strong><br>Phase IV",
+     "<strong>Point de Non-Retour</strong>",
+     "1–2 séances (4–6 h)<br><code>Difficile 10–12</code><br>~3 XP liés + 5 XP libres",
+     "Finale à embranchement : exécuter la <strong>Route A (Gueule Z1)</strong>, <strong>Route B (Évent Z6)</strong> ou <strong>Route C (Portail Z7)</strong>."
+    ]
+   ]
+  },
+  "missions_avaleur_side_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Code &amp; Type",
+    "Quête Secondaire",
+    "Durée · XP",
+    "Apport &amp; Récompense"
+   ],
+   "lignes": [
+    [
+     "<strong>S1</strong> · Stratégique",
+     "<strong>Les Vérins qui Cèdent</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 2 XP libres",
+     "Borin Keld / Brise-Vérins : accès aux <strong>plaques de blindage lourd</strong> et soudures militaires hors Dîme."
+    ],
+    [
+     "<strong>S2</strong> · Stratégique",
+     "<strong>Guerre dans les Tunnels</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 2 XP libres",
+     "Gueules-Noires vs Syndicat du Flux : faux laissez-passer, effacement de prime ou diversion."
+    ],
+    [
+     "<strong>S3</strong> · Stratégique",
+     "<strong>Le Silence de la Faille</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 2 XP libres",
+     "Veilleurs d'Ombre (Naeva, Darena) : camouflage thermique/lumineux + <strong>capteurs sismiques de Tikk</strong> (Intel Bonus Route C)."
+    ],
+    [
+     "<strong>S4</strong> · Stratégique",
+     "<strong>Dette de Sang aux Cratères</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 2 XP libres",
+     "Ranch Kallor : vivres durables, refuge secondaire et accès au <strong>relais radio longue portée</strong>."
+    ],
+    [
+     "<strong>S5</strong> · Stratégique",
+     "<strong>Le Cartographe Fou</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 2 XP libres",
+     "Écoutants du Fond / Prévôt : croquis de cicatrice <code>Z3 ➔ Z5</code> (<strong>Intel Bonus Route C</strong>)."
+    ],
+    [
+     "<strong>S6</strong> · Faune / Loot",
+     "<strong>Chasse au Spaceworm</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 1–2 XP libres",
+     "Contrat Lyra Solis (Z3–Z4) : prime élevée et <strong>composants anti-acide</strong> utiles pour Z5–Z6."
+    ],
+    [
+     "<strong>S7</strong> · Exploration",
+     "<strong>L'Épave de l'Autre Empire</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 1–2 XP libres",
+     "Zone 4 (<em>Slimeys</em> &amp; <em>Swarms Glace/Feu</em>) : loot <code>[E4/E5]</code> et trace d'un vieux destroyer de Ferron."
+    ],
+    [
+     "<strong>S8</strong> · Équipage",
+     "<strong>Les Racines dans le Noir</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 1–2 XP libres",
+     "Quête de Darena (Z2–Z3) : sauve la serre hydroponique et l'autonomie du bord."
+    ],
+    [
+     "<strong>S9</strong> · Équipage",
+     "<strong>Le Secret du Capitaine / Dette de Sara</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 1–2 XP libres",
+     "Chantage en cité autour de l'<em>INS Tacitus</em> : contenir la fuite avant l'alerte générale."
+    ],
+    [
+     "<strong>S10</strong> · Pègre",
+     "<strong>L'Arène des Basses-Plateformes</strong>",
+     "½–1 séance (2–3 h)<br>~1–2 XP liés + 1–2 XP libres",
+     "Gueules-Noires : crédits rapides, contacts souterrains et duel tactique SysRP."
+    ]
+   ]
+  },
+  "progression_xp_tableau": {
+   "type": "table",
+   "classe": "codex-table",
+   "colonnes": [
+    "Phase / Parcours",
+    "Séances",
+    "Heures de jeu",
+    "XP Lié + XP Libre",
+    "Cumul XP Total / PJ &amp; Palier"
+   ],
+   "lignes": [
+    [
+     "<strong>Acte I — M1 &amp; M2</strong>",
+     "2–3 séances",
+     "7–8 h",
+     "~5 XP liés + 5 XP libres",
+     "<strong>~10 XP Total</strong> (1–2 achats faits avant le crash)"
+    ],
+    [
+     "<strong>Acte II — Main Quests (M3–M9)</strong>",
+     "7–11 séances",
+     "24–33 h",
+     "~19 XP liés + 21 XP libres",
+     "<strong>~50 XP Total</strong> (base ligne droite sans Sides)"
+    ],
+    [
+     "<strong>Acte II — Side Quests (2 à 5 jouées)</strong>",
+     "2–4 séances",
+     "6–15 h",
+     "~3–8 XP liés + 3–9 XP libres",
+     "<strong>+6 à +17 XP</strong> selon l'exploration"
+    ],
+    [
+     "<strong>Bilan Ligne Droite (Main + 2 Sides)</strong>",
+     "<strong>9–11 séances</strong> (Acte II)",
+     "<strong>~30–36 h</strong> (Acte II)",
+     "~22 XP liés + 24 XP libres",
+     "<strong>~50–58 XP Total</strong> — Vétérans (<code>1d10–1d12</code>, 1–2 spés)"
+    ],
+    [
+     "<strong>Bilan Campagne Riche (Main + 5 Sides)</strong>",
+     "<strong>12–15 séances</strong> (Acte II)",
+     "<strong>~40–50 h</strong> (Acte II)",
+     "~27 XP liés + 30 XP libres",
+     "<strong>~62–75 XP Total</strong> — Élite (début <code>2d6</code>, prêts pour Acte III)"
     ]
    ]
   }
