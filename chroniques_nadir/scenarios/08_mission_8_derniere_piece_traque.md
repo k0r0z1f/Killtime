@@ -43,8 +43,8 @@ Calcul `Livre II §10` : `(4 × 2) − rattrapages = cases de progression` (mini
 | Étape | Épreuve | Compétences & Seuil | Conséquence sur rattrapage |
 | :--- | :--- | :--- | :--- |
 | **1. Course contre le Cordon** | Atteindre le coffre/arsenal avant que le convoi principal du Prévôt ne boucle le quartier. | `Conduite / Acrobatie / Discrétion` (**Standard 6**) | La garnison de garde est complète dès l'arrivée (`+1` garde en Acte II / perte de temps). |
-| **2. Ouverture du Coffre Blindé** | Craquer la chambre forte contenant `P3` et les cristaux `P4`. | `Ingénierie / Subterfuge Manuel` (**Difficile 8**) | L'alarme directe relie la position de la navette au Prévôt Hoss : l'Acte III démarre avec des ennemis déjà à portée courte. |
-| **3. Neutraliser les Intercepteurs** | Semer ou neutraliser les motards/patineurs qui tentent de bloquer le retour vers le *Nadir*. | `Ballistique / Conduite / Stratégie` (**Difficile 8**) | La navette encaisse des dégâts superficiels et un PJ débute l'Acte III avec `-2` PV / `1` seringue en moins. |
+| **2. Ouverture du Coffre Blindé** | Craquer la chambre forte contenant `P3` et les cristaux `P4`. | `Ingénierie / Subterfuge Manuel` (**Difficile 8**) | L'alarme directe relie la position du ***Vesper*** au Prévôt Hoss : l'Acte III démarre avec des ennemis déjà à portée courte. |
+| **3. Neutraliser les Intercepteurs** | Semer ou neutraliser les motards/patineurs qui tentent de bloquer le retour vers le *Nadir*. | `Ballistique / Conduite / Stratégie` (**Difficile 8**) | ***Le Vesper*** encaisse des dégâts superficiels (`-100 PV` bouclier/senseurs, réparables par Max) et un PJ débute l'Acte III avec `-2` PV / `1` seringue en moins. |
 | **4. Retour & Coordination avec Max** | Apporter `P3/P4` sur la rampe et synchroniser la mise sous tension. | `Ingénierie / Commandement` (**Standard 6**) | Le montage de Max prend **`7 tours`** au lieu de **`6 tours`** en Acte III ! |
 
 ---

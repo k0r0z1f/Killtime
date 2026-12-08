@@ -17,7 +17,7 @@ livre: chroniques_nadir
                         <div style="margin-top: 10px; font-size: 0.92rem;">
                             <ul style="margin: 0 0 10px; padding-left: 18px;">
                                 <li><strong>Acte I (3 ouvertures selon le site) :</strong> Contrôle du Prévôt <em>Drak Hoss</em> (Site A Havre-Vérin), premier contact des <em>Veilleurs d'Ombre</em> via <strong>Darena</strong> (Site B Faille Muette), ou combat/trêve d'urgence avec <em>Jora &amp; Harlen Kallor</em> (Site C Ranch).</li>
-                                <li><strong>Acte II — Défi §10 (4 étapes) :</strong> Coupure lumineuse, camouflage thermique, purge nytharite et veille sismique, suivis du bilan de <strong>Max</strong> listant les <strong>4 composants manquants</strong> (<code>P1–P4</code>).</li>
+                                <li><strong>Acte II — Défi §10 (4 étapes) :</strong> Coupure lumineuse, camouflage thermique, purge nytharite et veille sismique, suivis du bilan de <strong>Max</strong> listant les <strong>4 composants manquants</strong> (<code>P1–P4</code>) et la remise en service différée du <strong><em>Vesper</em></strong> (<code>Pont 4 #3</code>, rampe coincée &amp; condensateurs à sec).</li>
                                 <li><strong>Acte III (Scène Tactique) :</strong> Escarmouche nocturne contre un Chef d'équipe et 2–3 Pilleurs <strong>Grappins Rouges</strong> (ou gardes du Ranch Kallor en Site C) avant le déclenchement d'une fusée de signalisation au Tour 3.</li>
                             </ul>
                             <a href="chroniques_nadir/scenarios/03_mission_3_lendemain_crash.md" download class="tag-pill cyan" style="text-decoration:none;display:inline-block;">⬇ Télécharger M3 complet (03_mission_3_lendemain_crash.md)</a>
@@ -52,7 +52,7 @@ livre: chroniques_nadir
                         <summary style="cursor: pointer; font-weight: 700;">M6 — La Boîte Noire du Train de Débris (1 séance · 3–4 h · Diff 8 · ~5 XP · Intel I-Gueule)</summary>
                         <div style="margin-top: 10px; font-size: 0.92rem;">
                             <ul style="margin: 0 0 10px; padding-left: 18px;">
-                                <li><strong>Acte I–II — Défi §10 (4 étapes en Zéro-G) :</strong> Largage EVA en blackout avec <strong>Babushka</strong>, slalom entre blocs du Train de Débris, sas dépressurisé et extraction du cœur de l'<em>Aethel-9</em>.</li>
+                                <li><strong>Acte I–II — Défi §10 (4 étapes en Zéro-G) :</strong> Largage EVA en mode <em>Blackout</em> depuis <strong><em>Le Vesper</em></strong> avec <strong>Babushka</strong>, slalom entre blocs du Train de Débris, sas dépressurisé et extraction du cœur de l'<em>Aethel-9</em>.</li>
                                 <li><strong>Acte III (Abordage Zéro-G) :</strong> Affrontement en apesanteur (règles recul balistique &amp; pluies de débris) contre <strong>Raza la Griffe</strong> et ses Découpeurs Grappins Rouges sous un compte à rebours de <code>5 tours</code> avant pulvérisation de l'épave.</li>
                                 <li><strong>Intel acquise :</strong> Modèle des <strong>cycles de repas de la Gueule (Z1)</strong> (débloque <strong>Route A</strong> et prérequis <strong>Route C</strong>).</li>
                             </ul>
@@ -64,7 +64,7 @@ livre: chroniques_nadir
                         <summary style="cursor: pointer; font-weight: 700;">M7 — Les Archives du Fond (1–2 séances · 4–5 h · Diff 8 / Très Diff 10 · ~6 XP · Intel I-Fond)</summary>
                         <div style="margin-top: 10px; font-size: 0.92rem;">
                             <ul style="margin: 0 0 10px; padding-left: 18px;">
-                                <li><strong>Acte I–II — Défi §10 (5 étapes) :</strong> Négocier/voler la Clé de Quartz du Prophète <strong>Malakor le Sourd</strong> (Écoutants du Fond), puis descendre en <strong>Zone 4 (Jabot)</strong> : marche bioluminescente, mares de <em>Slimeys</em>, Observatoire Englouti.</li>
+                                <li><strong>Acte I–II — Défi §10 (5 étapes) :</strong> Négocier/voler la Clé de Quartz du Prophète <strong>Malakor le Sourd</strong> (Écoutants du Fond), puis descendre en <strong>Zone 4 (Jabot)</strong> via <strong><em>Le Vesper</em></strong> : marche bioluminescente, mares de <em>Slimeys</em>, Observatoire Englouti.</li>
                                 <li><strong>Acte III (Le Sanctuaire des Cendres) :</strong> Combat triangulaire face à une <strong>SaleLamandre Alpha</strong> (souffle thermique), des <em>Motsikos</em> et des Zélotes Écoutants.</li>
                                 <li><strong>Intel acquise :</strong> Cartographie des <strong>Évents 5e Force (Z6)</strong> et du <strong>Cœur Hyperdimensionnel (Z7)</strong> (débloque <strong>Route B</strong> et prérequis <strong>Route C</strong>).</li>
                             </ul>
@@ -76,7 +76,7 @@ livre: chroniques_nadir
                         <summary style="cursor: pointer; font-weight: 700;">M8 — La Dernière Pièce &amp; La Traque (1–2 séances · 4–5 h · Diff 8–10 · ~6 XP · Pièces P3 + P4)</summary>
                         <div style="margin-top: 10px; font-size: 0.92rem;">
                             <ul style="margin: 0 0 10px; padding-left: 18px;">
-                                <li><strong>Acte I–II — Défi §10 (4 étapes) :</strong> Raid éclair à Havre-Vérin pour arracher <strong><code>P3</code></strong> (selon Route A ou B/C) et les cristaux harmoniques <strong><code>P4</code></strong> juste avant le bouclage complet de la cité.</li>
+                                <li><strong>Acte I–II — Défi §10 (4 étapes) :</strong> Raid éclair en <strong><em>Vesper</em></strong> sur Havre-Vérin pour arracher <strong><code>P3</code></strong> (selon Route A ou B/C) et les cristaux harmoniques <strong><code>P4</code></strong> juste avant le bouclage complet de la cité.</li>
                                 <li><strong>Acte III (Le Siège du Nadir — 6 tours) :</strong> Défendre les rampes du Pont 4 avec l'appui des tourelles (<a href="livre_5.html#chap-22">§22</a>) et d'éventuels alliés (<code>S1</code>, <code>S3</code>, <code>S4</code>) contre le <strong>Capitaine-Prévôt Drak Hoss</strong> et un <strong>Exosquelette de Chantier Blindé</strong> pendant que Max chauffe les réacteurs.</li>
                             </ul>
                             <a href="chroniques_nadir/scenarios/08_mission_8_derniere_piece_traque.md" download class="tag-pill cyan" style="text-decoration:none;display:inline-block;">⬇ Télécharger M8 complet (08_mission_8_derniere_piece_traque.md)</a>

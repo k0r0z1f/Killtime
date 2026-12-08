@@ -1,7 +1,7 @@
 {
   "version": 4,
-  "updated": "2026-10-20",
-  "note": "BASE CANON DE RÉFÉRENCE (v4) : fait foi sur tout le reste du contenu (livres, lore, scripts Unity, visuels). Inclut : 36 Zones Éliennes, 3 Galaxies, 10 Systèmes stellaires, Planètes, Lunes, Stations, Vaisseaux, Continents & Régions, Cités & Lieux (Registre Hybris 1-8 / A-H / b-ah + Vardis/Cléia/Nefris/Karkjiue), Espèces jouables, Tribus, Faunes & Boss Cosmiques (Livre XII). Statut 'documenté' / 'canon' = Livres I/XI/XII + atlas_3d + Unity ; 'notes auteur' = ajouts auteur 2026-10-19. Correctif cosmologie 2026-10-20 : Empire fondé il y a 22 Ma (Première Civilisation disparue), Disciples en 2 générations (Terre = prototype divin ~-1 Ga, Air/Feu/Eau = série ver + 5e Force, Feu & Eau dormants), Terre primitive non impliquée, Aurion-Hybris ~1 Gly.",
+  "updated": "2026-12-08",
+  "note": "BASE CANON DE RÉFÉRENCE (v4) : fait foi sur tout le reste du contenu (livres, lore, scripts Unity, visuels). Inclut : 36 Zones Éliennes, 3 Galaxies, 11 Systèmes stellaires, Planètes, Lunes, Stations, Vaisseaux, Continents & Régions, Cités & Lieux (Registre Hybris 1-8 / A-H / b-ah + Vardis/Cléia/Nefris/Karkjiue), Espèces jouables, Tribus, Faunes & Boss Cosmiques (Livre XII). Statut 'documenté' / 'canon' = Livres I/XI/XII + atlas_3d + Unity ; 'notes auteur' = ajouts auteur 2026-10-19. Correctif cosmologie 2026-10-20 : Empire fondé il y a 22 Ma (Première Civilisation disparue), Disciples en 2 générations (Terre = prototype divin ~-1 Ga, Air/Feu/Eau = série ver + 5e Force, Feu & Eau dormants), Terre primitive non impliquée, Aurion-Hybris ~1 Gly.",
   "souches_ref": {
     "C": "carbone ADN-ARN ACGT, eau",
     "C+": "carbone dopé nytharite / 5e Force (perméable)",
@@ -697,7 +697,7 @@
       "civilisation": "équipage clandestin",
       "affiliation": "Pirates (base : Avaleur de Mondes)",
       "statut": "documenté + notes auteur 2026-10-19 + expansion 2026-12-06",
-      "notes": "Construit sur Ferron sur commande impériale sous le nom INS Tacitus, livré puis volé et rebaptisé Le Nadir par le Capitaine balafré. Après le crash en Zone 2 de l'Avaleur de Mondes, le vaisseau reste habitable (serre, infirmerie, atelier) mais cloué au sol (4 composants critiques manquants). L'Avaleur ne devient sa base secrète réutilisable en Acte III que si l'équipage débloque la sortie ultime par Portail / Trou de Ver (Zone 7), seule issue réversible.",
+      "notes": "Construit sur Ferron sur commande impériale sous le nom INS Tacitus, livré puis volé et rebaptisé Le Nadir par le Capitaine balafré (qui avait déjà libéré Darena de l'esclavagisme impérial bien avant le vol). Embarque dans sa baie Pont 4 #3 le vaisseau auxiliaire furtif Le Vesper (ex-INS-T4, 21 m, sans Warp). Après le crash en Zone 2 de l'Avaleur de Mondes, le vaisseau reste habitable (serre, infirmerie, atelier) mais cloué au sol (4 composants critiques manquants). L'Avaleur devient sa base secrète réutilisable — et un Sanctuaire potentiel pour les Dryades libérées de Serralis — si l'équipage débloque en Zone 7 la sortie réversible (Route C) avant les Actes III–IV aux côtés de John (Starlight Voyager) contre le tandem Malen Voryn / Kaelen Vance.",
       "source": "livre_11.html:948-966 + notes auteur 2026-10-19",
       "liens": [
         {
@@ -1590,7 +1590,7 @@
       "civilisation": "forteresse + cale de réparation",
       "affiliation": "Empire (verrou militaire)",
       "statut": "nouveau — génération 2026-10-19 (à valider)",
-      "notes": "Verrou du front : verrous orbitaux, cales de réparation pour les destroyers traquant Le Nadir. Carénages lourds renvoyés à Ferron.",
+      "notes": "Verrou du front commandé par le Général-Commodore Kaelen Vance sous l'influence du Sénateur Malen Voryn : verrous orbitaux, cales de réparation pour les destroyers traquant Le Nadir et contrôle des flux vers Vardis. Carénages lourds renvoyés à Ferron.",
       "source": "génération auteur 2026-10-19",
       "liens": [
         {
@@ -1719,7 +1719,7 @@
       "civilisation": "batterie orbitale",
       "affiliation": "Empire (verrou militaire)",
       "statut": "nouveau — génération 2026-10-19 (à valider)",
-      "notes": "Lune forteresse : canons orbitaux couvrant le couloir Warp vers Vardis. Garnison tournante depuis Tiber-Bastion.",
+      "notes": "Lune forteresse sous les ordres du Général-Commodore Kaelen Vance : canons orbitaux et réseau de senseurs verrouillant le couloir Warp vers Vardis (blocus qui bloque notamment le Starlight Voyager de John), avec garnison tournante depuis Tiber-Bastion.",
       "source": "génération auteur 2026-10-19",
       "liens": [
         {
@@ -1891,6 +1891,110 @@
       ],
       "_nx": 394.6620756121651,
       "_ny": 45.5477953587955
+    },
+    {
+      "id": "serral-prime",
+      "systeme": "Serral",
+      "etoile": "elle-même (primaire)",
+      "zone_eliane": "Zone 02 — Aurion Nexus (Capricius · secteur secret)",
+      "planete": "Serral-Prime",
+      "type_corps": "etoile",
+      "souche_vie": [
+        "G"
+      ],
+      "especes": [],
+      "gravite": "n.d.",
+      "atmosphere": "plasma (naine jaune-blanche douce, voilée par une nébuleuse de 5e Force)",
+      "tech_niveau": 0,
+      "tech_label": "naturelle (astre)",
+      "magie": "Inhérente (flux de 5e Force)",
+      "civilisation": "aucune",
+      "affiliation": "Primaire de Serral (secteur classifié)",
+      "statut": "canon — Chroniques du Nadir 2026-12-08",
+      "notes": "Étoile du système classifié de Serral, dissimulée derrière une poche de nébuleuse et de distorsions de 5e Force dans une marge difficile d'accès de la Zone 02 (Capricius). Routes d'approche réservées aux balises privées de l'Empire et des convois du Sénateur Malen Voryn.",
+      "source": "Chroniques du Nadir (campagne_nadir.html, acte_3_janus_serralis.md, acte_4_but_ultime.md)",
+      "liens": [
+        {
+          "titre": "Livre XI §43 — Systèmes",
+          "url": "livre_11.html#chap-43"
+        },
+        {
+          "titre": "Campagne Nadir — Acte III (Serralis)",
+          "url": "campagne_nadir.html#camp-acte-3"
+        }
+      ],
+      "_nx": 492,
+      "_ny": 68
+    },
+    {
+      "id": "serralis",
+      "systeme": "Serral",
+      "etoile": "Serral-Prime (naine jaune-blanche douce)",
+      "zone_eliane": "Zone 02 — Aurion Nexus (Capricius · secteur secret)",
+      "planete": "Serralis",
+      "alias": "Monde natal de Darena (Secteur classifié)",
+      "type_corps": "planete",
+      "souche_vie": [
+        "C",
+        "C+"
+      ],
+      "especes": [
+        "Dryades de Serralis (sylvestres C+, longévité séculaire/millénaire)",
+        "Faune & Flore natives à 5e Force jaillissante (C+)"
+      ],
+      "gravite": "0.92 g",
+      "atmosphere": "Azote-Oxygène très humide (mers chaudes, pluies et brumes)",
+      "tech_niveau": 1,
+      "tech_label": "Non technologique / Primitive (1)",
+      "magie": "Inhérente (5e Force jaillissant nativement de nombreuses espèces)",
+      "civilisation": "clans sylvestres non technologiques (assujettis en secret)",
+      "affiliation": "Empire (secteur secret — monopole Sénateur Malen Voryn & Gén.-Comm. Kaelen Vance)",
+      "statut": "canon — Chroniques du Nadir 2026-12-08",
+      "notes": "Monde natal de Darena, distinct d'Hybris. Planète océanique et forestière luxuriante (archipels sylvestres, deltas, mangroves titanesques, eaux abondantes) où la 5e Force jaillit nativement d'une multitude d'espèces. Dépourvue de technologie spatiale et nichée dans un secteur exotique difficile d'accès de la Zone 02 (Capricius), elle est gardée secrète même au sein de l'Empire : le Sénateur Malen Voryn et le Général-Commodore Kaelen Vance y couvrent des rafles clandestines de Dryades vendues comme esclaves exotiques sur Vardis, Demeter et le Nexus d'Aurion.",
+      "source": "Chroniques du Nadir (campagne_nadir.html, acte_3_janus_serralis.md, acte_4_but_ultime.md)",
+      "liens": [
+        {
+          "titre": "Campagne Nadir — Acte III (Serralis)",
+          "url": "campagne_nadir.html#camp-acte-3"
+        },
+        {
+          "titre": "Livre XI §43 — Systèmes",
+          "url": "livre_11.html#chap-43"
+        }
+      ],
+      "_nx": 515,
+      "_ny": 78
+    },
+    {
+      "id": "esp-dryades-serralis",
+      "systeme": "Serral",
+      "etoile": "Serral-Prime",
+      "zone_eliane": "Zone 02 — Aurion Nexus (Capricius · secteur secret)",
+      "planete": "Dryades de Serralis",
+      "hote": "Serralis",
+      "type_corps": "espece",
+      "souche_vie": [
+        "C+"
+      ],
+      "especes": [],
+      "gravite": "—",
+      "atmosphere": "—",
+      "tech_niveau": 1,
+      "tech_label": "Non technologique (symbiose sylvestre)",
+      "magie": "Inhérente (Nature / Primale & Air)",
+      "civilisation": "clans sylvestres de Serralis (chassés pour l'esclavage exotique)",
+      "affiliation": "Serralis (assujetti en secret par l'Empire)",
+      "statut": "canon — Chroniques du Nadir 2026-12-08",
+      "notes": "Peuple sylvestre millénaire de Serralis (souche C+ imprégnée de 5e Force native). Sans technologie spatiale, ces Dryades sont régulièrement chassées sur leur propre monde par des réseaux esclavagistes protégés par le Sénateur Malen Voryn pour être vendues comme esclaves exotiques dans les grands systèmes de l'Empire. Darena fut libérée de cet esclavagisme par le Capitaine balafré bien avant le vol de l'INS Tacitus sur Ferron.",
+      "source": "Chroniques du Nadir (darena.json, acte_3_janus_serralis.md, acte_4_but_ultime.md)",
+      "liens": [
+        {
+          "titre": "Campagne Nadir — Acte III (Serralis)",
+          "url": "campagne_nadir.html#camp-acte-3"
+        }
+      ],
+      "_nx": 525,
+      "_ny": 95
     },
     {
       "id": "zone-01-ceylan",
@@ -2179,7 +2283,7 @@
     {
       "id": "gal-aurion",
       "systeme": "Galaxie d'Aurion",
-      "etoile": "Milliards d'étoiles (dont Regalia, Janus, Aurion-Forge, Tiber, Demeter, Vigil)",
+      "etoile": "Milliards d'étoiles (dont Regalia, Janus, Aurion-Forge, Tiber, Demeter, Vigil, Serral (secret))",
       "zone_eliane": "Zone 02 — Aurion Nexus (Capricius)",
       "planete": "Galaxie d'Aurion",
       "alias": "Cœur de l'Empire Intergalactique",

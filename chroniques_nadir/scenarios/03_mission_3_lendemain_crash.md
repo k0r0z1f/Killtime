@@ -59,7 +59,7 @@ Calcul `Livre II §10` : `(4 × 2) − rattrapages = cases de progression` (mini
 
 ### Le Bilan Technique de Max (`Pont 3 #1–2`)
 Une fois le calme revenu, **Max** réunit le Capitaine, Sara et les PJ devant le bloc Warp éventré :
-- **Bonne nouvelle :** La coque (`8 000 PV`), la serre (`Pont 4 #1`) et le support vie (`Pont 3 #5`) tiennent. Le vaisseau reste une **forteresse habitable**.
+- **Bonne nouvelle :** La coque (`8 000 PV`), la serre (`Pont 4 #1`) et le support vie (`Pont 3 #5`) tiennent. Le vaisseau reste une **forteresse habitable**. Protégé à l'intérieur de la baie `Pont 4 #3`, le vaisseau auxiliaire ***Le Vesper*** (`ex-INS-T4`, `21 m`) a également survécu intact, bien que la **rampe arrière soit coincée par le choc et ses condensateurs subluminiques à sec / désalignés** — une fois dégagé et réalimenté via `P1–P2` (`M4–M5`), il assurera les raids furtifs et sorties Zéro-G (`M6–M8`) sans trahir la position du *Nadir*, mais reste incapable de quitter l'Avaleur seul (sans moteur Warp ni blindage `Z1/Z5–7`).
 - **Liste des 4 Pièces Critiques Manquantes (`0/4`) :**
   1. **`P1` — Injecteurs & Bobines Subluminiques :** Arrachés à l'atterrissage (introuvables hors marché de récupération).
   2. **`P2` — Matrice Nytharite Auxiliaire :** Fondue lors de la surcharge du saut Warp.

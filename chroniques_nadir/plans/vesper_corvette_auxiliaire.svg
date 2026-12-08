@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <pattern id="tactGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#142642" stroke-width="0.7"/>
+    </pattern>
+    <pattern id="tactGridMajor" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="url(#tactGrid)"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1d3557" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="hullGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f2340"/>
+      <stop offset="50%" stop-color="#0b182e"/>
+      <stop offset="100%" stop-color="#0d1b33"/>
+    </linearGradient>
+    <linearGradient id="thrusterGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="stealthGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.05"/>
+    </linearGradient>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fond blueprint -->
+  <rect width="1200" height="680" fill="#070d19"/>
+  <rect x="28" y="84" width="820" height="534" rx="8" fill="#081020" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="28" y="84" width="820" height="534" rx="8" fill="url(#tactGridMajor)" opacity="0.85"/>
+
+  <!-- En-tête -->
+  <rect x="28" y="18" width="1144" height="54" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="48" y="42" font-family="monospace" font-size="16" font-weight="800" fill="#38bdf8" letter-spacing="1.5">LE VESPER (ex-INS-T4) — CORVETTE-NAVETTE FURTIVE</text>
+  <text x="48" y="60" font-family="monospace" font-size="11" fill="#94a3b8" letter-spacing="0.8">VAISSEAU AUXILIAIRE EMBARQUÉ (PONT 4 #3 DU NADIR) · 21 m × 12 m</text>
+  <rect x="860" y="28" width="294" height="32" rx="6" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="1007" y="49" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#38bdf8">VAISSEAU AUXILIAIRE (1 PONT)</text>
+
+  <!-- Axe central -->
+  <line x1="55" y1="350" x2="825" y2="350" stroke="#0e7490" stroke-width="0.9" stroke-dasharray="6,6" opacity="0.45"/>
+
+  <!-- Coque furtive en flèche du Vesper (~560 x 320 px -> 14 x 8 cases = 21 m x 12 m) -->
+  <path d="M 148,350 L 280,248 L 445,222 L 560,190 L 675,190 L 708,236 L 690,278 L 716,314 L 716,386 L 690,422 L 708,464 L 675,510 L 560,510 L 445,478 L 280,452 Z" fill="url(#hullGrad)" stroke="#38bdf8" stroke-width="2.4" filter="url(#softGlow)"/>
+
+  <!-- Stabilisateurs / ailettes furtives -->
+  <polygon points="550,224 662,198 692,238 648,258" fill="#102542" stroke="#0e7490" stroke-width="1.3"/>
+  <polygon points="550,476 662,502 692,462 648,442" fill="#102542" stroke="#0e7490" stroke-width="1.3"/>
+
+  <!-- #1 Cockpit biplace & senseurs (Proue) -->
+  <path d="M 168,350 L 278,274 L 308,274 L 308,426 L 278,426 Z" fill="url(#stealthGlow)" stroke="#10b981" stroke-width="1.8"/>
+  <rect x="236" y="314" width="32" height="26" rx="4" fill="#073b32" stroke="#10b981" stroke-width="1.3"/>
+  <rect x="236" y="360" width="32" height="26" rx="4" fill="#073b32" stroke="#10b981" stroke-width="1.3"/>
+  <text x="252" y="331" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#10b981">PIL</text>
+  <text x="252" y="377" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#10b981">COP</text>
+  <text x="260" y="440" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#10b981">BLACKOUT</text>
+
+  <!-- Cloison cockpit -> compartiment escouade -->
+  <rect x="304" y="336" width="10" height="28" rx="2" fill="#f43f5e" fill-opacity="0.35" stroke="#f43f5e" stroke-width="1.4"/>
+
+  <!-- #2 Compartiment Escouade (6-8 passagers, couchettes, kit med) -->
+  <rect x="318" y="266" width="136" height="168" rx="6" fill="#10213b" stroke="#38bdf8" stroke-width="1.5"/>
+  <!-- Sièges haut et bas -->
+  <rect x="330" y="276" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="358" y="276" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="386" y="276" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="414" y="276" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="330" y="408" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="358" y="408" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="386" y="408" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <rect x="414" y="408" width="22" height="16" rx="3" fill="#163254" stroke="#0e7490"/>
+  <text x="386" y="346" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#f1f5f9">ESCOUADE</text>
+  <text x="386" y="362" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#94a3b8">6–8 PLACES · KIT MED</text>
+
+  <!-- #3 Armurerie & Racks EVA (bâbord haut) -->
+  <rect x="462" y="242" width="84" height="58" rx="4" fill="#132847" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="504" y="268" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#38bdf8">RACKS EVA</text>
+  <text x="504" y="282" text-anchor="middle" font-family="monospace" font-size="8" fill="#94a3b8">6 SCAPHANDRES</text>
+
+  <!-- #4 Sas d'Abordage & Pince Magnétique (tribord bas / ventral) -->
+  <rect x="462" y="400" width="84" height="58" rx="4" fill="#291220" stroke="#f43f5e" stroke-width="1.6"/>
+  <circle cx="504" cy="429" r="14" fill="none" stroke="#f43f5e" stroke-width="1.3" stroke-dasharray="3,2"/>
+  <text x="504" y="418" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#f43f5e">SAS EVA</text>
+  <text x="504" y="447" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#fda4af">PINCE MAG.</text>
+
+  <!-- #5 Micro-Soute Tactique (4 t) & Rampe Arrière -->
+  <rect x="462" y="308" width="136" height="84" rx="5" fill="#10213b" stroke="#38bdf8" stroke-width="1.5"/>
+  <rect x="478" y="320" width="38" height="22" rx="2" fill="#163254" stroke="#0e7490"/>
+  <rect x="522" y="320" width="38" height="22" rx="2" fill="#163254" stroke="#0e7490"/>
+  <rect x="478" y="358" width="38" height="22" rx="2" fill="#163254" stroke="#0e7490"/>
+  <text x="530" y="373" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#f1f5f9">SOUTE 4 t</text>
+  <!-- Rampe arrière -->
+  <rect x="688" y="316" width="26" height="68" fill="#f43f5e" fill-opacity="0.25" stroke="#f43f5e" stroke-width="1.5"/>
+  <text x="701" y="350" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#f43f5e" transform="rotate(-90 701 350)">RAMPE 2 PA</text>
+
+  <!-- #6 Réacteur subluminique, bouclier & tourelle ventrale -->
+  <rect x="606" y="254" width="76" height="192" rx="5" fill="url(#thrusterGlow)" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="622" y="266" width="44" height="26" rx="3" fill="#2c1b08" stroke="#f59e0b"/>
+  <text x="644" y="283" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#f59e0b">BOUCLIER</text>
+  <rect x="622" y="408" width="44" height="26" rx="3" fill="#2c1b08" stroke="#f59e0b"/>
+  <text x="644" y="425" text-anchor="middle" font-family="monospace" font-size="8" font-weight="700" fill="#f59e0b">DISSIP.</text>
+  <circle cx="644" cy="350" r="18" fill="#2c1b08" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="644" y="348" text-anchor="middle" font-family="monospace" font-size="7.5" font-weight="700" fill="#f59e0b">TOURELLE</text>
+  <text x="644" y="358" text-anchor="middle" font-family="monospace" font-size="7" fill="#fcd34d">BI-LASER</text>
+
+  <!-- Tuyères subluminiques bâbord/tribord (SANS WARP) -->
+  <rect x="678" y="216" width="24" height="20" rx="2" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="678" y="464" width="24" height="20" rx="2" fill="#f59e0b" fill-opacity="0.45" stroke="#f59e0b" stroke-width="1.2"/>
+
+  <!-- Marqueurs numérotés -->
+  <g transform="translate(210,350)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#10b981" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#10b981">1</text>
+  </g>
+  <g transform="translate(386,315)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">2</text>
+  </g>
+  <g transform="translate(504,242)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">3</text>
+  </g>
+  <g transform="translate(504,458)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#f43f5e" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#f43f5e">4</text>
+  </g>
+  <g transform="translate(572,350)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#38bdf8">5</text>
+  </g>
+  <g transform="translate(644,306)">
+    <circle cx="0" cy="0" r="11" fill="#070d19" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="0" y="4" text-anchor="middle" font-family="monospace" font-size="11" font-weight="800" fill="#f59e0b">6</text>
+  </g>
+
+  <!-- Panneau Légende -->
+  <rect x="864" y="84" width="308" height="534" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="882" y="112" font-family="monospace" font-size="12" font-weight="700" fill="#38bdf8" letter-spacing="1">LÉGENDE TACTIQUE</text>
+  <line x1="882" y1="124" x2="1152" y2="124" stroke="#1d3557" stroke-width="1"/>
+
+  <g transform="translate(882, 148)">
+    <circle cx="12" cy="11" r="11" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#10b981">1</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Cockpit Biplace &amp; Blackout</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Pilote + copilote/artilleur · furtivité 200 PV</text>
+  </g>
+  <g transform="translate(882, 196)">
+    <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">2</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Compartiment Escouade</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">6–8 passagers, 2 couchettes, autonomie 7 j</text>
+  </g>
+  <g transform="translate(882, 244)">
+    <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">3</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Armurerie &amp; Racks EVA</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">6 scaphandres Zéro-G, grappins &amp; propulseurs</text>
+  </g>
+  <g transform="translate(882, 292)">
+    <circle cx="12" cy="11" r="11" fill="#f43f5e" fill-opacity="0.18" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#f43f5e">4</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Sas &amp; Pince Magnétique</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Arrimage abordage (Haman, Aethel-9) · 200 PV</text>
+  </g>
+  <g transform="translate(882, 340)">
+    <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">5</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Micro-Soute &amp; Rampe</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Charge utile 4 t (P1–P4) · accès 2 PA</text>
+  </g>
+  <g transform="translate(882, 388)">
+    <circle cx="12" cy="11" r="11" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#f59e0b">6</text>
+    <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Propulseurs, Bouclier &amp; Tir</text>
+    <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Moteurs 500 · Bouclier 300 · Tourelle 250 PV</text>
+  </g>
+
+  <!-- Note limite canonique -->
+  <rect x="882" y="452" width="272" height="68" rx="6" fill="#0f172a" stroke="#f59e0b" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="894" y="472" font-family="monospace" font-size="10" font-weight="700" fill="#f59e0b">LIMITES CANONIQUES</text>
+  <text x="894" y="489" font-family="sans-serif" font-size="10" fill="#cbd5e1">• Aucun moteur Warp FTL embarqué</text>
+  <text x="894" y="505" font-family="sans-serif" font-size="10" fill="#cbd5e1">• Trop léger pour Z1 ou Z5–Z7 sans Le Nadir</text>
+
+  <!-- Clé couleurs en bas de légende -->
+  <line x1="882" y1="538" x2="1152" y2="538" stroke="#1d3557" stroke-width="1"/>
+  <g transform="translate(882, 550)" font-family="sans-serif" font-size="10.5" fill="#94a3b8">
+    <rect x="0" y="0" width="12" height="10" rx="2" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="18" y="9">Cloison / Structure</text>
+    <rect x="138" y="0" width="12" height="10" rx="2" fill="#f43f5e" fill-opacity="0.4" stroke="#f43f5e" stroke-width="1"/>
+    <text x="156" y="9">Sas / Rampe</text>
+    <rect x="0" y="20" width="12" height="10" rx="2" fill="#f59e0b" fill-opacity="0.3" stroke="#f59e0b" stroke-width="1"/>
+    <text x="18" y="29">Propulsion / Arme</text>
+    <rect x="138" y="20" width="12" height="10" rx="2" fill="#10b981" fill-opacity="0.3" stroke="#10b981" stroke-width="1"/>
+    <text x="156" y="29">Furtivité / Cockpit</text>
+    <text x="0" y="52" font-family="monospace" font-size="10" fill="#38bdf8">ÉCHELLE : 1 CASE = 1,5 m (40 px)</text>
+  </g>
+
+  <!-- Barre pied de page -->
+  <rect x="28" y="628" width="1144" height="34" rx="6" fill="#0b1426" stroke="#1d3557" stroke-width="1"/>
+  <text x="48" y="649" font-family="monospace" font-size="11" fill="#38bdf8">◀ PROUE (AVANT)</text>
+  <text x="440" y="649" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#94a3b8">LE VESPER (ex-INS-T4) · 21 m × 12 m · AUTONOMIE 7 J · SANS WARP</text>
+  <text x="828" y="649" text-anchor="end" font-family="monospace" font-size="11" fill="#38bdf8">POUPE (ARRIÈRE) ▶</text>
+  <text x="1154" y="649" text-anchor="end" font-family="monospace" font-size="10.5" fill="#f59e0b">COQUE 900 · MOT 500 · BOUC 300 · ARM 250 PV</text>
+</svg>

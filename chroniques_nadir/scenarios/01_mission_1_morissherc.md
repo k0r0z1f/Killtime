@@ -38,7 +38,7 @@ Utiliser l'ouverture de [`00_introduction_recrutes.md`](00_introduction_recrutes
 - **Équipement de prêt (si un PJ manque de matériel) :** **Max** ou **Gunther** peut prêter 1 grenade flash (`grenade-etourdissante-flash`), 1 seringue de soins (`seringue-de-soins-5-degats`) et un communicateur chiffré.
 
 ### Scène 1.2 — Visite du Vaisseau avec Max & Découverte de Darena (`Pont 1` ➔ `Pont 4`)
-Avant d'embarquer dans la navette (`Pont 4 #3`), **Max** fait visiter les quatre ponts du *Nadir* aux recrues. **Tous les PNJ sont rencontrés à leur poste pendant ce tour, à l'exception du Capitaine**, qui reste retiré derrière la porte close de ses quartiers (`Pont 2 #2`) :
+Avant d'embarquer dans ***Le Vesper*** (`Pont 4 #3`, corvette-navette furtive d'assaut de `21 m`), **Max** fait visiter les quatre ponts du *Nadir* aux recrues. **Tous les PNJ sont rencontrés à leur poste pendant ce tour, à l'exception du Capitaine**, qui reste retiré derrière la porte close de ses quartiers (`Pont 2 #2`) :
 - **Pont 1 #1 (Passerelle furtive) :** Courte rencontre avec **Babushka** aux commandes, occupée à vérifier les trajectoires et la signature furtive du navire.
 - **Pont 2 #4 / #6 (Cabines & Armurerie) :** Max montre la porte close du Capitaine (`#2`, interdiction d'entrer sans convocation), puis **Sara** attribue les quartiers des recrues et valide leur dotation à l'armurerie.
 - **Pont 3 #4 (Infirmerie) :** **Gunther** accueille le groupe dans son laboratoire pour un scan médical express et prépare d'éventuelles seringues de secours.
@@ -49,7 +49,7 @@ Avant d'embarquer dans la navette (`Pont 4 #3`), **Max** fait visiter les quatre
 
 ## 3. Acte II — Reconnaissance & Approche chez Morissherc (50 min)
 
-La navette (pilotée par **Babushka**) dépose discrètement les PJ à deux pâtés de maisons du prêteur sur gages. Depuis le coin sud-ouest (**Zone #1**), les joueurs observent le dispositif :
+***Le Vesper*** (piloté par **Babushka** en vol silencieux) dépose discrètement les PJ à deux pâtés de maisons du prêteur sur gages. Depuis le coin sud-ouest (**Zone #1**), les joueurs observent le dispositif :
 - **Zone #1 (Rue principale & façade) :** Un glisseur garé (`couvert lourd +2`) et des caisses de livraison devant la vitrine blindée. **Goon 2** (`G2`) monte la garde dehors près des caisses, fusil/revolver à portée.
 - **Zone #2 (Ruelle de service ouest) :** Étroite, éclairée par un néon clignotant, encombrée d'une benne métallique (`couvert lourd +2`) et de piles de caisses (`couvert léger +1`). **Goon 1** (`G1`) fume près de la benne ; une **porte de service blindée** mène directement à l'**Arrière-boutique (`Zone #4`)**.
 - **Zone #3 (Salle de vente & comptoir) :** Vitrines de receleur (`couvert léger`), grand **comptoir blindé** (`couvert lourd +2`) derrière lequel se tient **Dan Morissherc** (`DA`). Son colosse **Herc** (`HE`) bloque l'arche menant à la salle arrière.
@@ -92,7 +92,7 @@ La navette (pilotée par **Babushka**) dépose discrètement les PJ à deux pât
    - **Tactique :** Harcèlent les flancs depuis les caisses (`#1` et `#2`).
 
 ### Compte à Rebours d'Alarme & Reddition Non-Létale
-- **Alarme Silencieuse (`Zone #5`) :** Si Moriss (ou Dan) déclenche le boîtier au **Tour 1** (ou ultérieurement) et que personne ne le désactive au terminal (`Ingénierie / Subterfuge Standard 6`), des **sirènes de la milice frontalière** approchent au Tour 3 et **2 Gardes locaux** *(utiliser le profil `goon_morissherc.json` armé)* arrivent en **Zone #1** à la fin du **Tour 4**. L'extraction vers la navette devient alors une course sous pression !
+- **Alarme Silencieuse (`Zone #5`) :** Si Moriss (ou Dan) déclenche le boîtier au **Tour 1** (ou ultérieurement) et que personne ne le désactive au terminal (`Ingénierie / Subterfuge Standard 6`), des **sirènes de la milice frontalière** approchent au Tour 3 et **2 Gardes locaux** *(utiliser le profil `goon_morissherc.json` armé)* arrivent en **Zone #1** à la fin du **Tour 4**. L'extraction vers ***Le Vesper*** devient alors une course sous pression !
 - **Reddition de Dan (Condition de Fin Rapide) :** Dès que **Herc** subit une blessure grave (`À Terre` / `Inconscient`) OU si Dan perd `>= 5` dégâts en un tour sans couvert et se retrouve isolé, **Dan lâche son pistolet**, crie grâce et donne volontiers le **code du coffre (`Zone #4`)** en échange de sa vie *(opportunité de test d'Intimidation ou de négociation express, idéal pour clore le combat sans rallonger le nettoyage de fin)*.
 
 ---

@@ -91,7 +91,7 @@ Pendant les **5 tours** nécessaires pour verrouiller la fréquence du Trou de V
 
 ### Épilogue Triomphal de la Route C
 - ***Le Nadir* émerge intact au point exact choisi par le Capitaine** (ex. loin des patrouilles de **Ferron** ou près de la cache de la **Ceinture de Janus**).
-- **Pouvoir Unique de Campagne (Acte III) :** Grâce à la **Balise de Fréquence du Portail**, *Le Nadir* est le **seul vaisseau de la galaxie capable de rouvrir le trou de ver dans les deux sens** : l'Avaleur de Mondes devient leur **sanctuaire secret imprenable** face aux escadres de destroyers impériaux ! *(Et Darena sait désormais qu'elle pourra aussi compter sur le Capitaine et l'équipage pour tenir sa promesse.)*
+- **Pouvoir Unique de Campagne (Acte III & Option Sanctuaire Acte IV) :** Grâce à la **Balise de Fréquence du Portail**, *Le Nadir* est le **seul vaisseau de la galaxie capable de rouvrir le trou de ver dans les deux sens** : l'Avaleur de Mondes devient leur **sanctuaire secret imprenable** face aux escadres de **Ferron** et du **Général-Commodore Kaelen Vance** — et pourra même servir de **refuge introuvable aux Dryades libérées de Serralis** en Acte IV ([`acte_4_but_ultime.md`](acte_4_but_ultime.md)). *(Quelle que soit la route empruntée, le retour en Ceinture de Janus déclenche l'Acte III avec les retrouvailles de **John** du *Starlight Voyager* et la piste de **Serralis** — [`acte_3_janus_serralis.md`](acte_3_janus_serralis.md).)*
 
 ---
 

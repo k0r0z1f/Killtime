@@ -8,15 +8,16 @@
 ## 1. Contexte canon du Codex
 
 - **Le vaisseau (*Le Nadir*, ex-*INS Tacitus*) :** Croiseur furtif Warp (`Coque Ess 8 000 pts`, `Moteurs Ess 4 000 pts`, `Nacelles & Lasers Sup 2 000 pts`), construit sur le monde-forge impérial de **Ferron** (système *Aurion-Forge*) sous le matricule ***INS Tacitus*** et **volé à la livraison** par le **Capitaine balafré**, qui l'a rebaptisé ***Le Nadir***.
-- **La menace impériale :** Humiliée par ce vol, la garnison de **Ferron** et le verrou militaire de **Tiber-Bastion** traquent *Le Nadir* avec leurs escadres de destroyers.
-- **Ravitaillement clandestin :** Le Capitaine maintient une cache secrète de cristaux de propulsion Warp dans la **Ceinture d'Astéroïdes Tactique de Janus** (entre Vardis et Nefris).
+- **Le vaisseau auxiliaire (*Le Vesper*, ex-*INS-T4*) :** Corvette-navette furtive d'assaut (`21 m × 12 m`, `Coque Ess 900 PV`, `Moteurs Ess 500 PV`, `Bouclier Sup 300 PV`, `Tourelle laser bi-tube Sup 250 PV`, `Furtivité/Senseurs Sup 200 PV`, `Pince & Sas EVA Sup 200 PV`) embarquée dans la baie arrière du **Pont 4 (#3)**. Transporte `1–2` pilotes + `6–8` passagers, `4 t` de soute et `6` scaphandres EVA (`7 j` d'autonomie, mode *Blackout* `20–30 min`), **sans moteur Warp** et trop légère pour survivre seule à la Zone 1 ou aux Zones 5–7.
+- **La menace impériale :** Humiliée par ce vol, la garnison de **Ferron** et le verrou militaire de **Tiber-Bastion / Tiber-Gard** — commandé par le **Général-Commodore Kaelen Vance** sous les ordres du riche oligarche **Sénateur Malen Voryn** — traquent *Le Nadir* avec leurs escadres de destroyers.
+- **Ravitaillement clandestin & Passé avec John :** Le Capitaine maintient une cache secrète de cristaux de propulsion Warp dans la **Ceinture d'Astéroïdes Tactique de Janus** (entre Vardis et Nefris). Dans sa jeunesse, il a navigué **sur le même équipage que John** (aujourd'hui capitaine du *Starlight Voyager*).
 - **L'équipage PNJ à bord :**
-  - **Le Capitaine** (visage balafré, capuchonné) — autorité absolue.
+  - **Le Capitaine** (visage balafré, capuchonné) — autorité absolue ; a sauvé **Darena** de l'esclavagisme impérial **bien avant** de voler l'*INS Tacitus* et connaît **John** depuis sa jeunesse.
   - **Sara** (cheveux rouges/pourpres, habits exotiques) — bras droit, combattante féroce ; **c'est elle qui recrute les héros des joueurs**.
   - **Max** — chef mécanicien ; maîtrise tout le vaisseau **sauf le convertisseur du *warp drive*** *(Pont 3 #2 — amorce mécanique centrale de l'Acte I)*.
   - **Gunther** — chirurgien/médecin cynique en sarrau et grosses lunettes fumées *(Pont 3 #4)*.
-  - **Babushka** — pilote militaire habituée aux gravités variables *(Pont 1 #1)*.
-  - **Darena** — **Dryade** non humaine cachée dans la **Serre Hydroponique** *(Pont 4 #1)*. Absente du briefing initial ; pratique la magie (*Nature* et *Magie de l'Air*) dans les jardins du vaisseau. Sauvée il y a longtemps par le Capitaine, elle vit plusieurs centaines voire des milliers d'années et lui fait confiance pour tenir durant sa vie humaine sa promesse de l'aider à retrouver ses proches quand elle voudra retourner auprès des siens.
+  - **Babushka** — pilote militaire habituée aux gravités variables *(Pont 1 #1)*, désertrice de Tiber-Bastion.
+  - **Darena** — **Dryade** non humaine cachée dans la **Serre Hydroponique** *(Pont 4 #1)*. Originaire de **Serralis** (système **Serral**, secteur secret et difficile d'accès de la Zone de Capricius : monde non technologique riche en eau, forêts et végétation où la 5e Force jaillit nativement, assujetti en secret par l'Empire qui chasse les Dryades comme esclaves exotiques). Absente du briefing initial ; pratique la magie (*Nature* et *Magie de l'Air*) dans les jardins du vaisseau. Libérée de son esclavagisme par le Capitaine bien avant le vol du *Tacitus*, elle vit plusieurs centaines voire des milliers d'années et lui fait confiance pour tenir durant sa vie humaine sa promesse de l'aider à retrouver ses proches.
 
 ---
 
@@ -33,7 +34,7 @@
 - **Objectif playtest :** Épreuve d'intégration au sol pour les nouvelles recrues (récupérer une pièce / un paiement / du matériel) permettant de tester combat tactique PA, couvert, jets de dés et fiches v0.9.0. **Pas encore d'Avaleur de Mondes à ce stade.**
 
 ### Mission 2 — *Le Cargo Haman* & *La Déchirure de l'Avaleur*
-- **Scène 1 (Abordage) :** *Le Nadir* et sa navette d'assaut (*Pont 4 #3*) interceptent le **Cargo Haman** *(plan original à produire — `CAM-016`)* face aux **Gardes Haman** et leurs chefs **Westbrooke**, **Jack Blyss** et **Niki**.
+- **Scène 1 (Abordage) :** *Le Nadir* et son vaisseau auxiliaire furtif ***Le Vesper*** (*Pont 4 #3*, pince d'abordage magnétique) interceptent le **Cargo Haman** *(plan original à produire — `CAM-016`)* face aux **Gardes Haman** et leurs chefs **Westbrooke**, **Jack Blyss** et **Niki**.
 - **Scène 2 (Poursuite & Saut Warp raté) :** Des **patrouilles locales** (et les renforts/destroyers impériaux à leurs trousses) convergent sur la zone. Acculé, le Capitaine ordonne à Babushka et Max un **saut Warp d'urgence**.
 - **Scène 3 (L'émergence de l'Avaleur de Mondes) :** Le **convertisseur du *warp drive*** fait des siennes en plein transit ! *Le Nadir* sort du Warp **loin de sa destination prévue**, exactement **au moment où un Avaleur de Mondes sort de sa dimension supérieure pour surgir dans la nôtre**.
 
@@ -52,7 +53,17 @@
 - **Les 3 voies d'évasion (`M9`) :**
   - **Route A — La Gueule (`Zone 1`) :** aller simple brutal au moment de l'ouverture des mâchoires (`M6` + propulseurs/boucliers) ; retour impossible.
   - **Route B — Évent Intestinal 5e Force (`Zone 6`) :** aller simple aléatoire via les entrailles acides et radiations (`M7` + blindage anti-acide/5e Force) ; retour impossible.
-  - **Route C — Le Portail / Trou de Ver du Cœur (`Zone 7` — Sortie Ultime & Réversible) :** exige `M6` + `M7` + au moins **1 intel bonus** (`S3` *Capteurs de Tikk* ou `S5` *Cartographe Fou*) + **convertisseur Warp réparé & calibré**. Ouvre un trou de ver vers la destination choisie en enregistrant sa fréquence : *Le Nadir* reste le seul vaisseau capable d'y **revenir** en Acte III pour en faire sa base secrète face à Ferron.
+  - **Route C — Le Portail / Trou de Ver du Cœur (`Zone 7` — Sortie Ultime & Réversible) :** exige `M6` + `M7` + au moins **1 intel bonus** (`S3` *Capteurs de Tikk* ou `S5` *Cartographe Fou*) + **convertisseur Warp réparé & calibré**. Ouvre un trou de ver vers la destination choisie en enregistrant sa fréquence : *Le Nadir* reste le seul vaisseau capable d'y **revenir** en Acte III pour en faire sa base secrète face à Ferron (et un **Sanctuaire optionnel** en Acte IV).
+
+### Acte III — *Ceinture de Janus, John & Piste de Serralis* ([`acte_3_janus_serralis.md`](acte_3_janus_serralis.md) — Brouillon)
+- **Retrouvailles dans la Ceinture de Janus & Piste de Serralis :** Revenu à sa cache entre Vardis et Nefris, *Le Nadir* retrouve **John** (*Starlight Voyager*), vieil ami de jeunesse du Capitaine (même équipage autrefois). John piste les convois fantômes du **Sénateur Malen Voryn** (oligarque de Vardis / système proche qui verrouille le secteur et finance les rafles sur **Serralis**), permettant de remonter la filière jusqu'aux proches de **Darena**.
+- **Quêtes brouillon (`M10–M13` + `S11–S15`) :** *Les Fantômes de la Ceinture de Janus* (`M10`), *Le Convoi Fantôme de Voryn* (`M11`), *Les Brumes de Serralis* (`M12`), *La Piste de Tiber-Gard* (`M13`), plus `5` Side Quests (`S11–S15`, dont *Le Jardin dans le Noir* pour préparer le futur Sanctuaire en Route C).
+
+### Acte IV — *Un Seul Coup, Deux Buts* ([`acte_4_but_ultime.md`](acte_4_but_ultime.md) — But Ultime, Brouillon)
+- **Le coup double final :** Assaut et braquage coordonnés contre le verrou **Tiber-Bastion / Tiber-Gard** du **Général-Commodore Kaelen Vance** (bras armé de Voryn et chasseur du *Nadir*) et les cages du **Sénateur Malen Voryn** : libérer les proches de Darena (promesse tenue), effacer la traque de Ferron et faire sauter le blocus du couloir Warp.
+- **Quêtes brouillon (`M14–M16` + `S16–S19`) :** *La Brèche de Tiber-Gard* (`M14`), *Les Cages de Voryn* (`M15`), *Un Seul Coup, Deux Buts* (`M16`), plus `4` Side Quests (`S16–S19`, dont *La Fenêtre de John*).
+- **Option Sanctuaire (`Route C`) :** Si les PJ ont débloqué le Portail réversible de Zone 7 en Acte II, ils peuvent exfiltrer les Dryades libérées à l'intérieur de l'**Avaleur de Mondes**, refuge introuvable pour l'Empire *(sinon, exfiltration tendue par les routes clandestines de John vers les profondeurs de Serralis)*.
+- **Pont très subtil vers *Killtime* :** La chute du verrou de Tiber-Gard et de Voryn ouvre exactement la fenêtre aveugle dont **John** avait besoin pour faire passer le *Starlight Voyager* sur **Vardis** (*Killtime* 1775 HSC) — salutation complice de vieux frères d'armes sans jamais exposer Lucas, Mina ou Capricius aux joueurs.
 
 ---
 

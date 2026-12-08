@@ -9,7 +9,7 @@
 
 ## 0. Pitch & Enjeux (Notes du MJ)
 
-Grâce à la **Pièce 2**, la navette du *Nadir* (`Pont 4 #3`) — et même le croiseur sur de courts sauts — peut enfin s'arracher à la gravité des parois pour grimper vers l'axe central du ver : le **Zéro-G** où file en ligne droite le mythique **Train de Débris**.
+Grâce à la **Pièce 2**, ***Le Vesper*** (`Pont 4 #3`, raccordé aux systèmes du croiseur) — et même *Le Nadir* sur de courts sauts — peut enfin s'arracher à la gravité des parois pour grimper furtivement vers l'axe central du ver : le **Zéro-G** où file en ligne droite le mythique **Train de Débris**.
 
 Là-haut dérive la carcasse d'un vieux vaisseau scientifique, le ***Vaisseau-Sonde Aethel-9***, qui aurait enregistré les cycles exacts d'ouverture et de broyage de la **Gueule (`Zone 1`)** avant d'être broyé à demi. Problème : une équipe lourde des **Grappins Rouges** menée par **Raza la Griffe** vient d'amarrer son remorqueur à l'épave pour la découper au plasma — et un bloc rocheux massif de la taille d'un paquebot fonce sur une trajectoire de collision avec l'*Aethel-9*.
 
@@ -36,7 +36,7 @@ Là-haut dérive la carcasse d'un vieux vaisseau scientifique, le ***Vaisseau-So
 
 ## 3. Acte II — Défi `§10` : Approche Blackout & Arrimage (`60 min`)
 
-**Babushka** pilote la navette feux éteints jusqu'à `200 m` de l'épave avant que les PJ ne finissent l'approche en scaphandre EVA le long des blocs flottants.
+**Babushka** pilote ***Le Vesper*** en mode **Silence Noir (*Blackout*)** jusqu'à `200 m` de l'épave (pince magnétique prête en réserve) avant que les PJ ne finissent l'approche en scaphandre EVA le long des blocs flottants.
 
 ### Défi Hors-Combat (`4 étapes`)
 Calcul `Livre II §10` : `(4 × 2) − rattrapages = cases de progression` (minimum `2` cases si validé).
@@ -57,7 +57,7 @@ Calcul `Livre II §10` : `(4 × 2) − rattrapages = cases de progression` (mini
 - **Compte à Rebours Collision (`5 tours` — `4` si Step 3 raté) :**
   - **Tour 2 :** L'épave pivote violemment sous les chocs extérieurs (`Acrobatie Facile 4` ou à la dérive d'`1 case`).
   - **Tour 4 :** Le remorqueur des Grappins Rouges largue ses amarres en panique pour fuir l'impact imminent — **Raza** tente de voler la boîte noire et de fuir vers son sas.
-  - **Fin du Tour 5 :** Un fragment planétaire massif percute l'*Aethel-9* et le pulvérise (`3d10` dégâts à quiconque est encore à bord !). Extraction obligatoire par la brèche ou la navette de **Babushka**.
+  - **Fin du Tour 5 :** Un fragment planétaire massif percute l'*Aethel-9* et le pulvérise (`3d10` dégâts à quiconque est encore à bord !). Extraction obligatoire par la brèche ou le sas du ***Vesper*** piloté par **Babushka** *(appui possible de sa tourelle laser ventrale bi-tube `250 PV` pour dégager les débris)*.
 - **Étalonnage :**
   - **Table à 3 PJ :** **Raza la Griffe** + `2` **Découpeurs Grappins Rouges**.
   - **Table à 4 PJ :** **Raza la Griffe** + `3` **Découpeurs Grappins Rouges**.

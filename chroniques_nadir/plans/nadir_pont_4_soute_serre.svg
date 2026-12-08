@@ -35,7 +35,7 @@
   <!-- En-tête -->
   <rect x="28" y="18" width="1144" height="54" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
   <text x="48" y="42" font-family="monospace" font-size="16" font-weight="800" fill="#38bdf8" letter-spacing="1.5">LE NADIR — PONT 4 : SOUTE &amp; SERRE HYDROPONIQUE</text>
-  <text x="48" y="60" font-family="monospace" font-size="11" fill="#94a3b8" letter-spacing="0.8">SERRE DE DARENA (PROUE) · GRANDE SOUTE · BAIE NAVETTE</text>
+  <text x="48" y="60" font-family="monospace" font-size="11" fill="#94a3b8" letter-spacing="0.8">SERRE DE DARENA (PROUE) · GRANDE SOUTE · BAIE DU VESPER</text>
   <rect x="860" y="28" width="294" height="32" rx="6" fill="#10b981" fill-opacity="0.14" stroke="#10b981" stroke-width="1.2"/>
   <text x="1007" y="49" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#10b981">PONT 4 / 4 — SOUTE &amp; SERRE</text>
 
@@ -68,7 +68,7 @@
   <rect x="505" y="472" width="60" height="24" rx="2" fill="#1c1917" stroke="#f59e0b" stroke-dasharray="3,2"/>
   <rect x="580" y="242" width="165" height="216" rx="6" fill="#132847" stroke="#38bdf8" stroke-width="1.6"/>
   <polygon points="605,350 660,305 715,315 715,385 660,395" fill="#10294a" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="665" y="354" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#38bdf8">NAVETTE D'ASSAUT</text>
+  <text x="665" y="354" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#38bdf8">LE VESPER (21 m)</text>
   <rect x="745" y="305" width="26" height="90" fill="#f43f5e" fill-opacity="0.25" stroke="#f43f5e" stroke-width="1.5"/>
   <text x="758" y="354" text-anchor="middle" font-family="monospace" font-size="8" fill="#f43f5e" transform="rotate(-90 758 354)">RAMPE ARRIÈRE</text>
   <g transform="translate(342,337)">
@@ -125,8 +125,8 @@
         <g transform="translate(882, 244)">
           <circle cx="12" cy="11" r="11" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.5"/>
           <text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#38bdf8">3</text>
-          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Baie Navette &amp; Rampe</text>
-          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Hangar de la navette d'assaut &amp; débarquement</text>
+          <text x="32" y="12" font-family="sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Baie du Vesper &amp; Rampe</text>
+          <text x="32" y="28" font-family="sans-serif" font-size="10.5" fill="#94a3b8">Hangar du vaisseau auxiliaire furtif (21 m × 12 m)</text>
         </g>
         <g transform="translate(882, 292)">
           <circle cx="12" cy="11" r="11" fill="#f43f5e" fill-opacity="0.18" stroke="#f43f5e" stroke-width="1.5"/>

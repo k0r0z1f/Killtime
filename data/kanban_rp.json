@@ -5267,7 +5267,7 @@
         },
         {
           "id": "CAM-008",
-          "title": "Concevoir le vaisseau Le Nadir (4 ponts écrits + 5 plans SVG originaux)",
+          "title": "Concevoir le vaisseau Le Nadir (4 ponts écrits + 5 plans SVG originaux) + Le Vesper",
           "epic": "03 — Objets, Équipement & Vaisseau",
           "status": "done",
           "priority": "high",
@@ -5278,8 +5278,8 @@
           "pos": null,
           "scale": null,
           "suggestedAsset": "chroniques_nadir/plans/",
-          "updated": "2026-12-05",
-          "details": "DONE 2026-12-05 — Silhouette originale de croiseur furtif Warp impérial (ex-INS Tacitus, 115 m x 54 m) : 5 plans SVG blueprint originaux (vue d'ensemble + Ponts 1 à 4 dont Serre Hydroponique de Darena à la proue et Convertisseur Warp en Pont 3) + documentation écrite intégrée au Livre Campagne."
+          "updated": "2026-12-08",
+          "details": "DONE 2026-12-05 (màj 2026-12-08) — Silhouette originale de croiseur furtif Warp impérial (ex-INS Tacitus, 115 m x 54 m) : 5 plans SVG blueprint originaux (vue d'ensemble + Ponts 1 à 4 dont Serre Hydroponique de Darena à la proue et Convertisseur Warp en Pont 3) + vaisseau auxiliaire furtif embarqué Le Vesper (ex-INS-T4, 21 m x 12 m, sans Warp, Pont 4 #3) avec 8e plan SVG original (vesper_corvette_auxiliaire.svg) et fiche SysRP v0.9.0 §22 intégrée au Livre Campagne."
         },
         {
           "id": "CAM-009",
@@ -5472,6 +5472,54 @@
           "suggestedAsset": "chroniques_nadir/scenarios/03_mission_3_lendemain_crash.md",
           "updated": "2026-12-06",
           "details": "DONE 2026-12-06 — Rédaction complète des 7 Main Quests (03_mission_3_lendemain_crash.md à 09_mission_9_point_non_retour.md) et des 2 Playbooks Side Quests (side_quests_s1_s5_strategiques.md & side_quests_s6_s10_exploration_equipage.md) avec défis §10, scènes tactiques 3-4 PJ, blocs adversaires SysRP v0.9.0 et 3 jauges MJ ; intégration des conducteurs dépliables et liens dans le Livre Campagne et WHATS_NEW_CAMPAGNE.md (v0.1.2)."
+        },
+        {
+          "id": "CAM-021",
+          "title": "Définir Serralis (système Serral) & le But Ultime Actes III–IV (John, Voryn, Vance, Sanctuaire)",
+          "epic": "04 — Scénarios & Narration",
+          "status": "done",
+          "priority": "high",
+          "order": 20,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis.md",
+          "updated": "2026-12-08",
+          "details": "DONE 2026-12-08 — Ajout du système classifié Serral / Serralis (monde d'eau et forêts non technologique à 5e Force native en Zone 02 Capricius, chasse aux Dryades comme esclaves exotiques) dans atlas_mondes.json & atlas_mondes.html ; séparation Acte III (acte_3_janus_serralis.md : tableaux brouillon M10–M13 & S11–S15) et Acte IV (acte_4_but_ultime.md : tableaux brouillon M14–M16 & S16–S19, tandem Malen Voryn & Kaelen Vance, Un seul coup deux buts, option Sanctuaire Route C, pont subtil Killtime) ; mise à jour darena.json, capitaine.json, Sections IX & X du Livre Campagne (campagne_nadir.html#camp-acte-3 / #camp-but-ultime), scénarios et WHATS_NEW_CAMPAGNE.md (v0.1.4)."
+        },
+        {
+          "id": "CAM-022",
+          "title": "Rédiger les scénarios complets Acte III (M10–M13 & S11–S15 — Janus, John & Serralis)",
+          "epic": "04 — Scénarios & Narration",
+          "status": "todo",
+          "priority": "medium",
+          "order": 21,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis.md",
+          "updated": "2026-12-08",
+          "details": "Développer le brouillon Acte III en conducteurs complets SysRP v0.9.0 (défis §10, scènes tactiques 3–4 PJ, blocs adversaires et plans associés) : M10 Les Fantômes de la Ceinture de Janus, M11 Le Convoi Fantôme de Voryn, M12 Les Brumes de Serralis, M13 La Piste de Tiber-Gard, plus Side Quests S11–S15."
+        },
+        {
+          "id": "CAM-023",
+          "title": "Rédiger les scénarios complets Acte IV (M14–M16 & S16–S19 — Tiber-Gard, Voryn & But Ultime)",
+          "epic": "04 — Scénarios & Narration",
+          "status": "todo",
+          "priority": "medium",
+          "order": 22,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_4_but_ultime.md",
+          "updated": "2026-12-08",
+          "details": "Développer le brouillon Acte IV en conducteurs complets SysRP v0.9.0 (défis §10, scènes tactiques 3–4 PJ, fiches de Kaelen Vance et Malen Voryn, double issue Option Sanctuaire Z7 vs routes de John et épilogue discret Killtime) : M14 La Brèche de Tiber-Gard, M15 Les Cages de Voryn, M16 Un Seul Coup, Deux Buts, plus Side Quests S16–S19."
         }
       ]
     }

@@ -19,11 +19,13 @@ livre: chroniques_nadir
                             Warp furtif de pointe a été <strong>volé à la livraison</strong> par le Capitaine balafré
                             et rebaptisé <strong><em>Le Nadir</em></strong> — une humiliation majeure pour l'Empire.</li>
                         <li><strong>La traque impériale :</strong> Les escadres de destroyers basées à <strong>Ferron</strong>
-                            et au verrou militaire de <strong>Tiber-Bastion</strong> chassent activement le vaisseau et ses
-                            complices dans les systèmes périphériques.</li>
-                        <li><strong>Ravitaillement clandestin :</strong> Le Capitaine entretient une cache secrète de
+                            et au verrou militaire de <strong>Tiber-Bastion / Tiber-Gard</strong> — commandées par le
+                            <strong>Général-Commodore Kaelen Vance</strong> sous les ordres du riche oligarche <strong>Sénateur
+                            Malen Voryn</strong> — chassent activement le vaisseau et ses complices dans les systèmes périphériques.</li>
+                        <li><strong>Ravitaillement clandestin &amp; Passé avec John :</strong> Le Capitaine entretient une cache secrète de
                             cristaux de propulsion Warp dans la <strong>Ceinture d'Astéroïdes Tactique de Janus</strong>
-                            (entre Vardis et Nefris), où il flirte avec les réseaux insurgés.</li>
+                            (entre Vardis et Nefris), où il retrouvera plus tard son vieil équipier de jeunesse <strong>John</strong>
+                            (<em>Starlight Voyager</em>).</li>
                     </ul>
 
                     <h3>1.2 Progression des Actes &amp; Missions</h3>

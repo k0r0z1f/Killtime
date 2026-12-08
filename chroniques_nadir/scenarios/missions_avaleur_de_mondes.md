@@ -17,6 +17,7 @@ Pour s'échapper de l'Avaleur de Mondes, l'équipage doit faire progresser **deu
    - **Pièce 2 :** Matrice nytharite / régulateur auxiliaire *(pour stabiliser les boucliers et l'énergie de vol)*.
    - **Pièce 3 :** Composant terminal adapté à la voie d'évasion choisie *(surchargeur de poussée/bouclier pour la Gueule **ou** blindage anti-acide & stabilisateur 5e Force pour les zones profondes)*.
    - **Pièce 4 :** Réparation complète et calibrage du **convertisseur Warp** (`Pont 3 #2`) *(indispensable pour la sortie ultime par Portail / Trou de Ver)*.
+   - **Statut du *Vesper* (`Pont 4 #3`) :** Protégé dans sa baie durant l'impact, le vaisseau auxiliaire furtif survit intact mais sa rampe arrière est coincée et ses condensateurs subluminiques sont à sec en `M3`. Une fois la baie dégagée et l'alimentation rétablie (`P1–P2`), ***Le Vesper*** redevient le vecteur d'opération idéal en Zéro-G (`M6`) et zones profondes (`M7`, `S6–S7`) sans exposer *Le Nadir* — mais, dépourvu de moteur Warp et trop léger pour la Zone 1 ou les Zones 5–7, il ne peut pas évacuer l'équipage hors du ver.
 2. **Collecter l'Intel d'Évasion (le vrai verrou de l'arc) :**
    - En Zone 2, presque personne ne croit qu'une évasion soit possible. Les rares données fiables sont fragmentées entre factions hostiles, épaves du **Train de Débris** et zones profondes (`Zones 4–7`).
    - Le **noircissement complet (*blackout*)** autour du *Nadir* reste vital tout au long de l'arc : dès que les gangs ou les autorités de **Havre-Vérin** localisent un croiseur furtif impérial intact, ils tentent de le saisir ou de le désosser.
@@ -76,7 +77,7 @@ En complément des quatre pouvoirs établis dans [`lore_avaleur_de_mondes.md`](l
 - **M6 — [*La Boîte Noire du Train de Débris*](06_mission_6_boite_noire_train.md)** (`Main — Expédition Zéro-G, Zones 2–3`)
   - **Scénario complet :** [`06_mission_6_boite_noire_train.md`](06_mission_6_boite_noire_train.md)
   - **Durée / Seuils / XP :** `1 séance (3–4 h)` · Seuil `Difficile 8` · `~2 XP liés + 3 XP libres`
-  - **Objectifs :** S'élancer en navette ou grappin vers le **Train de Débris** central (Zéro-G, pluies de blocs) pour atteindre l'épave d'un ancien vaisseau éclaireur/scientifique avant que les **Grappins Rouges** ne la découpent.
+  - **Objectifs :** S'élancer à bord du ***Vesper*** (en mode *Blackout*) puis au grappin EVA vers le **Train de Débris** central (Zéro-G, pluies de blocs) pour atteindre l'épave d'un ancien vaisseau éclaireur/scientifique avant que les **Grappins Rouges** ne la découpent.
   - **Intel obtenue :** Modèle des **cycles de repas du Ver** — permet de prédire *quand* la **Gueule (`Zone 1`)** s'ouvre, mais révèle la violence des explosions planétaires : sortir par la bouche exige un timing à la seconde près et une poussée/défense maximale.
 
 - **M7 — [*Les Archives du Fond*](07_mission_7_archives_du_fond.md)** (`Main — Enquête / Survie, Havre-Vérin ➔ Zone 4 Jabot`)

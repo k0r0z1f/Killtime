@@ -5,7 +5,7 @@
   "name": "Darena",
   "age": "340",
   "sexe": "F",
-  "monde": "Serre Hydroponique du Nadir",
+  "monde": "Serralis (Serre du Nadir)",
   "race": "taurien",
   "gift": 0,
   "profile": "hero",
@@ -29,7 +29,7 @@
   "metier": "6",
   "evenement": "6",
   "pureHistoryRoll": false,
-  "ancrage": "Dryade cachée dans la Serre Hydroponique (Pont 4 #1). Sauvée par le Capitaine il y a longtemps ; il lui a promis de l'aider à retrouver ses proches quand elle voudra retourner auprès des siens. Elle vit plusieurs centaines voire des milliers d'années : tant qu'il tient promesse durant sa vie humaine à lui, elle sera satisfaite.",
+  "ancrage": "Dryade originaire de Serralis (système classifié Serral, Zone de Capricius : monde non technologique riche en eau, forêts et végétation où la 5e Force jaillit nativement de nombreuses espèces, assujetti en secret par l'Empire qui chasse ses semblables comme esclaves exotiques). Sauvée de l'esclavagisme impérial et libérée par le Capitaine bien avant le vol de l'INS Tacitus ; cachée dans la Serre Hydroponique (Pont 4 #1), elle vit plusieurs centaines voire des milliers d'années et attend qu'il tienne promesse durant sa vie humaine pour retrouver et libérer ses proches.",
   "skills": [
     "skSurvie-1",
     "skSurvie-2",

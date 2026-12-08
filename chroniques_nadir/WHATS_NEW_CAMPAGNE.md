@@ -1,7 +1,26 @@
-# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.2`)
+# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.4`)
 
-> **Date : `2026-12-06`** · **Système :** SysRP [`v0.9.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
-> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-020`)
+> **Date : `2026-12-08`** · **Système :** SysRP [`v0.9.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
+> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-021`)
+
+---
+
+## `v0.1.4` — 2026-12-08 : Nouveau Monde *Serralis* & But Ultime Actes III–IV (`CAM-021`)
+
+- **Nouveau système & monde canonique (`Serral / Serralis`) :** Ajout dans `data/atlas_mondes.json` et `atlas_mondes.html` du système classifié **Serral** (`Serral-Prime`, planète **Serralis**, espèce `Dryades de Serralis`) en marge secrète de la **Zone 02 (Capricius)** : monde non technologique riche en eau, forêts et végétation où la **5e Force** jaillit nativement, assujetti en secret par l'Empire (chasse aux Dryades pour l'esclavage exotique).
+- **Passé Capitaine / Darena / John :** Le **Capitaine balafré** a libéré **Darena** de son esclavagisme bien avant le vol de l'*INS Tacitus* sur Ferron, et a navigué dans sa jeunesse sur le même équipage que **John** (*Starlight Voyager*).
+- **Acte III & Acte IV séparés avec tableaux brouillon ([`acte_3_janus_serralis.md`](scenarios/acte_3_janus_serralis.md) & [`acte_4_but_ultime.md`](scenarios/acte_4_but_ultime.md)) :**
+  - **Acte III (Section IX `#camp-acte-3`) :** Tableaux brouillon `M10–M13` (*Fantômes de Janus*, *Convoi Fantôme de Voryn*, *Brumes de Serralis*, *Piste de Tiber-Gard*) et `S11–S15` (dont *Le Jardin dans le Noir* pour préparer le Sanctuaire).
+  - **Acte IV (Section X `#camp-but-ultime`) :** Tableaux brouillon `M14–M16` (*Brèche de Tiber-Gard*, *Cages de Voryn*, *Un Seul Coup, Deux Buts*) et `S16–S19` (dont *La Fenêtre de John*) contre le **Sénateur Malen Voryn** et le **Général-Commodore Kaelen Vance**, avec option **Sanctuaire de l'Avaleur (`Route C`)** et pont subtil vers **Vardis** (*Killtime* 1775 HSC).
+- **Livre Campagne & Fiches :** Sections **IX (`#camp-acte-3`)** et **X (`#camp-but-ultime`)** dans [`campagne_nadir.html`](../campagne_nadir.html) et `chroniques_nadir/livre_campagne.json`, mise à jour de `darena.json`, `capitaine.json`, `arc_campagne.md`, `00_introduction_recrutes.md`, `09_mission_9_point_non_retour.md`, `S8/S9` et `data/kanban_rp.json` (`CAM-021`).
+
+---
+
+## `v0.1.3` — 2026-12-08 : Vaisseau auxiliaire embarqué *Le Vesper* (ex-*INS-T4*) (`CAM-008`)
+
+- **Nouveau vaisseau auxiliaire canonique :** La « navette d'assaut » générique du `Pont 4 #3` devient ***Le Vesper*** (ex-***INS-T4***, corvette-navette furtive d'assaut `21 m × 12 m` construite sur Ferron avec l'*INS Tacitus* : `1–2` pilotes + `6–8` passagers, soute `4 t`, `6` scaphandres EVA, pince magnétique d'abordage, autonomie `7 j`, mode *Blackout* `20–30 min`, **sans moteur Warp**).
+- **Fiche Véhicule SysRP v0.9.0 (`Livre V §22`) :** Palier `51–1 000 dégâts` (`Coque & Cockpit 900 PV`, `Propulseurs 500 PV`, `Bouclier 300 PV`, `Tourelle laser bi-tube 250 PV`, `Furtivité/Senseurs 200 PV`, `Pince & Sas EVA 200 PV`).
+- **8e plan SVG original & Intégration complète :** Création de [`plans/vesper_corvette_auxiliaire.svg`](plans/vesper_corvette_auxiliaire.svg), mise à jour de [`plans/nadir_pont_4_soute_serre.svg`](plans/nadir_pont_4_soute_serre.svg) et [`plans/nadir_vue_ensemble.svg`](plans/nadir_vue_ensemble.svg), ajout de la section `2.3` dans [`campagne_nadir.html`](../campagne_nadir.html), alignement de tous les scénarios (`M1`, `M2`, `M3`, `M6`, `M7`, `M8`), de `data/atlas_mondes.json` et de `data/kanban_rp.json`.
 
 ---
 

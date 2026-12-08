@@ -50,7 +50,8 @@ livre: chroniques_nadir
                                 <strong>Issue :</strong> Ouvre au <strong>Cœur (Z7)</strong> un <strong>trou de ver
                                 stable</strong> vers la destination choisie et enregistre sa fréquence. <em>Le Nadir</em>
                                 devient le <strong>seul vaisseau capable d'y revenir</strong> — faisant de l'Avaleur sa
-                                <strong>base secrète imprenable</strong> en Acte III face à Ferron.
+                                <strong>base secrète imprenable</strong> en Acte III face à Ferron et offrant en option le
+                                <strong>Sanctuaire des Dryades libérées de Serralis</strong> (<a href="#camp-but-ultime">section X</a>).
                             </p>
                         </div>
                     </div>

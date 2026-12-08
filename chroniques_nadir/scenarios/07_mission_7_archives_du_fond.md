@@ -35,7 +35,7 @@ Les relevés de `M6` montrent que la **Gueule (`Zone 1`)** est un hachoir à sen
 
 ## 3. Acte II — Défi `§10` : Le Cimetière des Mondes (`Zone 4`) (80 min)
 
-*Le Nadir* effectue un vol rasant feux éteints jusqu'à la lisière de la **Zone 3/4**, puis **Babushka** pose la navette sur une corniche basaltique à `2 km` de l'**Observatoire Englouti** (dôme de pierre noire posé sur une plaque continentale fissurée).
+*Le Nadir* effectue un vol rasant feux éteints jusqu'à la lisière de la **Zone 3/4**, puis **Babushka** détache ***Le Vesper*** (`Pont 4 #3`) en mode *Blackout* pour le poser sur une corniche basaltique à `2 km` de l'**Observatoire Englouti** (dôme de pierre noire posé sur une plaque continentale fissurée).
 
 ### Défi Hors-Combat (`5 étapes`)
 Calcul `Livre II §10` : `(5 × 2) − rattrapages = cases de progression` (minimum `2` cases si validé).
@@ -46,7 +46,7 @@ Calcul `Livre II §10` : `(5 × 2) − rattrapages = cases de progression` (mini
 | **2. Passage des Mares de Slimeys** | Franchir des bassins de boues corrosives tombées de Zone 5. | `Acrobatie / Observation` (**Difficile 8**) | L'acide ronge les bottes/armures : `-1 Arm` temporaire sur le PJ fautif jusqu'à réparation par Max. |
 | **3. Ouverture du Dôme de l'Observatoire** | Calibrer la Clé de Quartz (ou forcer les glyphes mécaniques antiques) sur le portail scellé. | `Ingénierie / Académie / Magie` (**Difficile 8** ; **Std 6** avec la Clé) | Surcharge d'alerte : les **SaleLamandres** nichant dans les conduites thermiques sont tirées de leur torpeur ! |
 | **4. Traduction des Tablettes de 5e Force** | Extraire les relevés astronomiques gravés sur les colonnes du sanctuaire avant qu'une onde du ver ne les fissure. | `Académie / Intuition / Magie` (**Très Difficile 10**, ou **Diff 8** avec Darena/Soraïa) | Extraction partielle : il faudra `2 PA` de plus en Acte III pour détacher le dernier cylindre de données. |
-| **5. Repérage de l'Embuscade Zélote** | Sentir que des fanatiques des Écoutants du Fond ont suivi la navette et bloquent la nef. | `Observation / Intuition` (**Standard 6**) | Les zélotes bénéficient d'un round de surprise ou de `+1d` Initiative au Tour 1. |
+| **5. Repérage de l'Embuscade Zélote** | Sentir que des fanatiques des Écoutants du Fond ont suivi ***Le Vesper*** et bloquent la nef. | `Observation / Intuition` (**Standard 6**) | Les zélotes bénéficient d'un round de surprise ou de `+1d` Initiative au Tour 1. |
 
 ---
 
@@ -71,7 +71,7 @@ Calcul `Livre II §10` : `(5 × 2) − rattrapages = cases de progression` (mini
 
 3. **Zélotes des Écoutants du Fond (×2–3)** *(Sbire Fanatique — `6 PA` · `CAP 4 / MAX 10` · `2 ESS` · `Arm 1` · `Init 1d4 (INS 4)`)*
    - **Armes :** *Lance-échardes / Pistolet silencieux* (`3` dégâts), *Lame rituelle en obsidienne* (`3` dégâts), *1 Bombe fumigène / cendre* (crée un nuage de `3 × 3 cases` bloquant la vue pendant `2 tours`).
-   - **Tactique :** Cherchent à récupérer le cylindre d'archives ou à bloquer la porte de sortie vers la navette.
+   - **Tactique :** Cherchent à récupérer le cylindre d'archives ou à bloquer la porte de sortie vers ***Le Vesper***.
 
 4. **Motsikos (×2)** *(Sbire Rapide — `8 PA` · `CAP 4 / MAX 10` · `Arm 1`)* : Griffes `2` dégâts ; **Bonus de meute :** `+1d` en mêlée s'ils sont au moins `2` adjacents à la même cible.
 
@@ -83,5 +83,5 @@ De retour dans la salle de conférence (`Pont 2 #1`), **Darena** et **Max** reco
 - **Ce qu'on apprend (`Intel I-Fond` acquise) :**
   1. **Route B débloquée :** Les zones basses recèlent des **Évents de 5e Force (`Zone 6`)** qui éjectent périodiquement de la matière comprimée hors du ver — sortie violente et aléatoire sans retour possible, exigeant un **blindage anti-acide et stabilisateur 5e Force (`P3`)**.
   2. **Le Secret du Cœur (`Zone 7` — Route C) :** Au plus profond réside une **singularité hyperdimensionnelle mouvante**. Si *Le Nadir* dispose **à la fois** des cycles de `M6`, des cartes de `M7`, d'un **relevé de résonance sismique/raccourci** (`S3` *Capteurs de Tikk* **ou** `S5` *Cartographe Fou*) et d'un **Convertisseur Warp entièrement réparé et calibré (`P4`)**, il peut ouvrir un **Portail / Trou de Ver stable — et y revenir à volonté !**
-- **Alerte & Hameçon `M8` :** Le vol vers la Zone 4 n'est pas passé inaperçu : des espions de Havre-Vérin ont suivi les traces énergétiques de la navette. La **Jauge d'Alerte** grimpe (`+1`).
+- **Alerte & Hameçon `M8` :** Le vol vers la Zone 4 n'est pas passé inaperçu : des espions de Havre-Vérin ont suivi les traces énergétiques du ***Vesper*** au décollage. La **Jauge d'Alerte** grimpe (`+1`).
 - **Butin & XP :** `700 cr / PJ` en reliques vendables, `1` *Résonateur nytharite antique*, `1` *Armure Légère 2* résistante au feu/acide (à réparer). ~`3 XP liés` + **`+3 XP libres`** par PJ.

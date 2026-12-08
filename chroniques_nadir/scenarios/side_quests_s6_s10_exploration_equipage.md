@@ -54,7 +54,7 @@
 - **Scène Tactique — *La Clairière Aveugle* :**
   - **Carte (`16 × 12 cases`) :** Souches géantes et troncs calcifiés (`+1/+2` Déf.), spores phosphorescentes éclairant `5 cases` autour du centre.
   - **Adversaires (`3–4 PJ`) :** `1` **Alpha Motsiko Mutant** (`Élite · 9 PA · 6/15 · Arm 1 · Bond 4 cases + Griffes 4 dégâts`) + `3–4` **Motsikos** (`8 PA · 4/10 · Arm 1 · Bonus de meute +1d en mêlée`). **Darena** accompagne les PJ (`8 PA · Souffle Purificateur / Bourrasque Repoussante / Lianes d'Entrave`).
-- **Récompenses & RP :** La serre du Pont 4 rayonne d'une douce lueur naturelle, doublant la production médicinale de Gunther (`+2 Seringues de soins -10 dégâts` gratuites avant `M8/M9`). **Darena** accorde sa pleine confiance au groupe et s'engage à soutenir à fond le bouclier arcanique lors de l'évasion (**`+1d`** aux jets de Darena en `M9`).
+- **Récompenses & RP :** La serre du Pont 4 rayonne d'une douce lueur naturelle (évoquant à Darena les brumes forestières et les eaux natales de **Serralis**), doublant la production médicinale de Gunther (`+2 Seringues de soins -10 dégâts` gratuites avant `M8/M9`). **Darena** accorde sa pleine confiance au groupe et s'engage à soutenir à fond le bouclier arcanique lors de l'évasion (**`+1d`** aux jets de Darena en `M9`).
 
 ---
 
@@ -72,7 +72,7 @@
   4. **Confrontation Finale (`Intimidation / Communication Diff 8`)** avant d'en venir aux armes.
 - **Scène Tactique *(si l'option muscle est choisie ou si la négociation échoue)* :**
   - **Adversaires (`3–4 PJ`) :** **Corvus Rell** (`Élite · 9 PA · 6/15 · Arm 2 · Pistolet Lourd 4 dégâts + Lame de Ferron 3 dégâts`) + `2–3` **Gardes du corps engagés** (`5 PA · 4/10 · Arm 1`).
-- **Récompenses & RP :** **Jauge d'Alerte `-1`** (ou empêche un `+2` catastrophique !), `300 cr / PJ` (ou économie du pot-de-vin), et **scène de confiance privilégiée** avec **Sara** et le **Capitaine**, qui révèle un fragment de son passé sur Ferron et de son serment envers **Darena**.
+- **Récompenses & RP :** **Jauge d'Alerte `-1`** (ou empêche un `+2` catastrophique !), `300 cr / PJ` (ou économie du pot-de-vin), et **scène de confiance privilégiée** avec **Sara** et le **Capitaine**, qui révèle un fragment de son passé : comment il a libéré **Darena** de l'esclavagisme bien avant le vol sur Ferron, son vieil équipage de jeunesse avec un certain **John**, et la hargne du **Général-Commodore Kaelen Vance** à leurs trousses.
 
 ---
 

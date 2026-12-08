@@ -20,8 +20,8 @@ livre: chroniques_nadir
                             <p style="margin: 8px 0 0;">
                                 Cargo lourd civil reconverti en transport armé : poste de pilotage avant, baie de
                                 communications, soute centrale, infirmerie, dortoirs bâbord/tribord, salle des
-                                machines, tourelle et rampe d'accès. Abordage simultané par la navette du <em>Nadir</em>
-                                (Pont 4 #3) et les sas latéraux.
+                                machines, tourelle et rampe d'accès. Abordage simultané par <strong><em>Le Vesper</em></strong>
+                                (vaisseau auxiliaire furtif du Pont 4 #3, pince d'abordage magnétique) et les sas latéraux.
                             </p>
                         </div>
                         <div class="spec-card" style="margin: 0;">

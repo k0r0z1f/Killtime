@@ -65,15 +65,17 @@ livre: chroniques_nadir
                             montre le cœur technique du vaisseau et confie que le convertisseur Warp donne des signes
                             d'instabilité qu'il n'arrive pas à corriger — plantant dès le départ la cause mécanique de la
                             bascule de la Mission 2.</li>
-                        <li><strong>Pont 4 — Serre Hydroponique (#1) &amp; Baie Navette (#3) :</strong> Le Capitaine n'a
+                        <li><strong>Pont 4 — Serre Hydroponique (#1) &amp; Baie du <em>Vesper</em> (#3) :</strong> Le Capitaine n'a
                             volontairement pas parlé d'elle. En ouvrant le sas étanche de la serre à la proue, Max
-                            présente les héros à <strong>Darena</strong>, une <strong>Dryade</strong> qui fait croître
-                            les jardins du vaisseau et purifie l'air par magie (<em>Nature</em> &amp; <em>Magie de
-                            l'Air</em>). Sauvée par le Capitaine il y a longtemps, elle vit plusieurs centaines voire
-                            des milliers d'années et reste à bord par loyauté : il lui a promis de l'aider à retrouver
-                            ses proches lorsqu'elle voudra retourner auprès des siens, et tant qu'il tient promesse
-                            durant sa vie humaine à lui, elle sera satisfaite — avant d'achever la visite devant la
-                            navette.</li>
+                            présente les héros à <strong>Darena</strong>, une <strong>Dryade</strong> originaire de
+                            <strong>Serralis</strong> (monde secret très riche en eau et forêts de la Zone de Capricius, où
+                            ses semblables sont chassées comme esclaves exotiques) qui fait croître les jardins du vaisseau et
+                            purifie l'air par magie (<em>Nature</em> &amp; <em>Magie de l'Air</em>). Sauvée et libérée de son
+                            esclavagisme par le Capitaine <strong>bien avant</strong> le vol du <em>Tacitus</em>, elle vit
+                            plusieurs centaines voire des milliers d'années et reste à bord par loyauté : il lui a promis de
+                            l'aider à retrouver ses proches lorsqu'elle voudra retourner auprès des siens, et tant qu'il
+                            tient promesse durant sa vie humaine à lui, elle sera satisfaite — avant d'achever la visite devant
+                            <strong><em>Le Vesper</em></strong> (<em>ex-INS-T4</em>), la corvette-navette furtive d'assaut de 21 m embarquée dans la baie.</li>
                     </ul>
 
                     <div class="callout" style="margin: 16px 0;">
