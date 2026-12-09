@@ -28,5 +28,28 @@ livre: chroniques_nadir
                             (<em>Starlight Voyager</em>).</li>
                     </ul>
 
-                    <h3>1.2 Progression des Actes &amp; Missions</h3>
+                    <h3>1.2 Carte du Secteur, Planètes &amp; Points Chauds</h3>
+                    <p>
+                        Vue d'ensemble des <strong>7 systèmes stellaires</strong> de la Zone 02 (<em>Galaxie d'Aurion</em>),
+                        de la déchirure vers l'<strong>Avaleur de Mondes</strong> et zoom orbital du
+                        <strong>Système de Janus</strong>. Cliquez sur la carte pour l'ouvrir en plein écran ou
+                        l'importer sur votre table VTT :
+                    </p>
+
+                    <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
+                        <a href="chroniques_nadir/plans/secteur_chroniques_nadir.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/secteur_chroniques_nadir.svg"
+                                alt="Carte du secteur de campagne Chroniques du Nadir — Zone 02 (Galaxie d'Aurion) et zoom orbital du Système de Janus"
+                                style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
+                        </a>
+                        <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong>Secteur &amp; Système de Janus (Actes 0–IV)</strong> — Corridors Warp impériaux
+                            (<em>Regalia, Ferron, Demeter, Vigil, Tiber</em>), filière clandestine de <em>Voryn</em> vers
+                            <strong><em>Serralis</em></strong> (<em>Serral</em>), déchirure de l'<strong>Avaleur de
+                            Mondes</strong> et points chauds du système de <strong><em>Janus</em></strong>
+                            (<em>Vardis, K-9, Cache du Nadir, RDV John, Nefris</em>).
+                        </figcaption>
+                    </figure>
+
+                    <h3>1.3 Progression des Actes &amp; Missions</h3>
                     

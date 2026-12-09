@@ -49,7 +49,7 @@ Plans vectoriels SVG 100 % originaux (115 m × 54 m, grille tactique 1 case = 1,
 ## Structure du dossier
 
 - [`content/`](content/) & [`livre_campagne.json`](livre_campagne.json) — Sources Markdown et JSON compilé du Livre Campagne
-- [`plans/`](plans/) — 8 plans vectoriels SVG originaux : 5 plans du *Nadir* (ex-*INS Tacitus*), [`vesper_corvette_auxiliaire.svg`](plans/vesper_corvette_auxiliaire.svg) (*Le Vesper*, ex-*INS-T4*), [`mission_1_echoppe_morissherc.svg`](plans/mission_1_echoppe_morissherc.svg) et [`avaleur_de_mondes_coupe.svg`](plans/avaleur_de_mondes_coupe.svg)
+- [`plans/`](plans/) — 9 plans vectoriels SVG originaux : 5 plans du *Nadir* (ex-*INS Tacitus*), [`vesper_corvette_auxiliaire.svg`](plans/vesper_corvette_auxiliaire.svg) (*Le Vesper*, ex-*INS-T4*), [`secteur_chroniques_nadir.svg`](plans/secteur_chroniques_nadir.svg) (carte du secteur Zone 02 & zoom Système de Janus), [`mission_1_echoppe_morissherc.svg`](plans/mission_1_echoppe_morissherc.svg) et [`avaleur_de_mondes_coupe.svg`](plans/avaleur_de_mondes_coupe.svg)
 - [`tokens/`](tokens/) — Répertoire réservé aux futurs portraits et tokens originaux (`equipage/`, `pnj/`, `ennemis/`)
 - [`fiches/`](fiches/) — 19 fiches SysRP v0.9.0 validées (format JSON v3 compatible `fiche_pj.html` & VTT) :
   - `equipage/` (6 PNJ) : `capitaine.json`, `sara.json`, `max.json`, `gunther.json`, `babushka.json`, `darena.json`

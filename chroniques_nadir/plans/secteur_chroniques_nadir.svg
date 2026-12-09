@@ -1,0 +1,317 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <pattern id="tactGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#102038" stroke-width="0.6"/>
+    </pattern>
+    <pattern id="tactGridMajor" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="url(#tactGrid)"/>
+      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#1a3152" stroke-width="0.9"/>
+    </pattern>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowErr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+    <marker id="arrowPort" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <clipPath id="zoomClip">
+      <rect x="46" y="428" width="776" height="218" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- Fond blueprint -->
+  <rect width="1200" height="720" fill="#070d19"/>
+  <rect x="28" y="84" width="810" height="574" rx="8" fill="#050a14" stroke="#1d3557" stroke-width="1.2"/>
+  <rect x="28" y="84" width="810" height="574" rx="8" fill="url(#tactGridMajor)" opacity="0.75"/>
+
+  <!-- En-tête -->
+  <rect x="28" y="18" width="1144" height="54" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="48" y="42" font-family="monospace" font-size="15.5" font-weight="800" fill="#38bdf8" letter-spacing="1.1">SECTEUR DE CAMPAGNE — ZONE 02 (GALAXIE D'AURION) &amp; SYSTÈME DE JANUS</text>
+  <text x="48" y="60" font-family="monospace" font-size="10.8" fill="#94a3b8" letter-spacing="0.5">CHRONIQUES DU NADIR · 7 SYSTÈMES STELLAIRES, PLANÈTES, CORRIDORS WARP &amp; POINTS CHAUDS (ACTES 0–IV)</text>
+  <rect x="914" y="29" width="240" height="32" rx="6" fill="#22d3ee" fill-opacity="0.14" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="1034" y="49" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#67e8f9">CARTE TACTIQUE · ÉPOQUE [E4]</text>
+
+  <!-- Section Supérieure : Carte du Secteur (Zone 02) -->
+  <text x="44" y="104" font-family="monospace" font-size="11.5" font-weight="800" fill="#38bdf8">CARTE DU SECTEUR (ZONE 02 · GALAXIE D'AURION)</text>
+
+  <!-- Corridors Warp Impériaux -->
+  <g stroke="#38bdf8" stroke-width="1.8" opacity="0.55">
+    <line x1="125" y1="152" x2="305" y2="206"/>
+    <line x1="305" y1="130" x2="305" y2="206"/>
+    <line x1="525" y1="132" x2="305" y2="206"/>
+    <line x1="305" y1="130" x2="475" y2="232"/>
+    <line x1="305" y1="206" x2="475" y2="232"/>
+    <line x1="475" y1="232" x2="715" y2="316" stroke-width="2.4" opacity="0.85"/>
+  </g>
+  <text x="598" y="258" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#7dd3fc" transform="rotate(19 598 258)">COULOIR WARP (VANCE)</text>
+
+  <!-- Routes clandestines / Convois fantômes Voryn -->
+  <path d="M 730 152 Q 730 230 715 316" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-dasharray="6,4" marker-end="url(#arrowWarn)"/>
+  <path d="M 730 152 Q 612 182 475 232" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5,4" opacity="0.8"/>
+  <text x="742" y="242" font-family="monospace" font-size="9.5" font-weight="700" fill="#fbbf24">Convois Voryn</text>
+
+  <!-- Saut Warp raté fin Mission 2 -->
+  <path d="M 145 256 L 145 282" fill="none" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="4,3" marker-end="url(#arrowErr)"/>
+  <text x="155" y="274" font-family="monospace" font-size="9.2" font-weight="700" fill="#fda4af">Saut raté (M2)</text>
+
+  <!-- Portail Z7 Réversible (Route C) -->
+  <path d="M 380 348 Q 535 376 682 326" fill="none" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="6,4" marker-start="url(#arrowPort)" marker-end="url(#arrowPort)"/>
+  <text x="534" y="370" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" fill="#d8b4fe">Portail Z7 Réversible (Route C)</text>
+
+  <!-- 1. REGALIA -->
+  <g transform="translate(125, 152)">
+    <circle r="21" fill="#0b1426" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="-6" cy="-3" r="5" fill="#fbbf24"/>
+    <circle cx="7" cy="3" r="7" fill="#38bdf8"/>
+    <circle cx="14" cy="-9" r="3" fill="#94a3b8"/>
+    <text x="0" y="-28" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Regalia</text>
+    <text x="0" y="34" text-anchor="middle" font-family="monospace" font-size="9.2" fill="#94a3b8">Nexus d'Aurion &amp; Argus [S16]</text>
+  </g>
+
+  <!-- 2. AURION-FORGE (FERRON) -->
+  <g transform="translate(305, 130)">
+    <circle r="19" fill="#0b1426" stroke="#f43f5e" stroke-width="1.8"/>
+    <circle cx="-5" cy="-3" r="4.5" fill="#f8fafc"/>
+    <circle cx="6" cy="3" r="6.5" fill="#f43f5e"/>
+    <text x="0" y="-26" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Aurion-Forge · Ferron</text>
+    <text x="26" y="4" font-family="monospace" font-size="9.2" font-weight="700" fill="#fda4af">Vol INS Tacitus [M1·S18]</text>
+  </g>
+
+  <!-- 3. DEMETER -->
+  <g transform="translate(525, 132)">
+    <circle r="19" fill="#0b1426" stroke="#10b981" stroke-width="1.8"/>
+    <circle cx="-5" cy="-3" r="4.5" fill="#fbbf24"/>
+    <circle cx="6" cy="3" r="6.5" fill="#10b981"/>
+    <circle cx="13" cy="-8" r="2.8" fill="#cbd5e1"/>
+    <text x="0" y="-26" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Demeter</text>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="9.2" fill="#6ee7b7">Demeter &amp; Moisson [S17]</text>
+  </g>
+
+  <!-- 4. VIGIL -->
+  <g transform="translate(305, 206)">
+    <circle r="19" fill="#0b1426" stroke="#7dd3fc" stroke-width="1.8"/>
+    <circle cx="-5" cy="-2" r="4.5" fill="#fbbf24"/>
+    <circle cx="6" cy="2" r="6" fill="#38bdf8"/>
+    <circle cx="13" cy="-8" r="3" fill="#22d3ee"/>
+    <text x="-26" y="-2" text-anchor="end" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Vigil &amp; Fanal</text>
+    <text x="-26" y="11" text-anchor="end" font-family="monospace" font-size="9.2" fill="#94a3b8">Gué Warp · Douanes</text>
+  </g>
+
+  <!-- Marges Acte I (M1-M2) -->
+  <g transform="translate(145, 239)">
+    <rect x="-86" y="-17" width="172" height="34" rx="6" fill="#1f160a" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="10" font-weight="800" fill="#fcd34d">MARGES ACTE I (M1–M2)</text>
+    <text x="0" y="11" text-anchor="middle" font-family="sans-serif" font-size="9.2" fill="#fde68a">Morissherc · Cargo Haman</text>
+  </g>
+
+  <!-- 5. TIBER -->
+  <g transform="translate(475, 232)">
+    <circle r="23" fill="#0b1426" stroke="#f43f5e" stroke-width="2"/>
+    <circle cx="-6" cy="-3" r="5" fill="#fb923c"/>
+    <circle cx="7" cy="3" r="7.5" fill="#f43f5e"/>
+    <polygon points="14,-13 19,-8 14,-3 9,-8" fill="#fbbf24"/>
+    <text x="0" y="-30" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#f1f5f9">Tiber (Verrou Militaire)</text>
+    <text x="0" y="36" text-anchor="middle" font-family="monospace" font-size="9.2" fill="#fda4af">Tiber-Bastion &amp; Tiber-Gard</text>
+    <text x="0" y="48" text-anchor="middle" font-family="monospace" font-size="9" fill="#94a3b8">Blocus Vance [S12·M13–14·M16]</text>
+  </g>
+
+  <!-- 6. SERRAL [CLASSIFIÉ] -->
+  <g transform="translate(730, 152)">
+    <circle r="38" fill="#10b981" fill-opacity="0.08" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <circle r="20" fill="#0b1426" stroke="#10b981" stroke-width="1.8"/>
+    <circle cx="-5" cy="-2" r="4.5" fill="#fde68a"/>
+    <circle cx="6" cy="3" r="7" fill="#10b981"/>
+    <text x="0" y="-44" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#6ee7b7">SERRAL [CLASSIFIÉ]</text>
+    <text x="0" y="33" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Serralis (Darena · [E1])</text>
+    <text x="0" y="46" text-anchor="middle" font-family="monospace" font-size="9" fill="#d8b4fe">Nébuleuse 5e Force [M12·S14]</text>
+  </g>
+
+  <!-- 7. SYSTÈME DE JANUS (SURBRILLANCE ZOOM) -->
+  <g transform="translate(715, 316)">
+    <circle r="33" fill="#22d3ee" fill-opacity="0.12" stroke="#22d3ee" stroke-width="2.2" filter="url(#softGlow)"/>
+    <circle cx="-9" cy="-4" r="5" fill="#f43f5e"/>
+    <circle cx="-2" cy="-8" r="3.8" fill="#fbbf24"/>
+    <circle cx="8" cy="-1" r="6" fill="#38bdf8"/>
+    <circle cx="14" cy="11" r="5" fill="#a855f7"/>
+    <circle r="19" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,2"/>
+    <text x="-40" y="-6" text-anchor="end" font-family="monospace" font-size="11" font-weight="800" fill="#67e8f9">SYSTÈME DE JANUS ★</text>
+    <text x="-40" y="8" text-anchor="end" font-family="sans-serif" font-size="9.5" fill="#cbd5e1">Vardis · Ceinture · K-9 · Nefris</text>
+    <text x="-40" y="21" text-anchor="end" font-family="monospace" font-size="9" font-weight="700" fill="#22d3ee">ZOOM ORBITAL CI-DESSOUS ▼</text>
+  </g>
+
+  <!-- Encart Déchirure : L'Avaleur de Mondes -->
+  <g transform="translate(44, 286)">
+    <rect x="0" y="0" width="336" height="96" rx="7" fill="#120c24" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="6,3"/>
+    <text x="14" y="20" font-family="monospace" font-size="10.5" font-weight="800" fill="#e879f9">DÉCHIRURE : L'AVALEUR DE MONDES (ACTE II)</text>
+    <text x="14" y="37" font-family="sans-serif" font-size="9.8" fill="#cbd5e1">• 7 Zones · Noir absolu · Train de Débris Zéro-G (M6)</text>
+    <text x="14" y="53" font-family="sans-serif" font-size="9.8" fill="#fcd34d">• Z2 Crash : Havre-Vérin (5 gangs) · Faille Muette · Ranch Kallor</text>
+    <text x="14" y="69" font-family="sans-serif" font-size="9.8" fill="#cbd5e1">• Z4 Jabot (M7) · Siège (M8) · Issues M9 : Z1, Z6, Portail Z7</text>
+    <text x="14" y="85" font-family="monospace" font-size="9.2" fill="#d8b4fe">Hors cartes impériales · Sanctuaire potentiel (Acte IV)</text>
+  </g>
+
+  <!-- Lignes de projection vers le Zoom Système de Janus -->
+  <line x1="686" y1="335" x2="46" y2="404" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.65"/>
+  <line x1="744" y1="335" x2="822" y2="404" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="5,3" opacity="0.65"/>
+
+  <!-- Section Inférieure : Zoom Orbital Système de Janus -->
+  <rect x="46" y="404" width="776" height="242" rx="8" fill="#081224" stroke="#22d3ee" stroke-width="1.6"/>
+  <text x="64" y="423" font-family="monospace" font-size="11.2" font-weight="800" fill="#67e8f9">ZOOM ORBITAL : SYSTÈME DE JANUS — ÉTOILE BINAIRE VARDIS-MAJOR (CŒUR ACTES III–IV)</text>
+
+  <!-- Arcs orbitaux clippés dans la boîte Zoom -->
+  <g clip-path="url(#zoomClip)">
+    <circle cx="96" cy="538" r="145" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+    <!-- Bande Ceinture Tactique de Janus -->
+    <circle cx="96" cy="538" r="295" fill="none" stroke="#f59e0b" stroke-width="24" stroke-dasharray="4,7,2,6" opacity="0.16"/>
+    <circle cx="96" cy="538" r="295" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="6,4" opacity="0.6"/>
+    <!-- Orbite Nefris -->
+    <circle cx="96" cy="538" r="442" fill="none" stroke="#1e3a5f" stroke-width="1.3"/>
+    <!-- Orbite Base Astéroïde Nefris -->
+    <circle cx="96" cy="538" r="525" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4,4" opacity="0.5"/>
+  </g>
+
+  <!-- Étoile Binaire Vardis-Major -->
+  <g transform="translate(96, 538)">
+    <circle r="34" fill="#f59e0b" fill-opacity="0.15" stroke="#f59e0b" stroke-width="1.3"/>
+    <circle cx="-8" cy="-5" r="14" fill="#f43f5e"/>
+    <circle cx="10" cy="7" r="10" fill="#fbbf24"/>
+    <text x="0" y="51" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#f1f5f9">Vardis-Major</text>
+    <text x="0" y="64" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#94a3b8">Binaire rouge-orangée</text>
+  </g>
+
+  <!-- Orbite 1 : Vardis & Lune K-9 -->
+  <g transform="translate(226, 472)">
+    <circle r="20" fill="#0b1426" stroke="#f43f5e" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="22" ry="6" transform="rotate(-16)" fill="none" stroke="#fbbf24" stroke-width="1.6"/>
+    <circle r="10" fill="#fb923c"/>
+    <text x="0" y="-25" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#f1f5f9">Vardis (1.15 g)</text>
+    <text x="0" y="32" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#fda4af">Atraxia · A13/B5 · Cages Voryn</text>
+  </g>
+
+  <g transform="translate(226, 594)">
+    <line x1="0" y1="-98" x2="0" y2="-14" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
+    <circle r="13" fill="#0b1426" stroke="#a855f7" stroke-width="1.6"/>
+    <circle r="6" fill="#94a3b8"/>
+    <text x="0" y="25" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#f1f5f9">Lune K-9</text>
+    <text x="0" y="37" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#94a3b8">Écoute · Fenêtre John [S13·S19]</text>
+  </g>
+
+  <!-- Orbite 2 : Ceinture Tactique de Janus (3 points chauds) -->
+  <g transform="translate(384, 464)">
+    <rect x="-74" y="-17" width="148" height="34" rx="6" fill="#082438" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="9.8" font-weight="800" fill="#67e8f9">CACHE WARP DU NADIR</text>
+    <text x="0" y="11" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#cbd5e1">Ceinture de Janus · Cristaux</text>
+  </g>
+
+  <g transform="translate(402, 536)">
+    <rect x="-82" y="-17" width="164" height="34" rx="6" fill="#07281e" stroke="#10b981" stroke-width="1.5"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="9.8" font-weight="800" fill="#6ee7b7">RDV STARLIGHT VOYAGER</text>
+    <text x="0" y="11" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#cbd5e1">John · Retrouvailles [M10]</text>
+  </g>
+
+  <g transform="translate(386, 608)">
+    <rect x="-82" y="-17" width="164" height="34" rx="6" fill="#231807" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4,2"/>
+    <text x="0" y="-2" text-anchor="middle" font-family="monospace" font-size="9.8" font-weight="800" fill="#fcd34d">CONVOIS FANTÔMES VORYN</text>
+    <text x="0" y="11" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#fde68a">Abordage Vesper · Balises [M11]</text>
+  </g>
+
+  <!-- Orbite 3 : Nefris & Base Astéroïde -->
+  <g transform="translate(556, 488)">
+    <circle r="18" fill="#0b1426" stroke="#c084fc" stroke-width="1.8"/>
+    <circle r="9" fill="#a855f7"/>
+    <text x="0" y="-24" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#f1f5f9">Nefris (0.94 g)</text>
+    <text x="0" y="30" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#cbd5e1">Ruines · Nytharite · Insoumise</text>
+  </g>
+
+  <g transform="translate(580, 588)">
+    <polygon points="0,-16 16,0 0,16 -16,0" fill="#0b1426" stroke="#10b981" stroke-width="1.8"/>
+    <circle r="5" fill="#10b981"/>
+    <text x="0" y="-22" text-anchor="middle" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#6ee7b7">Base Astéroïde Nefris</text>
+    <text x="0" y="29" text-anchor="middle" font-family="monospace" font-size="8.8" fill="#94a3b8">Résistance [S11 · Repli A/B]</text>
+  </g>
+
+  <!-- 3 Balises de Sortie Warp à droite -->
+  <g transform="translate(736, 468)">
+    <rect x="-72" y="-19" width="144" height="38" rx="6" fill="#220f1c" stroke="#f43f5e" stroke-width="1.4"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#fda4af">↗ TIBER-GARD</text>
+    <text x="0" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#cbd5e1">Blocus Vance [M13/M14]</text>
+  </g>
+
+  <g transform="translate(736, 536)">
+    <rect x="-72" y="-19" width="144" height="38" rx="6" fill="#072219" stroke="#10b981" stroke-width="1.4" stroke-dasharray="4,2"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#6ee7b7">⇢ BALISES SERRAL</text>
+    <text x="0" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#cbd5e1">Vers Serralis [M12]</text>
+  </g>
+
+  <g transform="translate(736, 604)">
+    <rect x="-72" y="-19" width="144" height="38" rx="6" fill="#160f2b" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="5,3"/>
+    <text x="0" y="-3" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#d8b4fe">⇄ PORTAIL Z7</text>
+    <text x="0" y="10" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#cbd5e1">Avaleur · Route C [M9/A.IV]</text>
+  </g>
+
+  <!-- Panneau Droit : Points Chauds par Acte & Légende -->
+  <rect x="854" y="84" width="318" height="574" rx="8" fill="#0b1426" stroke="#1d3557" stroke-width="1.2"/>
+  <text x="872" y="110" font-family="monospace" font-size="12.5" font-weight="800" fill="#38bdf8">POINTS CHAUDS PAR ACTE</text>
+  <line x1="872" y1="119" x2="1154" y2="119" stroke="#1d3557" stroke-width="1"/>
+
+  <g transform="translate(872, 136)" font-family="sans-serif">
+    <text x="0" y="8" font-size="11" font-weight="700" fill="#fcd34d">ACTE 0–I · Marges &amp; Traque</text>
+    <text x="0" y="24" font-size="9.8" fill="#cbd5e1">• Ferron : vol INS Tacitus &amp; Le Vesper.</text>
+    <text x="0" y="38" font-size="9.8" fill="#cbd5e1">• M1 : échoppe Dan Morissherc (nytharite).</text>
+    <text x="0" y="52" font-size="9.8" fill="#fda4af">• M2 : Cargo Haman ➔ saut Warp raté.</text>
+
+    <text x="0" y="80" font-size="11" font-weight="700" fill="#e879f9">ACTE II · Avaleur de Mondes</text>
+    <text x="0" y="96" font-size="9.8" fill="#cbd5e1">• Z2 : Havre-Vérin (5 gangs), Faille Muette,</text>
+    <text x="0" y="110" font-size="9.8" fill="#cbd5e1">  ou Ranch Kallor (M3–M5, M8).</text>
+    <text x="0" y="124" font-size="9.8" fill="#cbd5e1">• M6 Train Zéro-G · M7 Jabot Z4 · M9 Issues.</text>
+
+    <text x="0" y="152" font-size="11" font-weight="700" fill="#67e8f9">ACTE III · Janus &amp; Serralis</text>
+    <text x="0" y="168" font-size="9.8" fill="#cbd5e1">• M10 : Cache Janus &amp; John (Starlight).</text>
+    <text x="0" y="182" font-size="9.8" fill="#cbd5e1">• M11 : Convois fantômes de Malen Voryn.</text>
+    <text x="0" y="196" font-size="9.8" fill="#6ee7b7">• M12 / S14 : Serralis (monde de Darena).</text>
+    <text x="0" y="210" font-size="9.8" fill="#cbd5e1">• M13 / S11–13 : Nefris, K-9, Tiber-Gard.</text>
+
+    <text x="0" y="238" font-size="11" font-weight="700" fill="#fda4af">ACTE IV · Un Seul Coup, Deux Buts</text>
+    <text x="0" y="254" font-size="9.8" fill="#cbd5e1">• M14 / S12 : Brèche Tiber-Gard (Vance).</text>
+    <text x="0" y="268" font-size="9.8" fill="#cbd5e1">• M15 / S16–17 : Cages Voryn, Regalia, Demeter.</text>
+    <text x="0" y="282" font-size="9.8" fill="#cbd5e1">• M16 / S18–19 : Chute Voryn–Vance,</text>
+    <text x="0" y="296" font-size="9.8" fill="#d8b4fe">  Sanctuaire Z7 (Route C) &amp; fenêtre John.</text>
+  </g>
+
+  <line x1="872" y1="456" x2="1154" y2="456" stroke="#1d3557" stroke-width="1"/>
+  <text x="872" y="478" font-family="monospace" font-size="11.5" font-weight="800" fill="#f59e0b">LÉGENDE DES ROUTES</text>
+
+  <g transform="translate(872, 496)" font-family="sans-serif" font-size="10" fill="#cbd5e1">
+    <line x1="0" y1="0" x2="26" y2="0" stroke="#38bdf8" stroke-width="2.2"/>
+    <text x="34" y="4">Corridor Warp impérial (Vigil / Tiber)</text>
+
+    <line x1="0" y1="24" x2="26" y2="24" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="34" y="28">Filière clandestine (Convois Voryn)</text>
+
+    <line x1="0" y1="48" x2="26" y2="48" stroke="#f43f5e" stroke-width="2.2" stroke-dasharray="4,3"/>
+    <text x="34" y="52">Saut Warp raté vers l'Avaleur (fin M2)</text>
+
+    <line x1="0" y1="72" x2="26" y2="72" stroke="#c084fc" stroke-width="2.2" stroke-dasharray="5,3"/>
+    <text x="34" y="76">Portail Z7 réversible (Route C · Actes II–IV)</text>
+
+    <circle cx="13" cy="100" r="7" fill="#10b981" fill-opacity="0.2" stroke="#a855f7" stroke-width="1.4" stroke-dasharray="3,2"/>
+    <text x="34" y="104">Secteur classifié / Nébuleuse 5e Force</text>
+
+    <circle cx="13" cy="126" r="7" fill="#22d3ee" fill-opacity="0.2" stroke="#22d3ee" stroke-width="1.8"/>
+    <text x="34" y="130">Système de Janus (Zoom orbital ci-contre)</text>
+  </g>
+
+  <!-- Pied de page -->
+  <rect x="28" y="668" width="1144" height="34" rx="6" fill="#0b1426" stroke="#1d3557" stroke-width="1"/>
+  <text x="48" y="689" font-family="monospace" font-size="10.8" fill="#38bdf8">ZONE 02 · GALAXIE D'AURION</text>
+  <text x="580" y="689" text-anchor="middle" font-family="monospace" font-size="10" fill="#94a3b8">VOL INS TACITUS (FERRON) ➔ CRASH AVALEUR (ACTE II) ➔ JANUS &amp; SERRALIS (ACTES III–IV)</text>
+  <text x="1154" y="689" text-anchor="end" font-family="monospace" font-size="10.8" fill="#fda4af">BUT ULTIME : VORYN–VANCE</text>
+</svg>

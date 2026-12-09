@@ -18,14 +18,27 @@ livre: chroniques_nadir
                     </div>
 
                     <h1 class="doc-title">Campagne I : Chroniques du Nadir</h1>
-                    <p class="doc-lead">
+                    <p class="doc-lead" style="margin-bottom: 12px;">
                         Construit sur les chantiers impériaux de <strong>Ferron</strong> sous le matricule
-                        <strong><em>INS Tacitus</em></strong> et volé à la livraison par le Capitaine balafré, le croiseur
-                        Warp furtif rebaptisé <strong><em>Le Nadir</em></strong> sillonne les marges sous la traque des
-                        destroyers de l'Empire. Recrutés par <strong>Sara</strong> contre <em>« un très bon salaire,
-                        quoique variable »</em>, les héros des joueurs embarquent à bord d'un navire hanté par une panne
-                        critique du convertisseur Warp, une Dryade cachée dans les serres hydroponiques… et une bascule
-                        imminente hors de l'espace connu, droit face à l'émergence d'un <strong>Avaleur de Mondes</strong>.
+                        <strong><em>INS Tacitus</em></strong> — accompagné de sa corvette-navette furtive
+                        <strong><em>Le Vesper</em></strong> (<em>ex-INS-T4</em>) — et volé à la livraison par le
+                        Capitaine balafré, le croiseur Warp furtif rebaptisé <strong><em>Le Nadir</em></strong> sillonne
+                        les marges sous la traque des destroyers de <strong>Tiber-Gard</strong> aux ordres du
+                        <strong>Général-Commodore Kaelen Vance</strong> et du <strong>Sénateur Malen Voryn</strong>.
+                        Recrutés par <strong>Sara</strong> contre <em>« un très bon salaire, quoique variable »</em>,
+                        les héros des joueurs embarquent à bord d'un navire fragilisé par une panne critique du
+                        convertisseur Warp — et qui cache dans sa serre hydroponique <strong>Darena</strong>, une Dryade
+                        du monde secret de <strong>Serralis</strong> autrefois libérée de l'esclavagisme impérial.
+                    </p>
+                    <p class="doc-lead">
+                        D'un premier contrat chez le prêteur sur gages <strong>Dan Morissherc</strong> et de l'abordage
+                        du <strong>Cargo Haman</strong> jusqu'au saut Warp raté qui précipite l'équipage dans le noir
+                        absolu d'un <strong>Avaleur de Mondes</strong> (entre <strong>Havre-Vérin</strong>, ses cinq
+                        gangs, le <strong>Train de Débris</strong> et trois voies d'évasion dont un <strong>trou de ver
+                        réversible en Zone 7</strong>), la campagne culmine dans la <strong>Ceinture de Janus</strong>
+                        auprès de <strong>John</strong> (<em>Starlight Voyager</em>), sur la piste de
+                        <strong>Serralis</strong>, puis lors d'un coup ultime contre le tandem
+                        <strong>Voryn–Vance</strong> pour libérer les proches de Darena et briser la traque de l'Empire.
                     </p>
 
                     <div style="display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 24px;">

@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-06",
+  "updated": "2026-12-09",
   "activeId": "board-revue-rp",
   "boards": [
     {
@@ -5520,6 +5520,22 @@
           "suggestedAsset": "chroniques_nadir/scenarios/acte_4_but_ultime.md",
           "updated": "2026-12-08",
           "details": "Développer le brouillon Acte IV en conducteurs complets SysRP v0.9.0 (défis §10, scènes tactiques 3–4 PJ, fiches de Kaelen Vance et Malen Voryn, double issue Option Sanctuaire Z7 vs routes de John et épilogue discret Killtime) : M14 La Brèche de Tiber-Gard, M15 Les Cages de Voryn, M16 Un Seul Coup, Deux Buts, plus Side Quests S16–S19."
+        },
+        {
+          "id": "CAM-024",
+          "title": "Refondre l'intro du Livre Campagne & créer la carte SVG du secteur (Zone 02 & Système Janus)",
+          "epic": "01 — Structure & Assets",
+          "status": "done",
+          "priority": "medium",
+          "order": 23,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/plans/secteur_chroniques_nadir.svg",
+          "updated": "2026-12-09",
+          "details": "DONE 2026-12-09 — Réécriture de l'introduction (doc-lead) dans chroniques_nadir/content/sections/entete/bloc-00.md pour refléter tout le canon (Le Vesper, Voryn–Vance, Tiber-Gard, Darena/Serralis, Acte II Avaleur, Actes III–IV avec John) ; création du 9e plan vectoriel original chroniques_nadir/plans/secteur_chroniques_nadir.svg (7 systèmes de Zone 02, déchirure Avaleur, zoom orbital Système de Janus et points chauds Actes 0–IV) intégré en section 1.2 (camp-prologue/bloc-00.md), recompilation de livre_campagne.json et mise à jour de chroniques_nadir/README.md."
         }
       ]
     }
