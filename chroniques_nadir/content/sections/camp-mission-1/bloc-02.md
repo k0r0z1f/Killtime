@@ -5,11 +5,11 @@ livre: chroniques_nadir
 ---
 
 
-                    <h3>6.4 Épilogue &amp; Hameçon vers la Mission 2 (20 min)</h3>
+                    <h3>6.5 Épilogue &amp; Hameçon vers la Mission 2 (20 min)</h3>
                     <div class="spec-card" style="margin: 16px 0;">
                         <div class="spec-card-top">
                             <div class="spec-card-title">Sortie de Scène &amp; Amorçage</div>
-                            <div class="spec-card-world">Scénario MJ complet : 01_mission_1_morissherc.md</div>
+                            <div class="spec-card-world">Scénario MJ complet : 01_mission_1_morissherc.md (ordres, dialogues &amp; butin)</div>
                         </div>
                         <ul style="margin: 8px 0 10px; padding-left: 18px;">
                             <li><strong>Diagnostic de Max :</strong> Le régulateur nytharite stabilise les sous-systèmes du <em>Nadir</em>, mais le journal diagnostic révèle une oscillation persistante sur le bloc Warp.</li>

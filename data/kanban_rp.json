@@ -5294,8 +5294,8 @@
           "pos": null,
           "scale": null,
           "suggestedAsset": "chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md",
-          "updated": "2026-12-05",
-          "details": "DONE 2026-12-05 — Acte 0 (visite complète des 4 ponts rencontrant tous les PNJ sauf le Capitaine dans ses quartiers #2, épreuve supervisée sans toucher + défi privé avec Max sur le convertisseur Warp, historique canonique de Darena) + scénario complet One-Shot Playtest 3h dans chroniques_nadir/scenarios/01_mission_1_morissherc.md + carte SVG tactique originale mission_1_echoppe_morissherc.svg."
+          "updated": "2026-12-12",
+          "details": "DONE 2026-12-05 (màj 2026-12-12) — Acte 0 (visite complète des 4 ponts rencontrant tous les PNJ sauf le Capitaine dans ses quartiers #2, épreuve supervisée sans toucher + défi privé avec Max sur le convertisseur Warp, historique canonique de Darena) + scénario complet détaillé One-Shot Playtest 3h dans chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md : Ordre d'Opération #01, objectifs (principal/secondaires/bonus/lignes rouges), textes à lire, dialogues scriptés (briefing, visite des 4 ponts, négociation Dan, combat, alarme T+4, reddition non-létale, épilogue à 3 issues), table de butin, carte SVG tactique originale mission_1_echoppe_morissherc.svg et synchronisation du Livre Campagne (camp-mission-1 / livre_campagne.json)."
         },
         {
           "id": "CAM-010",

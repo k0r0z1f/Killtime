@@ -27,7 +27,22 @@ livre: chroniques_nadir
                         </figcaption>
                     </figure>
 
-                    <h3>6.2 Conducteur MJ en 3 Actes (3 h 00)</h3>
+                    <h3>6.2 Ordres Reçus &amp; Objectifs des PJ (Contrat Morissherc)</h3>
+                    <div class="callout" style="margin: 16px 0;">
+                        <div class="callout-header">Ordre d'Opération #01 — Bordereau Tactique du Nadir</div>
+                        <div class="callout-body">
+                            <strong>Commanditaire :</strong> Le Capitaine (liaison : Sara) · <strong>Cible :</strong> Échoppe <em>Morissherc — Prêts &amp; Pièces</em> (quartier bas) · <strong>Fenêtre :</strong> Avant l'aube (acheteur de Dan attendu au matin).<br>
+                            <strong>Extraction (<em>Le Vesper</em> / Babushka) :</strong> Mode <em>Blackout</em> à deux pâtés de maisons · Codes radio : <strong>« Éclipse »</strong> (repli calme) / <strong>« Chaud »</strong> (exfiltration d'urgence en 30 s).<br>
+                            <ul style="margin: 8px 0 0; padding-left: 18px;">
+                                <li><strong>Objectif Principal :</strong> Récupérer le <strong>régulateur de flux nytharite intact</strong> (<code>Zone #4</code>) et le ramener à bord du <em>Vesper</em>.</li>
+                                <li><strong>Secondaires :</strong> Zéro alarme transmise à la milice (prime doublée à <strong>1 200 cr/PJ</strong>) ; zéro trace vers <em>Le Nadir</em> / prélèvement du carnet de receleur de Dan.</li>
+                                <li><strong>Bonus à bord :</strong> Prouver sa valeur à <strong>Max</strong> sur le convertisseur Warp (<em>Ingénierie Std 6</em> puis rendez-vous privé <em>Diff 8</em>).</li>
+                                <li><strong>Lignes Rouges :</strong> Pas d'explosifs sur le coffre (bobine fragile), pas de bavure civile, ne jamais prononcer le nom <em>Nadir</em> ni <em>INS Tacitus</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3>6.3 Conducteur MJ en 3 Actes (3 h 00)</h3>
                     <div class="cards-grid-2" style="margin: 16px 0;">
                         <div class="spec-card" style="margin: 0;">
                             <div class="spec-card-top">
@@ -62,6 +77,6 @@ livre: chroniques_nadir
                         </div>
                     </div>
 
-                    <h3>6.3 Adversaires de la Mission 1 (Fiches v0.9.0)</h3>
+                    <h3>6.4 Adversaires de la Mission 1 (Fiches v0.9.0)</h3>
                     <hr class="doc-divider">
                     
