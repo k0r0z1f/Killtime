@@ -15,8 +15,8 @@ livre: chroniques_nadir
 
                     <h3>6.1 Carte Tactique Originale — Échoppe de Dan Morissherc</h3>
                     <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
-                        <a href="chroniques_nadir/plans/mission_1_echoppe_morissherc.svg" target="_blank">
-                            <img src="chroniques_nadir/plans/mission_1_echoppe_morissherc.svg"
+                        <a href="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg"
                                 alt="Mission 1 — Carte tactique de l'échoppe de Dan Morissherc (SysRP v0.9.0)"
                                 style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                         </a>

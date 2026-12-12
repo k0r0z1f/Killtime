@@ -137,8 +137,8 @@
             return html;
         }).join('\n');
         if (window.bindCodexTips) window.bindCodexTips(scope);
-        // Livre IX/XII : outils interactifs branchés après rendu (js/tools.js, filtre bestiaire).
-        ['bootTools', 'bootBestiaire'].forEach(function (hook) {
+        // Livre IX/XII/Campagne : outils interactifs branchés après rendu (js/tools.js, filtre bestiaire, vues campagne).
+        ['bootTools', 'bootBestiaire', 'bootCampagneNadir'].forEach(function (hook) {
             if (window[hook]) {
                 try { window[hook](); } catch (e2) { /* page lisible quand même */ }
             }

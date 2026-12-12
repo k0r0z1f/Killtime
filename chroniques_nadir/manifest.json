@@ -1,0 +1,638 @@
+{
+  "campagne": "chroniques_nadir",
+  "titre": "Campagne I : Chroniques du Nadir",
+  "version": "0.1.5",
+  "systeme": "SysRP v0.9.0",
+  "updated": "2026-12-12",
+  "page_codex": "campagne_nadir.html",
+  "kanban_board": "board-campagne-nadir",
+  "documents_reference": [
+    {
+      "id": "readme",
+      "titre": "README — Chroniques du Nadir",
+      "categorie": "Pilotage",
+      "fichier": "chroniques_nadir/README.md",
+      "section_ancre": "camp-prologue",
+      "resume": "Vue d'ensemble du dossier campagne, vaisseaux, équipage PNJ et structure des fichiers.",
+      "plans": []
+    },
+    {
+      "id": "whats-new",
+      "titre": "What's New — Chroniques du Nadir",
+      "categorie": "Journal",
+      "fichier": "chroniques_nadir/WHATS_NEW_CAMPAGNE.md",
+      "section_ancre": "camp-prologue",
+      "resume": "Historique versionné des ajouts narratifs, plans SVG, fiches et missions.",
+      "plans": []
+    },
+    {
+      "id": "arc",
+      "titre": "Arc Complet de la Campagne (Actes 0–IV)",
+      "categorie": "Lore & Fil Rouge",
+      "fichier": "chroniques_nadir/lore/arc_campagne.md",
+      "section_ancre": "camp-prologue",
+      "resume": "Fil conducteur canon du secteur : vol de l'INS Tacitus, équipage, Avaleur, Janus/Serralis et But Ultime.",
+      "plans": [
+        "secteur-nadir"
+      ]
+    },
+    {
+      "id": "lore-avaleur",
+      "titre": "Dossier Cosmologique — L'Avaleur de Mondes (7 Zones)",
+      "categorie": "Lore & Univers",
+      "fichier": "chroniques_nadir/lore/lore_avaleur_de_mondes.md",
+      "section_ancre": "camp-avaleur",
+      "resume": "Lois physiques internes (noir absolu, gravité radiale, Train de Débris, poussée digestive), 7 zones et 3 sites de crash Zone 2.",
+      "plans": [
+        "avaleur-coupe"
+      ]
+    },
+    {
+      "id": "archives-maptool",
+      "titre": "Notes d'Archives MapTool 2015",
+      "categorie": "Archives",
+      "fichier": "chroniques_nadir/archives/notes_archives_maptool.md",
+      "section_ancre": "camp-equipage",
+      "resume": "Distinction canonique entre les anciens PJ de 2015 et l'équipage PNJ du Nadir.",
+      "plans": []
+    }
+  ],
+  "actes": [
+    {
+      "id": "acte-0",
+      "code": "Acte 0",
+      "titre": "Recrutés — Prise de Bord",
+      "section_ancre": "camp-acte-0",
+      "resume": "Recrutement par Sara, briefing en Pont 2 #1, visite des 4 ponts avec Max, défi privé Warp et découverte de Darena.",
+      "missions": [
+        {
+          "id": "a0",
+          "code": "Acte 0",
+          "titre": "Recrutés (Scène d'ouverture & Visite du Nadir)",
+          "type": "prologue",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_0_prologue/00_introduction_recrutes.md",
+          "seances": "0,5 séance (intro)",
+          "duree": "35–45 min",
+          "xp": "0–1 XP",
+          "difficulte": "Facile 4 / Std 6 (privé Diff 8)",
+          "kanban": "CAM-009",
+          "section_ancre": "camp-acte-0",
+          "plans": [
+            "nadir-ensemble",
+            "nadir-pont-1",
+            "nadir-pont-2",
+            "nadir-pont-3",
+            "nadir-pont-4"
+          ],
+          "fiches": [
+            "capitaine",
+            "sara",
+            "max",
+            "gunther",
+            "babushka",
+            "darena"
+          ],
+          "resume": "Ouverture sur le Pont 2 #1, tour complet du Nadir, épreuve supervisée sans toucher et rendez-vous privé sur le convertisseur Warp."
+        }
+      ]
+    },
+    {
+      "id": "acte-1",
+      "code": "Acte I",
+      "titre": "Contrebande & Flibuste Spatiale",
+      "section_ancre": "camp-mission-1",
+      "resume": "Premiers contrats des recrues chez Dan Morissherc puis abordage du Cargo Haman menant au saut Warp d'urgence.",
+      "missions": [
+        {
+          "id": "m1",
+          "code": "M1",
+          "titre": "Le Prêteur sur Gages (Dan Morissherc)",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md",
+          "seances": "1 séance",
+          "duree": "3 h 00 (+ 30 min débrief)",
+          "xp": "2–4 XP",
+          "difficulte": "Facile 4 / Std 6 / Diff 8",
+          "kanban": "CAM-009",
+          "section_ancre": "camp-mission-1",
+          "plans": [
+            "m1-morissherc",
+            "vesper"
+          ],
+          "fiches": [
+            "dan-morissherc",
+            "herc",
+            "moriss",
+            "goon-morissherc"
+          ],
+          "resume": "One-Shot Playtest 3 h : récupérer le régulateur nytharite via Bluff, Infiltration ou Assaut sans révéler l'Avaleur de Mondes."
+        },
+        {
+          "id": "m2",
+          "code": "M2",
+          "titre": "Le Cargo Haman & La Déchirure de l'Avaleur",
+          "type": "main",
+          "statut": "squelette",
+          "fichier": "chroniques_nadir/scenarios/acte_1_contrebande/02_mission_2_cargo_haman.md",
+          "seances": "1 séance",
+          "duree": "3–4 h",
+          "xp": "3–4 XP",
+          "difficulte": "Std 6 / Diff 8",
+          "kanban": "CAM-010",
+          "section_ancre": "camp-suite",
+          "plans": [
+            "vesper",
+            "avaleur-coupe"
+          ],
+          "fiches": [
+            "westbrooke",
+            "jack-blyss",
+            "niki",
+            "garde-haman"
+          ],
+          "resume": "Abordage du Cargo Haman (12 compartiments), balise impériale, saut Warp d'urgence raté et défi de crash en Zone 2."
+        }
+      ]
+    },
+    {
+      "id": "acte-2",
+      "code": "Acte II",
+      "titre": "Dans le Ventre de l'Avaleur de Mondes",
+      "section_ancre": "camp-missions-avaleur",
+      "resume": "Survie post-crash en Zone 2, double progression Réparations (0/4➔4/4) + Intel d'Évasion face aux 5 gangs et 3 voies de sortie.",
+      "guide": {
+        "id": "guide-acte-2",
+        "titre": "Guide MJ Acte II — Gangs, Jauges, XP & 3 Voies d'Évasion",
+        "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/guide_acte_2_avaleur.md"
+      },
+      "missions": [
+        {
+          "id": "m3",
+          "code": "M3",
+          "titre": "Lendemain de Crash",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/03_mission_3_lendemain_crash.md",
+          "seances": "1 séance",
+          "duree": "3 h 00",
+          "xp": "~4 XP",
+          "difficulte": "Facile 4 / Std 6",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe",
+            "nadir-pont-3",
+            "nadir-pont-4"
+          ],
+          "fiches": [],
+          "resume": "Trois ouvertures selon le site de crash (Havre-Vérin, Faille Muette, Ranch Kallor), blackout §10 et bilan P1–P4 de Max."
+        },
+        {
+          "id": "m4",
+          "code": "M4",
+          "titre": "L'Ombre sur les Vérins",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/04_mission_4_ombre_verins.md",
+          "seances": "1–2 séances",
+          "duree": "4–5 h",
+          "xp": "~5 XP",
+          "difficulte": "Std 6 / Diff 8",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe"
+          ],
+          "fiches": [],
+          "resume": "Récupérer la palette P1 (Injecteurs subluminiques) à Havre-Vérin face aux Gueules-Noires et à la Milice du Dôme."
+        },
+        {
+          "id": "m5",
+          "code": "M5",
+          "titre": "Le Prix du Nytharite",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/05_mission_5_prix_nytharite.md",
+          "seances": "1–2 séances",
+          "duree": "4–5 h",
+          "xp": "~6 XP",
+          "difficulte": "Std 6 / Diff 8",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe"
+          ],
+          "fiches": [],
+          "resume": "Infiltrer la Raffinerie K-7 pour P2 (Matrice nytharite), embuscade à trois camps contre Vex « Câble-Froid »."
+        },
+        {
+          "id": "m6",
+          "code": "M6",
+          "titre": "La Boîte Noire du Train de Débris",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/06_mission_6_boite_noire_train.md",
+          "seances": "1 séance",
+          "duree": "3–4 h",
+          "xp": "~5 XP",
+          "difficulte": "Diff 8",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "vesper",
+            "avaleur-coupe"
+          ],
+          "fiches": [],
+          "resume": "Largage EVA en Zéro-G depuis Le Vesper sur l'épave Aethel-9 pour l'intel I-Gueule (Route A / prérequis Route C)."
+        },
+        {
+          "id": "m7",
+          "code": "M7",
+          "titre": "Les Archives du Fond",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/07_mission_7_archives_du_fond.md",
+          "seances": "1–2 séances",
+          "duree": "4–5 h",
+          "xp": "~6 XP",
+          "difficulte": "Diff 8 / Très Diff 10",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "vesper",
+            "avaleur-coupe"
+          ],
+          "fiches": [],
+          "resume": "Descente en Zone 4 (Jabot) via Le Vesper face aux Motsikos, Slimeys et SaleLamandre Alpha pour l'intel I-Fond (Route B/C)."
+        },
+        {
+          "id": "m8",
+          "code": "M8",
+          "titre": "La Dernière Pièce & La Traque",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/08_mission_8_derniere_piece_traque.md",
+          "seances": "1–2 séances",
+          "duree": "4–5 h",
+          "xp": "~6 XP",
+          "difficulte": "Diff 8–10",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "vesper",
+            "nadir-pont-4"
+          ],
+          "fiches": [],
+          "resume": "Raid éclair pour P3+P4 puis siège du Nadir (6 tours) face au Capitaine-Prévôt Drak Hoss et son Exosquelette blindé."
+        },
+        {
+          "id": "m9",
+          "code": "M9",
+          "titre": "Point de Non-Retour (Finale 3 Routes)",
+          "type": "main",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/09_mission_9_point_non_retour.md",
+          "seances": "1–2 séances",
+          "duree": "4–6 h",
+          "xp": "~8 XP",
+          "difficulte": "Diff 10–12",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe",
+            "nadir-pont-3"
+          ],
+          "fiches": [],
+          "resume": "Évasion finale selon l'intel réunie : Route A (Gueule Z1), Route B (Évent Z6) ou Route C (Portail réversible Z7)."
+        },
+        {
+          "id": "s1-s5",
+          "code": "S1–S5",
+          "titre": "Playbook Side Quests Stratégiques (S1 à S5)",
+          "type": "side",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/side_quests_s1_s5_strategiques.md",
+          "seances": "1–2 séances (à la carte)",
+          "duree": "2–3 h / quête",
+          "xp": "2–4 XP / quête",
+          "difficulte": "Std 6 / Diff 8",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe"
+          ],
+          "fiches": [],
+          "resume": "Alliances gangs/sites (S1 Brise-Vérins, S2 Lyra Solis, S3 Veilleurs d'Ombre, S4 Ranch Kallor, S5 Cartographe Fou)."
+        },
+        {
+          "id": "s6-s10",
+          "code": "S6–S10",
+          "titre": "Playbook Side Quests Exploration & Équipage (S6 à S10)",
+          "type": "side",
+          "statut": "pret",
+          "fichier": "chroniques_nadir/scenarios/acte_2_avaleur/side_quests_s6_s10_exploration_equipage.md",
+          "seances": "1–2 séances (à la carte)",
+          "duree": "2–3 h / quête",
+          "xp": "2–4 XP / quête",
+          "difficulte": "Std 6 / Diff 8",
+          "kanban": "CAM-020",
+          "section_ancre": "camp-missions-avaleur",
+          "plans": [
+            "avaleur-coupe",
+            "nadir-pont-4"
+          ],
+          "fiches": [
+            "darena",
+            "gunther",
+            "babushka"
+          ],
+          "resume": "Chasse au Spaceworm (S6), épave aux Slimes/Swarms (S7) et arcs personnels de Darena (S8), Gunther (S9) et Babushka (S10)."
+        }
+      ]
+    },
+    {
+      "id": "acte-3",
+      "code": "Acte III",
+      "titre": "Ceinture de Janus, John & Piste de Serralis",
+      "section_ancre": "camp-acte-3",
+      "resume": "Retrouvailles avec John (Starlight Voyager) en Ceinture de Janus, filière esclavagiste de Voryn et reconnaissance de Serralis.",
+      "missions": [
+        {
+          "id": "acte-3-dossier",
+          "code": "M10–M13 · S11–S15",
+          "titre": "Dossier Brouillon Acte III (Janus, John & Serralis)",
+          "type": "dossier",
+          "statut": "brouillon",
+          "fichier": "chroniques_nadir/scenarios/acte_3_janus_serralis/acte_3_janus_serralis.md",
+          "seances": "4–6 séances prévues",
+          "duree": "14–20 h (estimé)",
+          "xp": "~20–25 XP",
+          "difficulte": "Diff 8–10",
+          "kanban": "CAM-022",
+          "section_ancre": "camp-acte-3",
+          "plans": [
+            "secteur-nadir",
+            "vesper"
+          ],
+          "fiches": [
+            "capitaine",
+            "darena"
+          ],
+          "resume": "Tableaux brouillon M10–M13 (Fantômes de Janus, Convoi de Voryn, Brumes de Serralis, Piste de Tiber-Gard) et S11–S15."
+        }
+      ]
+    },
+    {
+      "id": "acte-4",
+      "code": "Acte IV",
+      "titre": "Un Seul Coup, Deux Buts (But Ultime)",
+      "section_ancre": "camp-but-ultime",
+      "resume": "Assaut final contre Tiber-Gard (Kaelen Vance) et les cages de Malen Voryn, option Sanctuaire Route C et pont subtil vers Killtime.",
+      "missions": [
+        {
+          "id": "acte-4-dossier",
+          "code": "M14–M16 · S16–S19",
+          "titre": "Dossier Brouillon Acte IV (Tiber-Gard, Voryn & But Ultime)",
+          "type": "dossier",
+          "statut": "brouillon",
+          "fichier": "chroniques_nadir/scenarios/acte_4_but_ultime/acte_4_but_ultime.md",
+          "seances": "3–5 séances prévues",
+          "duree": "12–16 h (estimé)",
+          "xp": "~18–22 XP",
+          "difficulte": "Diff 10–12",
+          "kanban": "CAM-023",
+          "section_ancre": "camp-but-ultime",
+          "plans": [
+            "secteur-nadir",
+            "nadir-ensemble",
+            "vesper"
+          ],
+          "fiches": [
+            "capitaine",
+            "darena",
+            "sara",
+            "babushka"
+          ],
+          "resume": "Tableaux brouillon M14–M16 (Brèche de Tiber-Gard, Cages de Voryn, Un Seul Coup Deux Buts) et S16–S19 (Fenêtre de John)."
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "id": "secteur-nadir",
+      "titre": "Carte du Secteur Zone 02 (Galaxie d'Aurion) & Zoom Système de Janus",
+      "categorie": "secteur",
+      "fichier": "chroniques_nadir/plans/secteur/secteur_chroniques_nadir.svg",
+      "echelle": "Secteur & orbite",
+      "section_ancre": "camp-prologue"
+    },
+    {
+      "id": "avaleur-coupe",
+      "titre": "Coupe Anatomique de l'Avaleur de Mondes (7 Zones & Zone 2 Crash)",
+      "categorie": "secteur",
+      "fichier": "chroniques_nadir/plans/secteur/avaleur_de_mondes_coupe.svg",
+      "echelle": "Échelle cosmologique",
+      "section_ancre": "camp-suite"
+    },
+    {
+      "id": "nadir-ensemble",
+      "titre": "Le Nadir (ex-INS Tacitus) — Vue d'Ensemble & Coupe des 4 Ponts",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/nadir_vue_ensemble.svg",
+      "echelle": "115 m × 54 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "nadir-pont-1",
+      "titre": "Le Nadir — Pont 1 : Commandement & Passerelle Furtive",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/nadir_pont_1_commandement.svg",
+      "echelle": "1 case = 1,5 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "nadir-pont-2",
+      "titre": "Le Nadir — Pont 2 : Quartiers, Conférence & Armurerie",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/nadir_pont_2_quartiers.svg",
+      "echelle": "1 case = 1,5 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "nadir-pont-3",
+      "titre": "Le Nadir — Pont 3 : Opérations, Convertisseur Warp & Infirmerie",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/nadir_pont_3_operations.svg",
+      "echelle": "1 case = 1,5 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "nadir-pont-4",
+      "titre": "Le Nadir — Pont 4 : Soute, Serre de Darena & Baie du Vesper",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/nadir_pont_4_soute_serre.svg",
+      "echelle": "1 case = 1,5 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "vesper",
+      "titre": "Le Vesper (ex-INS-T4) — Corvette-Navette Auxiliaire Furtive",
+      "categorie": "vaisseaux",
+      "fichier": "chroniques_nadir/plans/vaisseaux/vesper_corvette_auxiliaire.svg",
+      "echelle": "21 m × 12 m · 1 case = 1,5 m",
+      "section_ancre": "camp-vaisseau"
+    },
+    {
+      "id": "m1-morissherc",
+      "titre": "Mission 1 — Échoppe de Dan Morissherc & Ruelle de Service",
+      "categorie": "missions",
+      "fichier": "chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg",
+      "echelle": "1 case = 1,5 m",
+      "section_ancre": "camp-mission-1"
+    }
+  ],
+  "fiches": {
+    "equipage": [
+      {
+        "id": "capitaine",
+        "nom": "Le Capitaine",
+        "role": "Commandant balafré",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/capitaine.json"
+      },
+      {
+        "id": "sara",
+        "nom": "Sara",
+        "role": "Bras droit & recruteuse",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/sara.json"
+      },
+      {
+        "id": "max",
+        "nom": "Max",
+        "role": "Chef mécanicien",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/max.json"
+      },
+      {
+        "id": "gunther",
+        "nom": "Gunther",
+        "role": "Médecin du bord",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/gunther.json"
+      },
+      {
+        "id": "babushka",
+        "nom": "Babushka",
+        "role": "Pilote militaire",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/babushka.json"
+      },
+      {
+        "id": "darena",
+        "nom": "Darena",
+        "role": "Dryade (Serre hydroponique)",
+        "groupe": "equipage",
+        "fichier": "chroniques_nadir/fiches/equipage/darena.json"
+      }
+    ],
+    "pretires": [
+      {
+        "id": "recrue-korr",
+        "nom": "Korr",
+        "role": "Gros bras Vardien",
+        "groupe": "pretires",
+        "fichier": "chroniques_nadir/fiches/pretires/recrue_1_korr_gros_bras.json"
+      },
+      {
+        "id": "recrue-renzo",
+        "nom": "Renzo",
+        "role": "Tireur d'élite Humain",
+        "groupe": "pretires",
+        "fichier": "chroniques_nadir/fiches/pretires/recrue_2_renzo_tireur.json"
+      },
+      {
+        "id": "recrue-nyx",
+        "nom": "Nyx",
+        "role": "Infiltratrice Cléienne",
+        "groupe": "pretires",
+        "fichier": "chroniques_nadir/fiches/pretires/recrue_3_nyx_infiltratrice.json"
+      },
+      {
+        "id": "recrue-soraia",
+        "nom": "Soraïa",
+        "role": "Arcaniste Mikyai",
+        "groupe": "pretires",
+        "fichier": "chroniques_nadir/fiches/pretires/recrue_4_soraia_arcaniste.json"
+      },
+      {
+        "id": "recrue-moreau",
+        "nom": "Dr. Moreau",
+        "role": "Médic / Face Humain",
+        "groupe": "pretires",
+        "fichier": "chroniques_nadir/fiches/pretires/recrue_5_moreau_medic_face.json"
+      }
+    ],
+    "adversaires": [
+      {
+        "id": "dan-morissherc",
+        "nom": "Dan Morissherc",
+        "role": "Prêteur sur gages (Élite M1)",
+        "groupe": "m1_morissherc",
+        "fichier": "chroniques_nadir/fiches/adversaires/m1_morissherc/dan_morissherc.json"
+      },
+      {
+        "id": "herc",
+        "nom": "Herc",
+        "role": "Colosse garde du corps (Élite M1)",
+        "groupe": "m1_morissherc",
+        "fichier": "chroniques_nadir/fiches/adversaires/m1_morissherc/herc.json"
+      },
+      {
+        "id": "moriss",
+        "nom": "Moriss",
+        "role": "Comptable / Alarme (Sbire M1)",
+        "groupe": "m1_morissherc",
+        "fichier": "chroniques_nadir/fiches/adversaires/m1_morissherc/moriss.json"
+      },
+      {
+        "id": "goon-morissherc",
+        "nom": "Homme de main (Morissherc)",
+        "role": "Garde de rue / ruelle (Sbire M1)",
+        "groupe": "m1_morissherc",
+        "fichier": "chroniques_nadir/fiches/adversaires/m1_morissherc/goon_morissherc.json"
+      },
+      {
+        "id": "westbrooke",
+        "nom": "Westbrooke",
+        "role": "Officier tactique (Élite M2)",
+        "groupe": "m2_cargo_haman",
+        "fichier": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/westbrooke.json"
+      },
+      {
+        "id": "jack-blyss",
+        "nom": "Jack Blyss",
+        "role": "Chef de sécurité (Élite M2)",
+        "groupe": "m2_cargo_haman",
+        "fichier": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/jack_blyss.json"
+      },
+      {
+        "id": "niki",
+        "nom": "Niki",
+        "role": "Tireuse d'élite (Élite M2)",
+        "groupe": "m2_cargo_haman",
+        "fichier": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/niki.json"
+      },
+      {
+        "id": "garde-haman",
+        "nom": "Garde Haman",
+        "role": "Patrouilleur lourd (Sbire M2)",
+        "groupe": "m2_cargo_haman",
+        "fichier": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/garde_haman.json"
+      }
+    ]
+  }
+}

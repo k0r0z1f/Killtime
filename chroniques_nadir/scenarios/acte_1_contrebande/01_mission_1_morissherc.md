@@ -2,8 +2,8 @@
 
 > **Format :** Scénario One-Shot & Ouverture de Campagne (*Playtest SysRP v0.9.0*)  
 > **Durée cible :** 3 h 00 de jeu (+ 30 min de débriefing playtest) · **Joueurs :** 3 à 4 PJ (héros créés par les joueurs ou pré-tirés `chroniques_nadir/fiches/pretires/`)  
-> **Carte tactique originale :** `chroniques_nadir/plans/mission_1_echoppe_morissherc.svg` (`1 case = 1,5 m`)  
-> **Fiches adversaires v3 :** `chroniques_nadir/fiches/adversaires/` (`dan_morissherc.json`, `herc.json`, `moriss.json`, `goon_morissherc.json`)
+> **Carte tactique originale :** `chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg` (`1 case = 1,5 m`)  
+> **Fiches adversaires v3 :** `chroniques_nadir/fiches/adversaires/m1_morissherc/` (`dan_morissherc.json`, `herc.json`, `moriss.json`, `goon_morissherc.json`)
 
 ---
 
@@ -32,7 +32,7 @@ Un receleur local nommé **Dan Morissherc**, tenancier d'un prêteur sur gages f
 ## 2. Acte I — *Recrutés* (35 min)
 
 ### Scène 1.1 — Briefing en Salle de Conférence (`Pont 2 #1`)
-Utiliser l'ouverture de [`00_introduction_recrutes.md`](00_introduction_recrutes.md) : **Sara** fait entrer les PJ dans la salle de conférence sombre du Pont 2. Le **Capitaine balafré** présente le contrat en termes secs :
+Utiliser l'ouverture de [`00_introduction_recrutes.md`](../acte_0_prologue/00_introduction_recrutes.md) : **Sara** fait entrer les PJ dans la salle de conférence sombre du Pont 2. Le **Capitaine balafré** présente le contrat en termes secs :
 - Récupérer le **régulateur de flux nytharite** détenu par **Dan Morissherc** (prêteur sur gages dans le quartier bas du port frontalier).
 - **Budget initial proposé :** **600 crédits / recrue** (négociable à **850–1 000 cr** sur test social **Standard 6** face à Sara ou au Capitaine, ou **1 200 cr** si zéro alerte et prise intacte), plus ce qu'ils prélèvent sur place tant que la pièce maîtresse reste intacte.
 - **Équipement de prêt (si un PJ manque de matériel) :** **Max** ou **Gunther** peut prêter 1 grenade flash (`grenade-etourdissante-flash`), 1 seringue de soins (`seringue-de-soins-5-degats`) et un communicateur chiffré.

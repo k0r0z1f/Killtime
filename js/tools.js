@@ -4750,6 +4750,59 @@ function initCharacterSheet() {
     renderTabs();
     updateCharacterCalculations();
     try { lastSyncJson = JSON.stringify(collectSheetData()); lastRosterJson = JSON.stringify(roster); } catch (e) { /* ignore */ }
+
+    // Ouverture directe d'un preset JSON (ex. ?preset=chroniques_nadir/fiches/...json)
+    try {
+        const sp = new URLSearchParams(window.location.search);
+        const preset = (sp.get('preset') || '').trim();
+        if (preset) {
+            if (/^chroniques_nadir\/fiches\/[a-z0-9_\/-]+\.json$/i.test(preset) && preset.indexOf('..') === -1) {
+                fetch(preset, { cache: 'no-store' })
+                    .then((res) => {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then((data) => {
+                        if (!data || typeof data !== 'object' || !data.attributes) {
+                            throw new Error('Format de fiche invalide');
+                        }
+                        const existing = data.name ? roster.tabs.find((t) => t.data && t.data.name === data.name) : null;
+                        if (existing) {
+                            selectTab(existing.id);
+                            showToast('Fiche déjà ouverte : ' + data.name);
+                        } else if (roster.tabs.length < MAX_TABS) {
+                            const tab = addTab(data, { makeActive: true });
+                            if (tab && data.techs && data.techs.list && window.FabriqueCharStore) {
+                                try { window.FabriqueCharStore.write(tab.id, data.techs); } catch (e) { /* ignore */ }
+                            }
+                            notifyTechsContextChanged(true);
+                            showToast('Fiche chargée : ' + (data.name || preset));
+                        } else {
+                            applySheetData(data);
+                            const actTab = getActiveTab();
+                            if (actTab && data.techs && data.techs.list && window.FabriqueCharStore) {
+                                try { window.FabriqueCharStore.write(actTab.id, data.techs); } catch (e) { /* ignore */ }
+                            }
+                            updateActiveFromForm();
+                            persistRoster();
+                            renderTabs();
+                            notifyTechsContextChanged(true);
+                            showToast("Limite d'onglets atteinte : " + (data.name || 'fiche') + " chargée dans l'onglet actif.");
+                        }
+                        try {
+                            const cleanUrl = new URL(window.location.href);
+                            cleanUrl.searchParams.delete('preset');
+                            history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+                        } catch (e) { /* ignore */ }
+                    })
+                    .catch(() => {
+                        showToast('Impossible de charger la fiche demandée.');
+                    });
+            } else {
+                showToast('Chemin de fiche preset non autorisé.');
+            }
+        }
+    } catch (e) { /* ignore */ }
     // Reception temps reel : BroadcastChannel (instantane) + event storage (repli).
     if (syncChannel) {
         syncChannel.onmessage = (ev) => {

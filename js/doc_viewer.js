@@ -21,9 +21,9 @@
             file: 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md',
             navLabel: "What's New (Campagne Nadir)",
             badgeTag: 'Campagne I — Chroniques du Nadir',
-            badgeStatus: 'v0.1.2',
+            badgeStatus: 'v0.1.5',
             title: "What's New — Campagne Chroniques du Nadir",
-            lead: 'Journal de développement de la campagne Chroniques du Nadir (ex-INS Tacitus) : vaisseau, fiches SysRP v0.9.0, Mission 1, Avaleur de Mondes, 17 scénarios Acte II et Kanban.'
+            lead: 'Journal de développement de Chroniques du Nadir (ex-INS Tacitus) : arborescence par Actes, manifeste central, vues MJ, lecteur intégré des scénarios et ouverture directe des fiches.'
         },
         baseline: {
             key: 'baseline',
@@ -81,20 +81,58 @@
         return s.replace(/ /g, '-');
     }
 
-    function rewriteUrl(href) {
+    function resolveRelativePath(baseFile, relHref) {
+        var raw = String(relHref || '').trim();
+        if (!raw) return '';
+        if (/^(?:https?:|mailto:|tel:|data:|javascript:|#)/i.test(raw)) return raw;
+        if (raw.charAt(0) === '/') return raw.replace(/^\/+/, '');
+        var base = String(baseFile || '').replace(/\\/g, '/');
+        var slash = base.lastIndexOf('/');
+        var stack = slash >= 0 ? base.slice(0, slash).split('/').filter(Boolean) : [];
+        var parts = raw.replace(/\\/g, '/').split('/');
+        for (var i = 0; i < parts.length; i++) {
+            var seg = parts[i];
+            if (!seg || seg === '.') continue;
+            if (seg === '..') {
+                if (stack.length) stack.pop();
+            } else {
+                stack.push(seg);
+            }
+        }
+        return stack.join('/');
+    }
+
+    function rewriteUrl(href, options) {
         var raw = String(href || '').trim();
         if (!raw) return { url: '#', external: false };
         if (raw.charAt(0) === '#') return { url: raw, external: false };
+        if (/^https?:\/\//i.test(raw)) {
+            return { url: raw, external: true };
+        }
         var clean = raw.replace(/^\.\//, '');
         var parts = clean.split('#');
         var base = parts[0];
         var hash = parts.length > 1 ? ('#' + parts.slice(1).join('#')) : '';
-        var mapped = MD_LINK_MAP[base] || MD_LINK_MAP[base.toLowerCase()];
+
+        var resolved = (options && options.baseFile)
+            ? resolveRelativePath(options.baseFile, base)
+            : base;
+
+        var dynMap = (options && options.linkMap) || null;
+        if (dynMap) {
+            var dynHit = dynMap[resolved] || dynMap[resolved.toLowerCase()] || dynMap[base] || dynMap[base.toLowerCase()];
+            if (dynHit) {
+                return { url: dynHit + hash, external: false };
+            }
+        }
+
+        var mapped = MD_LINK_MAP[resolved] || MD_LINK_MAP[resolved.toLowerCase()] ||
+            MD_LINK_MAP[base] || MD_LINK_MAP[base.toLowerCase()];
         if (mapped) {
             return { url: mapped + hash, external: false };
         }
-        if (/^https?:\/\//i.test(raw)) {
-            return { url: raw, external: true };
+        if (options && options.baseFile) {
+            return { url: resolved + hash, external: false };
         }
         return { url: raw, external: false };
     }
@@ -124,21 +162,23 @@
 
         // 3. Images cliquables [![alt](img)](href)
         s = s.replace(/\[!\[([^\]]*)\]\(([^)\s]+)\)\]\(([^)]+)\)/g, function (_, alt, src, href) {
-            var r = rewriteUrl(href);
+            var r = rewriteUrl(href, options);
+            var imgSrc = (options && options.baseFile) ? resolveRelativePath(options.baseFile, src) : src;
             var attrs = r.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-            return hold('<a href="' + escapeHtml(r.url) + '"' + attrs + '><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '"></a>');
+            return hold('<a href="' + escapeHtml(r.url) + '"' + attrs + '><img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(alt) + '"></a>');
         });
 
         // 4. Images simples ![alt](img)
         s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, src) {
-            return hold('<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(alt) + '">');
+            var imgSrc = (options && options.baseFile) ? resolveRelativePath(options.baseFile, src) : src;
+            return hold('<img src="' + escapeHtml(imgSrc) + '" alt="' + escapeHtml(alt) + '">');
         });
 
         // 5. Liens [label](href)
         s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (_, label, href) {
-            var r = rewriteUrl(href);
+            var r = rewriteUrl(href, options);
             var attrs = r.external ? ' target="_blank" rel="noopener noreferrer"' : '';
-            var renderedLabel = formatInline(label, { allowBr: allowBr });
+            var renderedLabel = formatInline(label, options);
             return hold('<a href="' + escapeHtml(r.url) + '"' + attrs + '>' + renderedLabel + '</a>');
         });
 
@@ -214,7 +254,8 @@
         };
     }
 
-    function renderMarkdown(md) {
+    function renderMarkdown(md, options) {
+        var mdOpts = options || {};
         var lines = String(md || '').replace(/\r\n?/g, '\n').split('\n');
         var out = [];
         var h2List = [];
@@ -280,7 +321,7 @@
             var openAttr = (tag === 'ol' && firstNum !== 1) ? (' start="' + firstNum + '"') : '';
             var html = '<' + tag + openAttr + '>\n' + items.map(function (it) {
                 var body = it.textLines.map(function (tl, k) {
-                    return (k === 0 ? '' : '<br>') + formatInline(tl, { allowBr: true });
+                    return (k === 0 ? '' : '<br>') + formatInline(tl, { allowBr: true, baseFile: mdOpts.baseFile, linkMap: mdOpts.linkMap });
                 }).join(' ');
                 return '<li>' + body + it.childrenHtml + '</li>';
             }).join('\n') + '\n</' + tag + '>';
@@ -326,7 +367,7 @@
                 var level = hm[1].length;
                 var rawTitle = hm[2].replace(/\s+#+\s*$/, '');
                 var id = nextId(rawTitle);
-                out.push('<h' + level + ' id="' + escapeHtml(id) + '">' + formatInline(rawTitle) + '</h' + level + '>');
+                out.push('<h' + level + ' id="' + escapeHtml(id) + '">' + formatInline(rawTitle, mdOpts) + '</h' + level + '>');
                 if (level === 2) {
                     h2List.push({ id: id, text: stripMdForSlug(rawTitle).trim() });
                 }
@@ -343,7 +384,7 @@
                 }
                 var qHtml = qLines.map(function (ql, k) {
                     var hardBreak = /\s{2}$/.test(ql);
-                    var formatted = formatInline(ql.trimEnd(), { allowBr: true });
+                    var formatted = formatInline(ql.trimEnd(), { allowBr: true, baseFile: mdOpts.baseFile, linkMap: mdOpts.linkMap });
                     return formatted + (hardBreak && k < qLines.length - 1 ? '<br>' : ' ');
                 }).join('');
                 out.push('<blockquote><p>' + qHtml.trim() + '</p></blockquote>');
@@ -363,12 +404,12 @@
                 tableCount += 1;
                 var thead = '<thead><tr>' + headers.map(function (h, ci) {
                     var al = aligns[ci] ? ' style="text-align:' + aligns[ci] + ';"' : '';
-                    return '<th' + al + '>' + formatInline(h, { allowBr: true }) + '</th>';
+                    return '<th' + al + '>' + formatInline(h, { allowBr: true, baseFile: mdOpts.baseFile, linkMap: mdOpts.linkMap }) + '</th>';
                 }).join('') + '</tr></thead>';
                 var tbody = '<tbody>' + rows.map(function (r) {
                     return '<tr>' + headers.map(function (_, ci) {
                         var al = aligns[ci] ? ' style="text-align:' + aligns[ci] + ';"' : '';
-                        return '<td' + al + '>' + formatInline(r[ci] || '', { allowBr: true }) + '</td>';
+                        return '<td' + al + '>' + formatInline(r[ci] || '', { allowBr: true, baseFile: mdOpts.baseFile, linkMap: mdOpts.linkMap }) + '</td>';
                     }).join('') + '</tr>';
                 }).join('\n') + '</tbody>';
                 out.push('<div class="table-container"><table class="codex-table">' + thead + tbody + '</table></div>');
@@ -400,12 +441,12 @@
             });
             if (isAllBadges) {
                 out.push('<div class="doc-badge-strip">' + pLines.map(function (pl) {
-                    return formatInline(pl.trim());
+                    return formatInline(pl.trim(), mdOpts);
                 }).join('') + '</div>');
             } else {
                 var pHtml = pLines.map(function (pl, k) {
                     var hardBreak = /\s{2}$/.test(pl);
-                    return formatInline(pl.trimEnd()) + (hardBreak && k < pLines.length - 1 ? '<br>' : ' ');
+                    return formatInline(pl.trimEnd(), mdOpts) + (hardBreak && k < pLines.length - 1 ? '<br>' : ' ');
                 }).join('');
                 out.push('<p>' + pHtml.trim() + '</p>');
             }
@@ -419,19 +460,155 @@
         };
     }
 
-    function currentDocKey() {
+    function buildNadirCatalog(manifest) {
+        var plansById = {};
+        (manifest.plans || []).forEach(function (p) { plansById[p.id] = p; });
+
+        var fichesById = {};
+        Object.keys(manifest.fiches || {}).forEach(function (grp) {
+            (manifest.fiches[grp] || []).forEach(function (f) {
+                fichesById[f.id] = f;
+            });
+        });
+
+        var docsById = {};
+        var linkMap = {};
+        var orderedIds = [];
+        var selectGroups = [];
+
+        function docUrlFor(id, fichier) {
+            if (fichier === 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md') {
+                return 'doc_viewer.html?doc=whats-new-campagne';
+            }
+            return 'doc_viewer.html?doc=nadir:' + id;
+        }
+
+        function register(entry) {
+            docsById[entry.id] = entry;
+            if (entry.fichier) {
+                var url = docUrlFor(entry.id, entry.fichier);
+                linkMap[entry.fichier] = url;
+                linkMap[entry.fichier.toLowerCase()] = url;
+            }
+        }
+
+        var refGroup = { label: 'Références & Lore', items: [] };
+        (manifest.documents_reference || []).forEach(function (d) {
+            var entry = {
+                id: d.id,
+                kind: 'reference',
+                code: d.categorie || 'Référence',
+                navLabel: d.titre,
+                badgeTag: 'Campagne I — Chroniques du Nadir',
+                badgeStatus: d.categorie || 'Référence',
+                title: d.titre,
+                lead: d.resume || '',
+                file: d.fichier,
+                fichier: d.fichier,
+                section_ancre: d.section_ancre || 'camp-prologue',
+                plans: d.plans || [],
+                fiches: []
+            };
+            register(entry);
+            refGroup.items.push(entry);
+        });
+        selectGroups.push(refGroup);
+
+        var statusLabels = {
+            pret: 'Prêt à jouer',
+            squelette: 'Squelette',
+            brouillon: 'Brouillon'
+        };
+
+        (manifest.actes || []).forEach(function (act) {
+            var grp = { label: act.code + ' — ' + act.titre, items: [] };
+            if (act.guide && act.guide.fichier) {
+                var gEntry = {
+                    id: act.guide.id,
+                    kind: 'guide',
+                    code: act.code + ' · Guide',
+                    acteCode: act.code,
+                    acteTitre: act.titre,
+                    navLabel: act.guide.titre,
+                    badgeTag: 'Campagne I — ' + act.code,
+                    badgeStatus: 'Guide MJ',
+                    title: act.guide.titre,
+                    lead: act.resume || '',
+                    file: act.guide.fichier,
+                    fichier: act.guide.fichier,
+                    section_ancre: act.section_ancre || 'camp-missions-avaleur',
+                    plans: ['avaleur-coupe'],
+                    fiches: []
+                };
+                register(gEntry);
+                grp.items.push(gEntry);
+                orderedIds.push(gEntry.id);
+            }
+            (act.missions || []).forEach(function (m) {
+                var mEntry = {
+                    id: m.id,
+                    kind: m.type || 'main',
+                    code: m.code || m.id.toUpperCase(),
+                    acteCode: act.code,
+                    acteTitre: act.titre,
+                    navLabel: (m.code ? (m.code + ' — ') : '') + m.titre,
+                    badgeTag: 'Campagne I — ' + act.code,
+                    badgeStatus: statusLabels[m.statut] || m.statut || 'Scénario',
+                    title: (m.code ? (m.code + ' — ') : '') + m.titre,
+                    lead: m.resume || '',
+                    file: m.fichier,
+                    fichier: m.fichier,
+                    seances: m.seances || '',
+                    duree: m.duree || '',
+                    xp: m.xp || '',
+                    difficulte: m.difficulte || '',
+                    kanban: m.kanban || '',
+                    section_ancre: m.section_ancre || act.section_ancre || 'camp-prologue',
+                    plans: m.plans || [],
+                    fiches: m.fiches || []
+                };
+                register(mEntry);
+                grp.items.push(mEntry);
+                orderedIds.push(mEntry.id);
+            });
+            selectGroups.push(grp);
+        });
+
+        return {
+            docsById: docsById,
+            linkMap: linkMap,
+            orderedIds: orderedIds,
+            selectGroups: selectGroups,
+            plansById: plansById,
+            fichesById: fichesById
+        };
+    }
+
+    function rawDocParam() {
         try {
             var sp = new URLSearchParams(window.location.search);
-            var d = (sp.get('doc') || 'whats-new').trim().toLowerCase();
-            if (DOCS[d]) return d;
+            return (sp.get('doc') || 'whats-new').trim();
         } catch (e) {}
         return 'whats-new';
     }
 
-    function updateUiMeta(meta) {
+    function updateUiMeta(meta, isNadir) {
         document.title = meta.navLabel + ' | Codex Universel Système RP';
         var bc = document.getElementById('docViewerBreadcrumb');
         if (bc) bc.textContent = meta.navLabel;
+        var secLink = document.getElementById('docViewerSectionLink');
+        var secSep = document.getElementById('docViewerSectionSep');
+        if (secLink && secSep) {
+            if (isNadir) {
+                var anchor = meta.section_ancre ? ('#' + meta.section_ancre) : '';
+                secLink.href = 'campagne_nadir.html' + anchor;
+                secLink.hidden = false;
+                secSep.hidden = false;
+            } else {
+                secLink.hidden = true;
+                secSep.hidden = true;
+            }
+        }
         var bTag = document.getElementById('docBadgeTag');
         if (bTag) bTag.textContent = meta.badgeTag;
         var bFile = document.getElementById('docBadgeFile');
@@ -444,27 +621,160 @@
         if (leadEl) leadEl.textContent = meta.lead;
         var rawLink = document.getElementById('docRawLink');
         if (rawLink) rawLink.href = meta.file;
+        var dlLink = document.getElementById('docDownloadLink');
+        if (dlLink) dlLink.href = meta.file;
 
         document.querySelectorAll('[data-doc-tab]').forEach(function (el) {
-            el.classList.toggle('active', el.getAttribute('data-doc-tab') === meta.key);
+            el.classList.toggle('active', !isNadir && el.getAttribute('data-doc-tab') === meta.key);
         });
 
-        // Marque l'entrée active dans le groupe Pilotage de la sidebar.
-        var targetHref = 'doc_viewer.html?doc=' + meta.key;
         document.querySelectorAll('.sidebar .nav-item-link').forEach(function (a) {
-            if (a.getAttribute('href') === targetHref) {
-                a.classList.add('active');
-            }
+            a.classList.remove('active');
         });
+
+        if (isNadir) {
+            document.querySelectorAll('.sidebar .nav-group').forEach(function (grp) {
+                var tag = grp.querySelector('.group-tag');
+                var hdr = grp.querySelector('.nav-group-header');
+                var isCamp = tag && tag.textContent.trim() === 'C.I';
+                grp.classList.toggle('expanded', !!isCamp);
+                if (hdr) hdr.classList.toggle('active', !!isCamp);
+            });
+            var campHref = 'campagne_nadir.html' + (meta.section_ancre && meta.section_ancre !== 'camp-prologue' ? ('#' + meta.section_ancre) : '');
+            document.querySelectorAll('.sidebar .nav-item-link').forEach(function (a) {
+                if (a.getAttribute('href') === campHref) {
+                    a.classList.add('active');
+                }
+            });
+        } else {
+            var targetHref = 'doc_viewer.html?doc=' + meta.key;
+            document.querySelectorAll('.sidebar .nav-item-link').forEach(function (a) {
+                if (a.getAttribute('href') === targetHref) {
+                    a.classList.add('active');
+                }
+            });
+        }
+    }
+
+    function renderNadirControls(meta, catalog) {
+        var pilotTabs = document.getElementById('docPilotageTabs');
+        var nadirBar = document.getElementById('docViewerNadirBar');
+        if (pilotTabs) pilotTabs.hidden = true;
+        if (nadirBar) {
+            var opts = catalog.selectGroups.map(function (grp) {
+                var inner = grp.items.map(function (it) {
+                    var val = it.fichier === 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md' ? 'whats-new-campagne' : ('nadir:' + it.id);
+                    var sel = it.id === meta.id ? ' selected' : '';
+                    return '<option value="' + escapeHtml(val) + '"' + sel + '>' + escapeHtml(it.navLabel) + '</option>';
+                }).join('');
+                return '<optgroup label="' + escapeHtml(grp.label) + '">' + inner + '</optgroup>';
+            }).join('');
+            var backHref = 'campagne_nadir.html' + (meta.section_ancre ? ('#' + meta.section_ancre) : '');
+            nadirBar.innerHTML =
+                '<a href="' + escapeHtml(backHref) + '" class="actions-seg-btn" style="text-decoration:none;">← Livre Campagne</a>' +
+                '<a href="campagne_nadir.html?vue=outils" class="actions-seg-btn" style="text-decoration:none;">⚙ Boîte à outils MJ</a>' +
+                '<select id="docNadirSelect" class="camp-select" aria-label="Changer de scénario ou dossier Nadir">' + opts + '</select>';
+            nadirBar.hidden = false;
+            var selEl = document.getElementById('docNadirSelect');
+            if (selEl) {
+                selEl.addEventListener('change', function () {
+                    window.location.href = 'doc_viewer.html?doc=' + encodeURIComponent(selEl.value);
+                });
+            }
+        }
+
+        var pagerEl = document.getElementById('docViewerPager');
+        if (pagerEl) {
+            var idx = catalog.orderedIds.indexOf(meta.id);
+            if (idx !== -1) {
+                var prevId = idx > 0 ? catalog.orderedIds[idx - 1] : null;
+                var nextId = idx < catalog.orderedIds.length - 1 ? catalog.orderedIds[idx + 1] : null;
+                var prev = prevId ? catalog.docsById[prevId] : null;
+                var next = nextId ? catalog.docsById[nextId] : null;
+                var pHtml = prev
+                    ? '<a class="doc-pager-link is-prev" href="doc_viewer.html?doc=nadir:' + escapeHtml(prev.id) + '">' +
+                      '<span class="doc-pager-dir">← Précédent</span>' +
+                      '<span class="doc-pager-title">' + escapeHtml(prev.navLabel) + '</span></a>'
+                    : '<div></div>';
+                var nHtml = next
+                    ? '<a class="doc-pager-link is-next" href="doc_viewer.html?doc=nadir:' + escapeHtml(next.id) + '">' +
+                      '<span class="doc-pager-dir">Suivant →</span>' +
+                      '<span class="doc-pager-title">' + escapeHtml(next.navLabel) + '</span></a>'
+                    : '<div></div>';
+                pagerEl.innerHTML = pHtml + nHtml;
+                pagerEl.hidden = false;
+            } else {
+                pagerEl.hidden = true;
+            }
+        }
+
+        var resEl = document.getElementById('docViewerResources');
+        if (resEl) {
+            var blocks = [];
+            if (meta.duree || meta.xp || meta.difficulte || meta.kanban) {
+                blocks.push(
+                    '<div class="inspector-title">Briefing Mission</div>' +
+                    '<div class="telemetry-card" style="margin-bottom:16px;">' +
+                        (meta.acteCode ? '<div class="telemetry-row"><span class="telemetry-label">Acte :</span><span class="telemetry-val">' + escapeHtml(meta.acteCode) + '</span></div>' : '') +
+                        (meta.duree ? '<div class="telemetry-row"><span class="telemetry-label">Durée :</span><span class="telemetry-val">' + escapeHtml(meta.duree) + '</span></div>' : '') +
+                        (meta.xp ? '<div class="telemetry-row"><span class="telemetry-label">XP cible :</span><span class="telemetry-val">' + escapeHtml(meta.xp) + '</span></div>' : '') +
+                        (meta.difficulte ? '<div class="telemetry-row"><span class="telemetry-label">Seuils :</span><span class="telemetry-val">' + escapeHtml(meta.difficulte) + '</span></div>' : '') +
+                        (meta.kanban ? '<div class="telemetry-row"><span class="telemetry-label">Kanban :</span><span class="telemetry-val">' + escapeHtml(meta.kanban) + '</span></div>' : '') +
+                    '</div>'
+                );
+            }
+
+            var planItems = (meta.plans || []).map(function (pid) { return catalog.plansById[pid]; }).filter(Boolean);
+            var ficheItems = (meta.fiches || []).map(function (fid) { return catalog.fichesById[fid]; }).filter(Boolean);
+
+            if (planItems.length || ficheItems.length) {
+                var listHtml = '<div class="inspector-title">Ressources Liées</div><ul class="doc-resource-list">';
+                planItems.forEach(function (p) {
+                    listHtml += '<li><a href="' + escapeHtml(p.fichier) + '" target="_blank" rel="noopener noreferrer">🗺 ' + escapeHtml(p.titre) + '</a></li>';
+                });
+                ficheItems.forEach(function (f) {
+                    listHtml += '<li class="doc-resource-fiche-row">' +
+                        '<a class="doc-resource-main" href="fiche_pj.html?preset=' + encodeURIComponent(f.fichier) + '" target="_blank" rel="noopener noreferrer">🪪 ' + escapeHtml(f.nom) + ' <span class="doc-res-role">(' + escapeHtml(f.role) + ')</span></a>' +
+                        '<a class="doc-resource-dl" href="' + escapeHtml(f.fichier) + '" download title="Télécharger JSON">⬇</a>' +
+                        '</li>';
+                });
+                listHtml += '</ul>';
+                blocks.push(listHtml);
+            }
+
+            if (blocks.length) {
+                resEl.innerHTML = blocks.join('');
+                resEl.hidden = false;
+            } else {
+                resEl.hidden = true;
+            }
+        }
+
+        var ctaEl = document.getElementById('docViewerCta');
+        if (ctaEl) {
+            var ctaHref = 'campagne_nadir.html' + (meta.section_ancre ? ('#' + meta.section_ancre) : '');
+            ctaEl.innerHTML =
+                '<h5>Campagne I — Chroniques du Nadir</h5>' +
+                '<p>Revenir à la fiche du Livre Campagne ou lancer directement la table VTT.</p>' +
+                '<a href="' + escapeHtml(ctaHref) + '" class="btn-step" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
+                    '<span>Retour au Livre Campagne</span>' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg>' +
+                '</a>' +
+                '<a href="tables.html" class="btn-step" style="text-decoration:none;display:flex;align-items:center;justify-content:space-between;">' +
+                    '<span>Ouvrir la Table VTT</span>' +
+                    '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6" /></svg>' +
+                '</a>';
+        }
     }
 
     function bootDocViewer() {
         var bodyEl = document.getElementById('docViewerBody');
         if (!bodyEl) return;
 
-        var key = currentDocKey();
-        var meta = DOCS[key];
-        updateUiMeta(meta);
+        var rawDoc = rawDocParam();
+        var lowerDoc = rawDoc.toLowerCase();
+        var isNadirDoc = lowerDoc.indexOf('nadir:') === 0;
+        var needManifest = isNadirDoc || lowerDoc === 'whats-new-campagne';
 
         var loadedMarkdown = '';
         var copyBtn = document.getElementById('docCopyBtn');
@@ -478,46 +788,98 @@
                 });
             });
         }
+        var printBtn = document.getElementById('docPrintBtn');
+        if (printBtn) {
+            printBtn.addEventListener('click', function () {
+                window.print();
+            });
+        }
 
-        fetch(meta.file, { cache: 'no-store' })
+        function loadAndRender(meta, renderOpts) {
+            fetch(meta.file, { cache: 'no-store' })
+                .then(function (res) {
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    return res.text();
+                })
+                .then(function (md) {
+                    loadedMarkdown = md;
+                    var rendered = renderMarkdown(md, renderOpts);
+                    bodyEl.innerHTML = rendered.html;
+
+                    var tocEl = document.getElementById('docViewerToc');
+                    if (tocEl) {
+                        var tocItems = ['<li><a href="#doc-viewer-root">Haut de page</a></li>'].concat(
+                            rendered.h2List.map(function (h) {
+                                return '<li><a href="#' + escapeHtml(h.id) + '">' + escapeHtml(h.text) + '</a></li>';
+                            })
+                        );
+                        tocEl.innerHTML = tocItems.join('');
+                    }
+
+                    var fEl = document.getElementById('telDocFile');
+                    if (fEl) fEl.textContent = meta.file;
+                    var lEl = document.getElementById('telDocLines');
+                    if (lEl) lEl.textContent = rendered.lineCount + ' lignes';
+                    var sEl = document.getElementById('telDocSections');
+                    if (sEl) sEl.textContent = String(rendered.h2List.length);
+                    var tEl = document.getElementById('telDocTables');
+                    if (tEl) tEl.textContent = String(rendered.tableCount);
+
+                    if (window.location.hash && window.location.hash.length > 1) {
+                        var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+                        if (target) target.scrollIntoView();
+                    }
+                })
+                .catch(function (err) {
+                    bodyEl.innerHTML = '<div class="doc-md-error"><strong>Impossible de charger <code>' +
+                        escapeHtml(meta.file) + '</code></strong> (' + escapeHtml(err.message) + ').<br>' +
+                        'Lancez le serveur local (<code>bash start.sh</code> ou <code>node users/server.js</code>), ou ouvrez directement ' +
+                        '<a href="' + escapeHtml(meta.file) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(meta.file) + '</a>.</div>';
+                });
+        }
+
+        if (!needManifest) {
+            var stdMeta = DOCS[lowerDoc] || DOCS['whats-new'];
+            updateUiMeta(stdMeta, false);
+            loadAndRender(stdMeta, {});
+            return;
+        }
+
+        fetch('chroniques_nadir/manifest.json', { cache: 'no-store' })
             .then(function (res) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.text();
+                return res.json();
             })
-            .then(function (md) {
-                loadedMarkdown = md;
-                var rendered = renderMarkdown(md);
-                bodyEl.innerHTML = rendered.html;
-
-                var tocEl = document.getElementById('docViewerToc');
-                if (tocEl) {
-                    var tocItems = ['<li><a href="#doc-viewer-root">Haut de page</a></li>'].concat(
-                        rendered.h2List.map(function (h) {
-                            return '<li><a href="#' + escapeHtml(h.id) + '">' + escapeHtml(h.text) + '</a></li>';
-                        })
-                    );
-                    tocEl.innerHTML = tocItems.join('');
-                }
-
-                var fEl = document.getElementById('telDocFile');
-                if (fEl) fEl.textContent = meta.file;
-                var lEl = document.getElementById('telDocLines');
-                if (lEl) lEl.textContent = rendered.lineCount + ' lignes';
-                var sEl = document.getElementById('telDocSections');
-                if (sEl) sEl.textContent = String(rendered.h2List.length);
-                var tEl = document.getElementById('telDocTables');
-                if (tEl) tEl.textContent = String(rendered.tableCount);
-
-                if (window.location.hash && window.location.hash.length > 1) {
-                    var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-                    if (target) target.scrollIntoView();
+            .then(function (manifest) {
+                var catalog = buildNadirCatalog(manifest);
+                if (isNadirDoc) {
+                    var nadirId = rawDoc.slice(6).trim();
+                    var entry = catalog.docsById[nadirId];
+                    if (!entry) {
+                        bodyEl.innerHTML = '<div class="doc-md-error"><strong>Document introuvable : <code>' +
+                            escapeHtml(rawDoc) + '</code>.</strong><br>' +
+                            'Consultez la <a href="campagne_nadir.html?vue=outils">Boîte à outils MJ</a> pour ouvrir les scénarios et dossiers disponibles.</div>';
+                        return;
+                    }
+                    updateUiMeta(entry, true);
+                    renderNadirControls(entry, catalog);
+                    loadAndRender(entry, { baseFile: entry.file, linkMap: catalog.linkMap });
+                } else {
+                    var wnMeta = DOCS['whats-new-campagne'];
+                    wnMeta.badgeStatus = manifest.version || wnMeta.badgeStatus;
+                    updateUiMeta(wnMeta, false);
+                    loadAndRender(wnMeta, { baseFile: wnMeta.file, linkMap: catalog.linkMap });
                 }
             })
             .catch(function (err) {
-                bodyEl.innerHTML = '<div class="doc-md-error"><strong>Impossible de charger <code>' +
-                    escapeHtml(meta.file) + '</code></strong> (' + escapeHtml(err.message) + ').<br>' +
-                    'Lancez le serveur local (<code>bash start.sh</code> ou <code>node users/server.js</code>), ou ouvrez directement ' +
-                    '<a href="' + escapeHtml(meta.file) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(meta.file) + '</a>.</div>';
+                if (!isNadirDoc && DOCS[lowerDoc]) {
+                    var fallback = DOCS[lowerDoc];
+                    updateUiMeta(fallback, false);
+                    loadAndRender(fallback, {});
+                    return;
+                }
+                bodyEl.innerHTML = '<div class="doc-md-error"><strong>Impossible de charger le manifeste Nadir</strong> (' +
+                    escapeHtml(err.message) + ').<br><a href="campagne_nadir.html?vue=outils">Retour à Chroniques du Nadir</a>.</div>';
             });
     }
 
@@ -526,6 +888,12 @@
     }
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { renderMarkdown: renderMarkdown, ghSlug: ghSlug, DOCS: DOCS };
+        module.exports = {
+            renderMarkdown: renderMarkdown,
+            ghSlug: ghSlug,
+            DOCS: DOCS,
+            resolveRelativePath: resolveRelativePath,
+            buildNadirCatalog: buildNadirCatalog
+        };
     }
 })();

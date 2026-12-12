@@ -2,8 +2,8 @@
 
 > **Statut :** Brouillon de travail — Acte IV (`3` Main Quests `M14–M16` + `4` Side Quests `S16–S19`)  
 > **Système cible :** SysRP v0.9.0 (`Livre I §5`, `Livre II §7 & §10`, `Livre V §20 & §22`, `Livre XI §43–45`)  
-> **Références canon :** [`arc_campagne.md`](arc_campagne.md) · [`acte_3_janus_serralis.md`](acte_3_janus_serralis.md) · [`09_mission_9_point_non_retour.md`](09_mission_9_point_non_retour.md) · [`../../data/atlas_mondes.json`](../../data/atlas_mondes.json)  
-> **Acte précédent :** [`acte_3_janus_serralis.md`](acte_3_janus_serralis.md)
+> **Références canon :** [`arc_campagne.md`](../../lore/arc_campagne.md) · [`acte_3_janus_serralis.md`](../acte_3_janus_serralis/acte_3_janus_serralis.md) · [`09_mission_9_point_non_retour.md`](../acte_2_avaleur/09_mission_9_point_non_retour.md) · [`atlas_mondes.json`](../../../data/atlas_mondes.json)  
+> **Acte précédent :** [`acte_3_janus_serralis.md`](../acte_3_janus_serralis/acte_3_janus_serralis.md)
 
 ---
 

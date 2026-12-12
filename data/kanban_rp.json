@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "activeId": "board-revue-rp",
   "boards": [
     {
@@ -5293,7 +5293,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/01_mission_1_morissherc.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md",
           "updated": "2026-12-05",
           "details": "DONE 2026-12-05 — Acte 0 (visite complète des 4 ponts rencontrant tous les PNJ sauf le Capitaine dans ses quartiers #2, épreuve supervisée sans toucher + défi privé avec Max sur le convertisseur Warp, historique canonique de Darena) + scénario complet One-Shot Playtest 3h dans chroniques_nadir/scenarios/01_mission_1_morissherc.md + carte SVG tactique originale mission_1_echoppe_morissherc.svg."
         },
@@ -5309,9 +5309,9 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/lore_avaleur_de_mondes.md",
-          "updated": "2026-12-05",
-          "details": "Mission 2 (Cargo Haman vs Westbrooke, Jack Blyss, Niki, Gardes Haman) -> poursuite -> saut Warp d'urgence -> Le Nadir émerge devant l'Avaleur de Mondes (taille petite galaxie, 7 zones, noir absolu, gravité parois, Train de Débris) -> Défi d'Atterrissage en Zone 2 (3 sites : Cité survivants / Canyon caché / Ranch hostile) — lore_avaleur_de_mondes.md & coupe SVG déjà rédigés ; reste le scénario tactique Cargo Haman."
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_1_contrebande/02_mission_2_cargo_haman.md",
+          "updated": "2026-12-12",
+          "details": "Mission 2 (Cargo Haman vs Westbrooke, Jack Blyss, Niki, Gardes Haman) -> poursuite -> saut Warp d'urgence -> Le Nadir émerge devant l'Avaleur de Mondes (taille petite galaxie, 7 zones, noir absolu, gravité parois, Train de Débris) -> Défi d'Atterrissage en Zone 2 (3 sites : Cité survivants / Canyon caché / Ranch hostile) — lore_avaleur_de_mondes.md & coupe SVG déjà rédigés ; reste le scénario tactique Cargo Haman. — Squelette canonique prêt dans chroniques_nadir/scenarios/acte_1_contrebande/02_mission_2_cargo_haman.md (reste le plan SVG 12 compartiments et le découpage tour par tour)."
         },
         {
           "id": "CAM-011",
@@ -5421,7 +5421,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/lore_avaleur_de_mondes.md",
+          "suggestedAsset": "chroniques_nadir/lore/lore_avaleur_de_mondes.md",
           "updated": "2026-12-05",
           "details": "DONE 2026-12-05 — Dossier lore_avaleur_de_mondes.md + plan SVG avaleur_de_mondes_coupe.svg + mise à jour Atlas & Livre Campagne : échelle petite galaxie, 7 zones, noir absolu, gravité sur les parois, Zéro-G central (Train de Débris), pluies de débris permanentes (pires en phase de repas), poussée digestive vers le fond, impératif de rester caché face au scavenging, et 3 sites de crash en Zone 2 (Havre-Vérin, Faille Muette / Veilleurs d'Ombre, Ranch Kallor) avec 10 PNJ."
         },
@@ -5453,7 +5453,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/missions_avaleur_de_mondes.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_2_avaleur/guide_acte_2_avaleur.md",
           "updated": "2026-12-06",
           "details": "DONE 2026-12-06 — Guide missions_avaleur_de_mondes.md + section VIII dans Livre Campagne (camp-missions-avaleur) + mise à jour lore_avaleur_de_mondes.md, arc_campagne.md, atlas_mondes.json et WHATS_NEW_CAMPAGNE.md (v0.1.1) : vaisseau habitable mais hors d'état de vol (4 composants), 5 gangs de Havre-Vérin, 7 Main Quests M3–M9, 10 Side Quests S1–S10, courbe XP SysRP v0.9.0 (9–15 séances, 50–75 XP Total), et 3 voies d'évasion dont le Portail / Trou de Ver réversible en Zone 7."
         },
@@ -5469,7 +5469,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/03_mission_3_lendemain_crash.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_2_avaleur/03_mission_3_lendemain_crash.md",
           "updated": "2026-12-06",
           "details": "DONE 2026-12-06 — Rédaction complète des 7 Main Quests (03_mission_3_lendemain_crash.md à 09_mission_9_point_non_retour.md) et des 2 Playbooks Side Quests (side_quests_s1_s5_strategiques.md & side_quests_s6_s10_exploration_equipage.md) avec défis §10, scènes tactiques 3-4 PJ, blocs adversaires SysRP v0.9.0 et 3 jauges MJ ; intégration des conducteurs dépliables et liens dans le Livre Campagne et WHATS_NEW_CAMPAGNE.md (v0.1.2)."
         },
@@ -5485,7 +5485,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis/acte_3_janus_serralis.md",
           "updated": "2026-12-08",
           "details": "DONE 2026-12-08 — Ajout du système classifié Serral / Serralis (monde d'eau et forêts non technologique à 5e Force native en Zone 02 Capricius, chasse aux Dryades comme esclaves exotiques) dans atlas_mondes.json & atlas_mondes.html ; séparation Acte III (acte_3_janus_serralis.md : tableaux brouillon M10–M13 & S11–S15) et Acte IV (acte_4_but_ultime.md : tableaux brouillon M14–M16 & S16–S19, tandem Malen Voryn & Kaelen Vance, Un seul coup deux buts, option Sanctuaire Route C, pont subtil Killtime) ; mise à jour darena.json, capitaine.json, Sections IX & X du Livre Campagne (campagne_nadir.html#camp-acte-3 / #camp-but-ultime), scénarios et WHATS_NEW_CAMPAGNE.md (v0.1.4)."
         },
@@ -5501,7 +5501,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_3_janus_serralis/acte_3_janus_serralis.md",
           "updated": "2026-12-08",
           "details": "Développer le brouillon Acte III en conducteurs complets SysRP v0.9.0 (défis §10, scènes tactiques 3–4 PJ, blocs adversaires et plans associés) : M10 Les Fantômes de la Ceinture de Janus, M11 Le Convoi Fantôme de Voryn, M12 Les Brumes de Serralis, M13 La Piste de Tiber-Gard, plus Side Quests S11–S15."
         },
@@ -5517,7 +5517,7 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/scenarios/acte_4_but_ultime.md",
+          "suggestedAsset": "chroniques_nadir/scenarios/acte_4_but_ultime/acte_4_but_ultime.md",
           "updated": "2026-12-08",
           "details": "Développer le brouillon Acte IV en conducteurs complets SysRP v0.9.0 (défis §10, scènes tactiques 3–4 PJ, fiches de Kaelen Vance et Malen Voryn, double issue Option Sanctuaire Z7 vs routes de John et épilogue discret Killtime) : M14 La Brèche de Tiber-Gard, M15 Les Cages de Voryn, M16 Un Seul Coup, Deux Buts, plus Side Quests S16–S19."
         },
@@ -5533,9 +5533,25 @@
           "primitive": "",
           "pos": null,
           "scale": null,
-          "suggestedAsset": "chroniques_nadir/plans/secteur_chroniques_nadir.svg",
+          "suggestedAsset": "chroniques_nadir/plans/secteur/secteur_chroniques_nadir.svg",
           "updated": "2026-12-09",
           "details": "DONE 2026-12-09 — Réécriture de l'introduction (doc-lead) dans chroniques_nadir/content/sections/entete/bloc-00.md pour refléter tout le canon (Le Vesper, Voryn–Vance, Tiber-Gard, Darena/Serralis, Acte II Avaleur, Actes III–IV avec John) ; création du 9e plan vectoriel original chroniques_nadir/plans/secteur_chroniques_nadir.svg (7 systèmes de Zone 02, déchirure Avaleur, zoom orbital Système de Janus et points chauds Actes 0–IV) intégré en section 1.2 (camp-prologue/bloc-00.md), recompilation de livre_campagne.json et mise à jour de chroniques_nadir/README.md."
+        },
+        {
+          "id": "CAM-025",
+          "title": "Réorganiser Chroniques du Nadir (arborescence, manifest.json, vues MJ, lecteur & ?preset=)",
+          "epic": "01 — Structure & Assets",
+          "status": "done",
+          "priority": "high",
+          "order": 24,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "chroniques_nadir/manifest.json",
+          "updated": "2026-12-12",
+          "details": "DONE 2026-12-12 — Étape 1 : arborescence par rôle/Acte (lore/, scenarios/acte_0..4/, plans/vaisseaux|secteur|missions/, fiches/adversaires/m1..m2/, archives/), squelette 02_mission_2_cargo_haman.md et index central manifest.json. Étape 2 : séparation propre des sections VII (Mission 2) et VIII (Acte II Avaleur), barre 7 vues + Boîte à outils MJ dans campagne_nadir.html (js/campagne_nadir.js), nav 22 pages synchronisée. Étape 3 : lecture intégrée des 20 docs dans doc_viewer.html (?doc=nadir:...) avec sommaire, Précédent/Suivant, ressources liées et impression. Étape 4 : ouverture directe ?preset= dans fiche_pj.html (js/tools.js), boutons Ouvrir sur les 19 fiches et synchro WHATS_NEW_CAMPAGNE.md (v0.1.5)."
         }
       ]
     }

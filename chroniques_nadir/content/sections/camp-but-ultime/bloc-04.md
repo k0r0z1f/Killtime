@@ -43,7 +43,8 @@ livre: chroniques_nadir
                         </div>
                     </div>
 
-                    <p style="margin: 10px 0 18px;">
-                        <a href="chroniques_nadir/scenarios/acte_4_but_ultime.md" download class="tag-pill cyan" style="text-decoration:none;display:inline-block;">⬇ Télécharger le dossier brouillon Acte IV (acte_4_but_ultime.md)</a>
+                    <p style="margin: 10px 0 18px; display: flex; flex-wrap: wrap; gap: 8px;">
+                        <a href="doc_viewer.html?doc=nadir:acte-4-dossier" class="tag-pill cyan" style="text-decoration:none;display:inline-block;">📖 Lire dans le Codex (Dossier Acte IV)</a>
+                        <a href="chroniques_nadir/scenarios/acte_4_but_ultime/acte_4_but_ultime.md" download class="tag-pill" style="text-decoration:none;display:inline-block;">⬇ .md</a>
                     </p>
                     

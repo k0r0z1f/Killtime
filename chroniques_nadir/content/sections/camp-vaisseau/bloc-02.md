@@ -12,8 +12,8 @@ livre: chroniques_nadir
                     </p>
 
                     <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
-                        <a href="chroniques_nadir/plans/nadir_vue_ensemble.svg" target="_blank">
-                            <img src="chroniques_nadir/plans/nadir_vue_ensemble.svg"
+                        <a href="chroniques_nadir/plans/vaisseaux/nadir_vue_ensemble.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/vaisseaux/nadir_vue_ensemble.svg"
                                 alt="Le Nadir (ex-INS Tacitus) — Vue d'ensemble et coupe longitudinale"
                                 style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                         </a>
@@ -25,8 +25,8 @@ livre: chroniques_nadir
 
                     <div class="cards-grid-2" style="margin-top: 16px;">
                         <figure class="spec-card" style="margin: 0; padding: 12px;">
-                            <a href="chroniques_nadir/plans/nadir_pont_1_commandement.svg" target="_blank">
-                                <img src="chroniques_nadir/plans/nadir_pont_1_commandement.svg"
+                            <a href="chroniques_nadir/plans/vaisseaux/nadir_pont_1_commandement.svg" target="_blank">
+                                <img src="chroniques_nadir/plans/vaisseaux/nadir_pont_1_commandement.svg"
                                     alt="Le Nadir — Pont 1 : Commandement"
                                     style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                             </a>
@@ -36,8 +36,8 @@ livre: chroniques_nadir
                             </figcaption>
                         </figure>
                         <figure class="spec-card" style="margin: 0; padding: 12px;">
-                            <a href="chroniques_nadir/plans/nadir_pont_2_quartiers.svg" target="_blank">
-                                <img src="chroniques_nadir/plans/nadir_pont_2_quartiers.svg"
+                            <a href="chroniques_nadir/plans/vaisseaux/nadir_pont_2_quartiers.svg" target="_blank">
+                                <img src="chroniques_nadir/plans/vaisseaux/nadir_pont_2_quartiers.svg"
                                     alt="Le Nadir — Pont 2 : Conférence et Quartiers"
                                     style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                             </a>
@@ -47,8 +47,8 @@ livre: chroniques_nadir
                             </figcaption>
                         </figure>
                         <figure class="spec-card" style="margin: 0; padding: 12px;">
-                            <a href="chroniques_nadir/plans/nadir_pont_3_operations.svg" target="_blank">
-                                <img src="chroniques_nadir/plans/nadir_pont_3_operations.svg"
+                            <a href="chroniques_nadir/plans/vaisseaux/nadir_pont_3_operations.svg" target="_blank">
+                                <img src="chroniques_nadir/plans/vaisseaux/nadir_pont_3_operations.svg"
                                     alt="Le Nadir — Pont 3 : Opérations et Warp"
                                     style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                             </a>
@@ -58,8 +58,8 @@ livre: chroniques_nadir
                             </figcaption>
                         </figure>
                         <figure class="spec-card" style="margin: 0; padding: 12px;">
-                            <a href="chroniques_nadir/plans/nadir_pont_4_soute_serre.svg" target="_blank">
-                                <img src="chroniques_nadir/plans/nadir_pont_4_soute_serre.svg"
+                            <a href="chroniques_nadir/plans/vaisseaux/nadir_pont_4_soute_serre.svg" target="_blank">
+                                <img src="chroniques_nadir/plans/vaisseaux/nadir_pont_4_soute_serre.svg"
                                     alt="Le Nadir — Pont 4 : Soute et Serre Hydroponique"
                                     style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                             </a>
@@ -107,8 +107,8 @@ livre: chroniques_nadir
                     </ul>
 
                     <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
-                        <a href="chroniques_nadir/plans/vesper_corvette_auxiliaire.svg" target="_blank">
-                            <img src="chroniques_nadir/plans/vesper_corvette_auxiliaire.svg"
+                        <a href="chroniques_nadir/plans/vaisseaux/vesper_corvette_auxiliaire.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/vaisseaux/vesper_corvette_auxiliaire.svg"
                                 alt="Le Vesper (ex-INS-T4) — Corvette-navette furtive auxiliaire (1 pont, 21 m x 12 m)"
                                 style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                         </a>

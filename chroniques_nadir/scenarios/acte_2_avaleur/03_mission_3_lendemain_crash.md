@@ -26,7 +26,7 @@
 
 ## 2. Acte I — Trois Ouvertures selon le Site de Crash (45 min)
 
-Jouer la scène correspondant au résultat du **Défi d'Atterrissage d'Urgence** de fin de **Mission 2** ([`lore_avaleur_de_mondes.md`](lore_avaleur_de_mondes.md)) :
+Jouer la scène correspondant au résultat du **Défi d'Atterrissage d'Urgence** de fin de **Mission 2** ([`lore_avaleur_de_mondes.md`](../../lore/lore_avaleur_de_mondes.md)) :
 
 ### Ouverture A — Aux portes de Havre-Vérin *(Succès Éclatant / protégé par Max)*
 - **Situation :** *Le Nadir* a glissé dans une fosse de gravats à deux kilomètres des remparts hydrauliques de **Havre-Vérin**. Le choc a réveillé les capteurs sismiques de la cité.

@@ -52,6 +52,8 @@
                 <nav class="breadcrumbs">
                     <a href="/">Codex</a>
                     <span>/</span>
+                    <a href="campagne_nadir.html" id="docViewerSectionLink" hidden>Chroniques du Nadir</a>
+                    <span id="docViewerSectionSep" hidden>/</span>
                     <span class="current" id="docViewerBreadcrumb">Documentation Pilotage</span>
                 </nav>
             </div>
@@ -437,8 +439,8 @@
                             <li><a href="campagne_nadir.html#camp-pretires" class="nav-item-link"><span>IV. Pré-tirés PJ (5 Recrues)</span></a></li>
                             <li><a href="campagne_nadir.html#camp-acte-0" class="nav-item-link"><span>V. Acte 0 : Recrutés</span></a></li>
                             <li><a href="campagne_nadir.html#camp-mission-1" class="nav-item-link"><span>VI. Mission 1 : Dan Morissherc</span></a></li>
-                            <li><a href="campagne_nadir.html#camp-suite" class="nav-item-link"><span>VII. Mission 2 & L'Avaleur</span></a></li>
-                            <li><a href="campagne_nadir.html#camp-missions-avaleur" class="nav-item-link"><span>VIII. Acte II : Missions & Évasion</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-suite" class="nav-item-link"><span>VII. Mission 2 : Cargo Haman</span></a></li>
+                            <li><a href="campagne_nadir.html#camp-missions-avaleur" class="nav-item-link"><span>VIII. Acte II : L'Avaleur & Missions</span></a></li>
                             <li><a href="campagne_nadir.html#camp-acte-3" class="nav-item-link"><span>IX. Acte III : Janus & Serralis</span></a></li>
                             <li><a href="campagne_nadir.html#camp-but-ultime" class="nav-item-link"><span>X. Acte IV : But Ultime</span></a></li>
                         </ul>
@@ -471,21 +473,26 @@
 
                     <!-- BARRE DE SÉLECTION & OUTILS -->
                     <section class="doc-viewer-toolbar" aria-label="Sélecteur de document">
-                        <div class="doc-viewer-tabs actions-segmented" role="navigation" aria-label="Documents disponibles">
+                        <div class="doc-viewer-tabs actions-segmented" id="docPilotageTabs" role="navigation" aria-label="Documents disponibles">
                             <a href="doc_viewer.html?doc=whats-new" class="actions-seg-btn" data-doc-tab="whats-new" style="text-decoration:none;">What's New (SysRP)</a>
                             <a href="doc_viewer.html?doc=whats-new-campagne" class="actions-seg-btn" data-doc-tab="whats-new-campagne" style="text-decoration:none;">What's New (Campagne)</a>
                             <a href="doc_viewer.html?doc=baseline" class="actions-seg-btn" data-doc-tab="baseline" style="text-decoration:none;">Mécaniques de Base (6f497f7)</a>
                             <a href="doc_viewer.html?doc=readme" class="actions-seg-btn" data-doc-tab="readme" style="text-decoration:none;">README Projet</a>
                         </div>
+                        <div class="doc-viewer-nadir-bar" id="docViewerNadirBar" hidden></div>
                         <div class="doc-viewer-actions">
                             <a id="docRawLink" href="WHATS_NEW.md" target="_blank" rel="noopener noreferrer"
-                                class="action-reset-btn" style="text-decoration:none;">Fichier .md brut ↗</a>
-                            <button type="button" class="action-reset-btn" id="docCopyBtn">Copier Markdown</button>
+                                class="action-reset-btn" style="text-decoration:none;">Brut ↗</a>
+                            <a id="docDownloadLink" href="WHATS_NEW.md" download class="action-reset-btn"
+                                style="text-decoration:none;">⬇ .md</a>
+                            <button type="button" class="action-reset-btn" id="docCopyBtn">Copier</button>
+                            <button type="button" class="action-reset-btn" id="docPrintBtn">🖨 Imprimer</button>
                         </div>
                     </section>
 
                     <!-- RENDU MARKDOWN -->
                     <div id="docViewerBody" class="doc-md-body" aria-live="polite">Chargement du document…</div>
+                    <nav id="docViewerPager" class="doc-viewer-pager" aria-label="Navigation entre scénarios" hidden></nav>
 
                     <div class="codex-signature">
                         <div class="sig-meta">
@@ -521,6 +528,8 @@
                     </ul>
                 </div>
 
+                <div class="inspector-section" id="docViewerResources" hidden></div>
+
                 <div class="inspector-section">
                     <div class="inspector-title">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -551,7 +560,7 @@
                     </div>
                 </div>
 
-                <div class="next-stage-card">
+                <div class="next-stage-card" id="docViewerCta">
                     <h5>Revue Système RP</h5>
                     <p>Consultez l’avancement des tickets d’audit et les chantiers du Codex dans le Kanban RP.</p>
                     <a href="kanban_rp.html" class="btn-step"

@@ -16,6 +16,9 @@ livre: chroniques_nadir
                             <li><strong>Paie variable :</strong> <strong>600 cr/PJ</strong> (standard), <strong>850–1 000 cr/PJ</strong> si négocié, <strong>1 200 cr/PJ</strong> si aucune alarme n'a sonné, plus le butin de l'échoppe.</li>
                             <li><strong>L'Hameçon :</strong> Une diffusion subspatiale mentionne un mandat impérial de <strong>Ferron</strong> contre le croiseur volé (<em>ex-INS Tacitus</em>), juste avant que le Capitaine ne désigne la prochaine cible : le <strong>Cargo Haman</strong>.</li>
                         </ul>
-                        <a href="chroniques_nadir/scenarios/01_mission_1_morissherc.md" download class="tag-pill amber" style="text-decoration:none;display:inline-block;">⬇ Télécharger le scénario MJ complet (01_mission_1_morissherc.md)</a>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                            <a href="doc_viewer.html?doc=nadir:m1" class="tag-pill amber" style="text-decoration:none;display:inline-block;">📖 Lire dans le Codex (Mission 1)</a>
+                            <a href="chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md" download class="tag-pill" style="text-decoration:none;display:inline-block;">⬇ .md</a>
+                        </div>
                     </div>
                     

@@ -49,7 +49,7 @@ Calcul `Livre II §10` : `(6 × 2) − rattrapages = cases` (min `2`).
 
 ### Acte III — Crise Interne : *Brèche en Pont 3 & Incendies* (`5 tours`)
 Pendant que **Babushka** force le passage en Z1, deux impacts de météorites perforent le flanc bâbord du `Pont 3` (`Ingénierie #1` & `Couloir #5`), déclenchant des incendies électriques et coupant l'alimentation des boucliers !
-- **Objectif :** Les PJ doivent courir entre les compartiments en flammes du `Pont 3` (utiliser le plan [`nadir_pont_3_operations.svg`](../plans/nadir_pont_3_operations.svg)), **colmater la brèche** (`Ingénierie Diff 8`), **sauver Max** coincé sous une poutre (`Force / Premiers Soins Std 6`) et **réarmer les tourelles manuelles** pendant que **2 drones/systèmes de maintenance en surcharge** ou des **étincelles de plasma** infligent `2` dégâts/tour dans les zones en feu.
+- **Objectif :** Les PJ doivent courir entre les compartiments en flammes du `Pont 3` (utiliser le plan [`nadir_pont_3_operations.svg`](../../plans/vaisseaux/nadir_pont_3_operations.svg)), **colmater la brèche** (`Ingénierie Diff 8`), **sauver Max** coincé sous une poutre (`Force / Premiers Soins Std 6`) et **réarmer les tourelles manuelles** pendant que **2 drones/systèmes de maintenance en surcharge** ou des **étincelles de plasma** infligent `2` dégâts/tour dans les zones en feu.
 - **Issue :** *Le Nadir* jaillit hors de la Gueule dans un nuage de flammes (`Coque réduite à 40–60 %`, `Livre V §22`), mais vivant, dans l'espace matériel. **Retour par la Zone 1 impossible.**
 
 ---
@@ -91,7 +91,7 @@ Pendant les **5 tours** nécessaires pour verrouiller la fréquence du Trou de V
 
 ### Épilogue Triomphal de la Route C
 - ***Le Nadir* émerge intact au point exact choisi par le Capitaine** (ex. loin des patrouilles de **Ferron** ou près de la cache de la **Ceinture de Janus**).
-- **Pouvoir Unique de Campagne (Acte III & Option Sanctuaire Acte IV) :** Grâce à la **Balise de Fréquence du Portail**, *Le Nadir* est le **seul vaisseau de la galaxie capable de rouvrir le trou de ver dans les deux sens** : l'Avaleur de Mondes devient leur **sanctuaire secret imprenable** face aux escadres de **Ferron** et du **Général-Commodore Kaelen Vance** — et pourra même servir de **refuge introuvable aux Dryades libérées de Serralis** en Acte IV ([`acte_4_but_ultime.md`](acte_4_but_ultime.md)). *(Quelle que soit la route empruntée, le retour en Ceinture de Janus déclenche l'Acte III avec les retrouvailles de **John** du *Starlight Voyager* et la piste de **Serralis** — [`acte_3_janus_serralis.md`](acte_3_janus_serralis.md).)*
+- **Pouvoir Unique de Campagne (Acte III & Option Sanctuaire Acte IV) :** Grâce à la **Balise de Fréquence du Portail**, *Le Nadir* est le **seul vaisseau de la galaxie capable de rouvrir le trou de ver dans les deux sens** : l'Avaleur de Mondes devient leur **sanctuaire secret imprenable** face aux escadres de **Ferron** et du **Général-Commodore Kaelen Vance** — et pourra même servir de **refuge introuvable aux Dryades libérées de Serralis** en Acte IV ([`acte_4_but_ultime.md`](../acte_4_but_ultime/acte_4_but_ultime.md)). *(Quelle que soit la route empruntée, le retour en Ceinture de Janus déclenche l'Acte III avec les retrouvailles de **John** du *Starlight Voyager* et la piste de **Serralis** — [`acte_3_janus_serralis.md`](../acte_3_janus_serralis/acte_3_janus_serralis.md).)*
 
 ---
 

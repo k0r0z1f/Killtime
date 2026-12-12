@@ -2,8 +2,8 @@
 
 > **Statut :** Brouillon de travail — Acte III (`4` Main Quests `M10–M13` + `5` Side Quests `S11–S15`)  
 > **Système cible :** SysRP v0.9.0 (`Livre I §5`, `Livre II §7 & §10`, `Livre V §20 & §22`, `Livre XI §43–45`)  
-> **Références canon :** [`arc_campagne.md`](arc_campagne.md) · [`09_mission_9_point_non_retour.md`](09_mission_9_point_non_retour.md) · [`acte_4_but_ultime.md`](acte_4_but_ultime.md) · [`../../data/atlas_mondes.json`](../../data/atlas_mondes.json)  
-> **Suite directe :** [`acte_4_but_ultime.md`](acte_4_but_ultime.md) (Acte IV — *Un Seul Coup, Deux Buts*)
+> **Références canon :** [`arc_campagne.md`](../../lore/arc_campagne.md) · [`09_mission_9_point_non_retour.md`](../acte_2_avaleur/09_mission_9_point_non_retour.md) · [`acte_4_but_ultime.md`](../acte_4_but_ultime/acte_4_but_ultime.md) · [`atlas_mondes.json`](../../../data/atlas_mondes.json)  
+> **Suite directe :** [`acte_4_but_ultime.md`](../acte_4_but_ultime/acte_4_but_ultime.md) (Acte IV — *Un Seul Coup, Deux Buts*)
 
 ---
 

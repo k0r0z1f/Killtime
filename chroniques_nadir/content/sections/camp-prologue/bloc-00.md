@@ -37,8 +37,8 @@ livre: chroniques_nadir
                     </p>
 
                     <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
-                        <a href="chroniques_nadir/plans/secteur_chroniques_nadir.svg" target="_blank">
-                            <img src="chroniques_nadir/plans/secteur_chroniques_nadir.svg"
+                        <a href="chroniques_nadir/plans/secteur/secteur_chroniques_nadir.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/secteur/secteur_chroniques_nadir.svg"
                                 alt="Carte du secteur de campagne Chroniques du Nadir — Zone 02 (Galaxie d'Aurion) et zoom orbital du Système de Janus"
                                 style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
                         </a>

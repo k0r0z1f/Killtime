@@ -5101,3 +5101,296 @@ table.codex-table tr:hover td, table.data-table tr:hover td {
     border-radius: 10px;
     background: color-mix(in srgb, var(--vital-ruby) 8%, var(--bg-surface));
 }
+
+/* ==========================================================================
+   CAMPAGNE NADIR — VUES RAPIDES & BOÎTE À OUTILS MJ
+   ========================================================================== */
+.camp-view-toolbar {
+    margin: 18px 0 26px;
+}
+
+.camp-view-meta {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.camp-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 16px 0 26px;
+}
+
+.camp-kpi-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+}
+
+.camp-kpi-val {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--arcane-cyan);
+}
+
+.camp-kpi-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.camp-toolbox-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0 16px;
+}
+
+.camp-select,
+.camp-search-input {
+    padding: 7px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+
+.camp-search-input {
+    flex: 1 1 210px;
+    min-width: 180px;
+}
+
+.camp-select:focus,
+.camp-search-input:focus {
+    outline: none;
+    border-color: var(--arcane-cyan);
+}
+
+.camp-count-pill {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+}
+
+.camp-missions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.camp-mission-card {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.camp-mission-resume {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+.camp-mission-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.camp-mission-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.camp-status-badge {
+    flex-shrink: 0;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: 1px solid var(--border-subtle);
+}
+
+.camp-status-badge.is-pret {
+    color: var(--matrix-emerald);
+    border-color: color-mix(in srgb, var(--matrix-emerald) 45%, transparent);
+    background: color-mix(in srgb, var(--matrix-emerald) 12%, transparent);
+}
+
+.camp-status-badge.is-squelette {
+    color: var(--temporal-amber);
+    border-color: color-mix(in srgb, var(--temporal-amber) 45%, transparent);
+    background: color-mix(in srgb, var(--temporal-amber) 12%, transparent);
+}
+
+.camp-status-badge.is-brouillon {
+    color: var(--arcane-cyan);
+    border-color: color-mix(in srgb, var(--arcane-cyan) 45%, transparent);
+    background: color-mix(in srgb, var(--arcane-cyan) 12%, transparent);
+}
+
+.camp-plan-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: var(--bg-canvas);
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+}
+
+.toc-on-page a.is-in-view {
+    color: var(--arcane-cyan);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   LECTEUR DOC VIEWER — BARRE NADIR, PAGER, RESSOURCES LIÉES & IMPRESSION
+   ========================================================================== */
+.doc-viewer-nadir-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 auto;
+}
+
+.doc-viewer-nadir-bar .camp-select {
+    max-width: 100%;
+    min-width: 220px;
+    flex: 1 1 240px;
+}
+
+.doc-viewer-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 28px 0 18px;
+}
+
+.doc-pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.doc-pager-link:hover {
+    border-color: var(--arcane-cyan);
+}
+
+.doc-pager-link.is-next {
+    text-align: right;
+}
+
+.doc-pager-dir {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--arcane-cyan);
+    text-transform: uppercase;
+}
+
+.doc-pager-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.doc-resource-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.doc-resource-list a {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 5px 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+}
+
+.doc-resource-list a:hover {
+    color: var(--arcane-cyan);
+    border-color: var(--arcane-cyan);
+}
+
+.doc-res-role {
+    opacity: 0.78;
+}
+
+.doc-resource-fiche-row {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+}
+
+.doc-resource-fiche-row .doc-resource-main {
+    flex: 1 1 auto;
+}
+
+.doc-resource-fiche-row .doc-resource-dl {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    padding: 5px 9px;
+}
+
+@media (max-width: 640px) {
+    .doc-viewer-pager {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .topbar,
+    .sidebar,
+    .inspector,
+    .doc-viewer-toolbar,
+    .doc-viewer-pager,
+    .codex-signature {
+        display: none !important;
+    }
+
+    .content-wrapper,
+    .main-content,
+    .doc-page {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}

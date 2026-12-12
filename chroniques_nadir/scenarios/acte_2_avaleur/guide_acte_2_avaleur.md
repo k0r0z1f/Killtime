@@ -1,7 +1,7 @@
 # Missions de l'Acte II — Dans le Ventre de l'Avaleur de Mondes
 
 > **Système cible :** SysRP v0.9.0 (`Livre I §5`, `Livre II §7 & §10`, `Livre V §20 & §22`)  
-> **Références :** [`lore_avaleur_de_mondes.md`](lore_avaleur_de_mondes.md) · [`arc_campagne.md`](arc_campagne.md) · [`../plans/avaleur_de_mondes_coupe.svg`](../plans/avaleur_de_mondes_coupe.svg)  
+> **Références :** [`lore_avaleur_de_mondes.md`](../../lore/lore_avaleur_de_mondes.md) · [`arc_campagne.md`](../../lore/arc_campagne.md) · [`avaleur_de_mondes_coupe.svg`](../../plans/secteur/avaleur_de_mondes_coupe.svg)  
 > **Durée cible (Acte II seul) :** `9–15 séances` (`~30–50 h` de jeu, `4–8 semaines` in-game) · **Échelle :** `7` Main Quests (`M3–M9`) + `10` Side Quests (`S1–S10`)
 
 ---
@@ -34,7 +34,7 @@ Pour s'échapper de l'Avaleur de Mondes, l'équipage doit faire progresser **deu
 
 ## 1. Les 5 Gangs de Havre-Vérin
 
-En complément des quatre pouvoirs établis dans [`lore_avaleur_de_mondes.md`](lore_avaleur_de_mondes.md) (**Intendante Mara Vane** du Conseil des Vérins, **Maître-Vérin Borin Keld** de la Guilde d'Ancrage, **Sœur-Courtière Lyra Solis** du marché noir et **Capitaine-Prévôt Drak Hoss** de la Milice), **cinq gangs majeurs** se disputent la cité sur vérins et ses pièces détachées :
+En complément des quatre pouvoirs établis dans [`lore_avaleur_de_mondes.md`](../../lore/lore_avaleur_de_mondes.md) (**Intendante Mara Vane** du Conseil des Vérins, **Maître-Vérin Borin Keld** de la Guilde d'Ancrage, **Sœur-Courtière Lyra Solis** du marché noir et **Capitaine-Prévôt Drak Hoss** de la Milice), **cinq gangs majeurs** se disputent la cité sur vérins et ses pièces détachées :
 
 | Gang | Territoire & Profil | Activités & Ressources | Lien avec les Missions |
 | :--- | :--- | :--- | :--- |

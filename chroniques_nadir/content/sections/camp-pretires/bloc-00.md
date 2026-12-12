@@ -12,8 +12,8 @@ livre: chroniques_nadir
                         l'<a href="appendice_objets.html">Appendice C</a>.
                     </p>
                     <p>
-                        <strong>Import rapide :</strong> téléchargez le fichier <code>.json</code> d'une recrue et
-                        importez-le dans le <a href="fiche_pj.html">Créateur de Fiche PJ</a> (ou glissez-le comme pion sur
-                        la <a href="tables.html">Table VTT</a>).
+                        <strong>Ouverture en 1 clic :</strong> cliquez sur <strong>🪪 Ouvrir dans Fiche PJ</strong> pour
+                        charger directement la recrue dans le <a href="fiche_pj.html">Créateur de Fiche PJ</a> (ou
+                        téléchargez son <code>.json</code> pour la glisser sur la <a href="tables.html">Table VTT</a>).
                     </p>
                     
