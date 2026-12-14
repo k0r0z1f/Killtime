@@ -1,7 +1,7 @@
-# What's New — Changelog Système RP & Plateforme Codex (`v0.9.0`)
+# What's New — Changelog Système RP & Plateforme Codex (`v0.10.0`)
 
-> **Version actuelle : [`v0.9.0`](VERSION)** *(2026-12-05)* · **Baseline mécanique archivée :** commit [`6f497f7`](https://github.com/k0r0z1f/Killtime/commit/6f497f72c92b6d89dc7840fa7dbb92c28a947cdf) ([docs/mecaniques_systeme_rp_6f497f7.md](docs/mecaniques_systeme_rp_6f497f7.md)).  
-> Depuis le `2026-11-26`, le Codex et la plateforme `killtime.studio` suivent un **numéro de version unifié `MAJEUR.MINEUR.PATCH`** piloté depuis la source unique [`VERSION`](VERSION) (synchronisé automatiquement sur les `22` pages par [`tools/build_nav.py`](tools/build_nav.py) et tagué en Git).
+> **Version actuelle : [`v0.10.0`](VERSION)** *(2026-12-14)* · **Baseline mécanique archivée :** commit [`6f497f7`](https://github.com/k0r0z1f/Killtime/commit/6f497f72c92b6d89dc7840fa7dbb92c28a947cdf) ([docs/mecaniques_systeme_rp_6f497f7.md](docs/mecaniques_systeme_rp_6f497f7.md)).  
+> Depuis le `2026-11-26`, le Codex et la plateforme `killtime.studio` suivent un **numéro de version unifié `MAJEUR.MINEUR.PATCH`** piloté depuis la source unique [`VERSION`](VERSION) (synchronisé automatiquement sur les `23` pages via [`js/sidebar.js`](js/sidebar.js) & [`tools/build_nav.py`](tools/build_nav.py) et tagué en Git).
 
 ## Convention de versionnage (`MAJEUR.MINEUR.PATCH`)
 
@@ -13,6 +13,7 @@
 
 ## Sommaire
 
+- [`v0.10.0` (2026-12-14) — Appendice D (Compendium PNJ & Bestiaire), Barre Latérale Unifiée, Fix Ancres & Refonte Mission 1](#v0100--2026-12-14--appendice-d-compendium-pnj--bestiaire-barre-latérale-unifiée-fix-ancres--refonte-mission-1)
 - [`v0.9.0` (2026-12-05) — Refonte Créateur PJ v3, Livre VII `E0–E5`, Combat Live & Passerelle VTT v3](#v090--2026-12-05--refonte-créateur-pj-v3-livre-vii-e0e5-combat-live--passerelle-vtt-v3)
 - [`v0.8.0` (2026-11-26) — VTT Web complet, Pilotage Markdown, SEO/SSR & Versionnage SemVer](#v080--2026-11-26--vtt-web-complet-pilotage-markdown-seossr--versionnage-semver)
 - [`v0.7.0` (2026-11-25) — Audits F2/F5, Livres III–V, Appendice C Objets & Infra (`6f497f7` ➔ `6fd7604`)](#v070--2026-11-25--audits-f2f5-livres-iiiv-appendice-c-objets--infra-6f497f7--6fd7604)
@@ -22,6 +23,24 @@
   - [3. Commit `2a867a6` — Audits F2 & F5, Livre II `§8` & Livre III `§12.1` (`RP-241`, `RP-244`, `RP-131`, `RP-180`)](#3-commit-2a867a6--audits-f2--f5-livre-ii-8--livre-iii-121-rp-241-rp-244-rp-131-rp-180)
   - [4. Commit `76e6dcf` — Appendice C Objets, Board VTT Web & Infra (`RP-250`, `RP-251`, `RP-252`, `VTT-001..045`)](#4-commit-76e6dcf--appendice-c-objets-board-vtt-web--infra-rp-250-rp-251-rp-252-vtt-001045)
   - [5. État des écarts résiduels depuis `6f497f7`](#5-état-des-écarts-résiduels-depuis-6f497f7)
+
+---
+
+## `v0.10.0` — 2026-12-14 : Appendice D (Compendium PNJ & Bestiaire), Barre Latérale Unifiée, Fix Ancres & Refonte Mission 1
+
+*Plage : commits `e3d66b5` ➔ `HEAD` · Tickets clôturés : `RP-259`, `RP-260`, `RP-261` (`board-revue-rp`) et `CAM-026` (`board-campagne-nadir`).*
+
+- **Appendice D : Compendium des PNJ & Bestiaire (`RP-259`, [`appendice_npcs.html`](appendice_npcs.html), [`js/appendice_npcs.js`](js/appendice_npcs.js), [`data/appendice_npcs.json`](data/appendice_npcs.json), [`tools/build_appendice_npcs.py`](tools/build_appendice_npcs.py))** :
+  - **Catalogue unifié (`38` profils)** agrégeant en une source unique les `14` entités du [Livre XII](livre_12.html) et les `24` profils des [Chroniques du Nadir](campagne_nadir.html) (`6` PNJ d'équipage, `5` pré-tirés PJ, `4` adversaires Mission 1 Morissherc, `4` adversaires Mission 2 Cargo Haman et `5` créatures Acte II de l'Avaleur de Mondes), classés en **`6` catégories (`D.1`–`D.6`)**.
+  - **Recherche plein texte pondérée & filtres cumulables :** normalisation sans accent/ligatures (`œ→oe`, raccourci clavier `/`, paramètres `?q=&source=&cat=`), filtres par source/mission, rôle (`Adversaire` / `Allié` / `PJ`), rang de danger, espèce, tranche de PA, bascules `Avec fiche JSON` (`19` profils ouvrables en 1 clic dans `fiche_pj.html`) et `Arcanique / Magie`, 3 densités de cartes, télémétrie live et ancres profondes `#npc-<id>` / `#cat-<id>` avec bouton `🔗 Lien`.
+  - Intégration dans le hub [`index.html`](index.html), la pagination d'[`appendice_objets.html`](appendice_objets.html), [`sitemap.xml`](sitemap.xml) et le garde-fou [`tools/check_liens.py`](tools/check_liens.py) (`336` textes vérifiés).
+- **Enrichissement du Livre XII (`Bestiaire & Menaces`, `#chap-49` / `#chap-52`)** :
+  - Ajout de la sous-section **`49.1` Adversaires de Campagne — Échoppe Morissherc** dans [`data/livre_12.json`](data/livre_12.json) (*Dan Morissherc*, *Herc*, *Moriss*, *Homme de main*) avec badge source **`Campagne du Nadir`**, support d'`id` et `scroll-margin-top` sur `.bestiary-card` ([`js/livre.js`](js/livre.js), [`css/style.css`](css/style.css)), et filtre `Campagne du Nadir (4)` dans le sélecteur interactif du chapitre 52 (`19` entités répertoriées).
+- **Barre latérale unifiée & Correctif rechargement par ancre (`RP-260`)** :
+  - Suppression des `23` menus latéraux HTML dupliqués (`~33 Ko` allégés par page) au profit du composant JS synchrone unique [`js/sidebar.js`](js/sidebar.js) généré depuis les JSON canoniques par [`tools/build_nav.py`](tools/build_nav.py) (`19` groupes `◆`, `00`, `L.I–L.XII`, `A.I–A.IV`, `C.I`).
+  - Correctif du scrollspy dans [`js/codex.js`](js/codex.js) (ignorait les sections `hidden` et écrasait `location.hash` avant le rendu asynchrone JSON) et réalignement post-rendu/images/polices dans [`js/livre.js`](js/livre.js) & [`js/campagne_nadir.js`](js/campagne_nadir.js) pour restaurer fidèlement la position au rechargement (`#camp-mission-1`, `#npc-...`).
+- **Chroniques du Nadir — Refonte Mission 1 & Acte 0 (`CAM-026`, [`v0.1.6`](chroniques_nadir/WHATS_NEW_CAMPAGNE.md))** :
+  - Détail complet dans [`chroniques_nadir/WHATS_NEW_CAMPAGNE.md`](chroniques_nadir/WHATS_NEW_CAMPAGNE.md) : briefing narratif MJ d'ouverture en Mission 1, inversion `6.1` Ordres / `6.2` Carte + carte `PNJ & Relations — Échoppe Morissherc` liée directement à l'Appendice D, migration de la carte d'équipage en Section V (`Acte 0`) et retrait des blocs redondants.
 
 ---
 

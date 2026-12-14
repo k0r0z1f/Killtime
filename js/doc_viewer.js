@@ -12,7 +12,7 @@
             file: 'WHATS_NEW.md',
             navLabel: "What's New (Système RP)",
             badgeTag: 'Pilotage — Nouveautés',
-            badgeStatus: 'v0.9.0',
+            badgeStatus: 'v0.10.0',
             title: "What's New — Changelog Système RP & Codex",
             lead: 'Journal versionné (SemVer) des évolutions mécaniques et plateforme depuis la baseline 6f497f7 jusqu’à la version courante.'
         },
@@ -21,7 +21,7 @@
             file: 'chroniques_nadir/WHATS_NEW_CAMPAGNE.md',
             navLabel: "What's New (Campagne Nadir)",
             badgeTag: 'Campagne I — Chroniques du Nadir',
-            badgeStatus: 'v0.1.5',
+            badgeStatus: 'v0.1.6',
             title: "What's New — Campagne Chroniques du Nadir",
             lead: 'Journal de développement de Chroniques du Nadir (ex-INS Tacitus) : arborescence par Actes, manifeste central, vues MJ, lecteur intégré des scénarios et ouverture directe des fiches.'
         },

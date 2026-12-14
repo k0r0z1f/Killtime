@@ -4506,7 +4506,7 @@ function initCharacterSheet() {
         const metList = METIERS_PAR_EPOQUE[metEp] || METIERS;
         const metTxt = (d.metier && d.metier !== '0') ? ('[' + metEp + '] ' + histTxt(metList, d.metier)) : 'Aucun';
         const eveTxt = (d.evenement && d.evenement !== '0') ? histTxt(EVENEMENTS, d.evenement) : 'Aucun';
-        return `=== FICHE DE PERSONNAGE RP (Codex v0.9.0) ===\n` +
+        return `=== FICHE DE PERSONNAGE RP (Codex v0.10.0) ===\n` +
             `Nom : ${d.name || 'Héros sans nom'}${d.age ? ' | Âge : ' + d.age : ''}${d.sexe ? ' | Sexe : ' + d.sexe : ''}\n` +
             `Espèce : ${rdata.label} | Don racial : ${rdata.gifts[d.gift]} (${rdata.giftNotes[d.gift]})\n` +
             `Monde d'origine : ${d.monde || '—'} | Profil : ${profileSelect.options[profileSelect.selectedIndex].text} | Mode : ${sheetMode === 'evolution' ? 'Évolution en jeu' : 'Création'}\n` +

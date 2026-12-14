@@ -509,10 +509,13 @@ def build_data():
     ids = [n['id'] for n in npcs]
     assert len(ids) == len(set(ids)), 'Doublons IDs detectes : %s' % ids
 
+    ver_path = os.path.join(RACINE, 'VERSION')
+    ver = open(ver_path, encoding='utf-8').read().strip() if os.path.exists(ver_path) else '0.10.0'
+
     return {
         'appendice': 'D',
         'titre': 'Compendium des PNJ & Bestiaire',
-        'version': 1,
+        'version': ver,
         'categories': CATEGORIES,
         'sources': list(SOURCES.values()),
         'npcs': npcs

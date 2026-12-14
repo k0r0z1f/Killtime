@@ -1,7 +1,20 @@
-# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.5`)
+# What's New — Campagne I : *Chroniques du Nadir* (`v0.1.6`)
 
-> **Date : `2026-12-12`** · **Système :** SysRP [`v0.9.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
-> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-025`)
+> **Date : `2026-12-14`** · **Système :** SysRP [`v0.10.0`](../WHATS_NEW.md) · **Livre Campagne :** [`campagne_nadir.html`](../campagne_nadir.html)  
+> **Kanban Campagne :** [`kanban_rp.html`](../kanban_rp.html) (`board-campagne-nadir` — `CAM-001..CAM-026`)
+
+---
+
+## `v0.1.6` — 2026-12-14 : Refonte Mission 1 & Acte 0 + Compendium PNJ (`CAM-026`)
+
+- **Structuration Narrative & Ergonomie MJ de la Mission 1 ([`campagne_nadir.html#camp-mission-1`](../campagne_nadir.html#camp-mission-1)) :**
+  - Inversion de **`6.1` Ordres Reçus & Objectifs des PJ** et **`6.2` Carte Tactique Originale — Échoppe de Dan Morissherc** pour placer les consignes opérationnelles en tête de mission.
+  - Ajout d'un **Briefing Narratif du MJ** (état des lieux à bord et à terre, urgence de l'acheteur à l'aube, fil narratif complet sans redondance avec la visite d'introduction).
+  - Séparation des relations PNJ : carte **`PNJ & Relations — Équipage du Nadir`** déplacée en **Section V (`#camp-acte-0`)**, et carte **`PNJ & Relations — Échoppe Morissherc & Tiers`** intégrée dans **`6.2`** avec liens individuels sur chaque nom vers leur fiche dans le nouveau Compendium PNJ.
+  - Suppression de l'ancien Conducteur MJ redondant et déport des fiches adversaires M1 hors du Livre Campagne (centralisées dans [Livre XII §49.1](../livre_12.html#sec-49-1) et [Appendice D](../appendice_npcs.html#cat-humanoides)).
+- **Intégration au Compendium des PNJ ([`appendice_npcs.html`](../appendice_npcs.html)) & Correctifs Codex :**
+  - Les `24` profils de *Chroniques du Nadir* (équipage, pré-tirés, M1 Morissherc, M2 Cargo Haman, faune Acte II Avaleur) sont désormais indexés dans l'**Appendice D (`A.IV`)** avec recherche plein texte, filtres par mission/source et ancres directes (`#npc-dan-morissherc`, `#npc-herc`, `#npc-moriss`, `#npc-homme-de-main-morissherc`).
+  - Correctif du rechargement par ancre URL (`campagne_nadir.html#camp-mission-1`) et unification du menu latéral via [`js/sidebar.js`](../js/sidebar.js).
 
 ---
 

@@ -4011,6 +4011,22 @@
           "suggestedAsset": "js/sidebar.js",
           "updated": "2026-12-14",
           "details": "DONE 2026-12-14 — 1) Remplacement des 23 menus latéraux HTML dupliqués par un composant JS synchrone unique (js/sidebar.js généré par tools/build_nav.py, ~33 Ko allégés par page) avec détection automatique de la page active et des ancres locales/inter-pages. 2) Correctif du scrollspy (js/codex.js) qui écrasait location.hash avant hydratation async et comptabilisait les sections hidden, plus réalignement post-rendu/images sur ancre (js/livre.js, js/campagne_nadir.js) pour restaurer la position au rechargement (#camp-mission-1, #npc-...)."
+        },
+        {
+          "id": "RP-261",
+          "title": "Release v0.10.0 — What's New SysRP & Campagne v0.1.6, synchro SemVer, README, sitemap & tag v0.10.0",
+          "epic": "Site Codex",
+          "status": "done",
+          "priority": "medium",
+          "order": 258,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "WHATS_NEW.md",
+          "updated": "2026-12-14",
+          "details": "DONE 2026-12-14 — Passage SemVer v0.9.0 -> v0.10.0 (VERSION, tools/build_nav.py sur 23 pages, Appendices A/B/C/D JSON, js/doc_viewer.js, js/tools.js, tactics_index.html), rédaction de WHATS_NEW.md v0.10.0 et chroniques_nadir/WHATS_NEW_CAMPAGNE.md v0.1.6, mise à jour de README.md & sitemap.xml (appendice_npcs.html) et pose du tag Git annoté v0.10.0."
         }
       ]
     },
