@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Thème : application précoce (anti-flash) -->
+    <script src="js/theme-init.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appendice D : Compendium des PNJ & Bestiaire | Codex Universel Système RP</title>
+    <meta name="description"
+        content="Appendice D du Codex Universel Système RP : compendium complet de tous les PNJ, équipages, pré-tirés, adversaires, faunes et entités cosmiques avec recherche plein texte et filtres.">
+    <link rel="canonical" href="https://killtime.studio/appendice_npcs.html">
+
+    <!-- Polices Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Feuille de styles unifiée -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Feuille de styles partagée de l'authentification -->
+    <link rel="stylesheet" href="users/auth.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <!-- ================= TOP BAR ================= -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-toggle-btn" id="mobileToggle" aria-label="Ouvrir le menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+                <a href="/" class="brand">
+                    <div class="brand-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                            <polyline points="2 17 12 22 22 17" />
+                            <polyline points="2 12 12 17 22 12" />
+                        </svg>
+                    </div>
+                    <div class="brand-info">
+                        <h1>Système RP <span class="brand-badge">Codex v0.9.0</span></h1>
+                    </div>
+                </a>
+                <nav class="breadcrumbs">
+                    <a href="/">Codex</a>
+                    <span>/</span>
+                    <span class="current">Appendice D : Compendium des PNJ &amp; Bestiaire</span>
+                </nav>
+            </div>
+
+            <div class="topbar-right">
+                <a href="Killtime/index.html" class="topbar-site-link"
+                    title="Accéder au site officiel Killtime Universe">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 14 14" />
+                    </svg>
+                    <span>Site Killtime</span>
+                </a>
+                <div class="search-trigger" id="searchTrigger">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <span>Rechercher...</span>
+                    <kbd class="search-kbd">Ctrl+K</kbd>
+                </div>
+
+                <!-- Emplacement Authentification & Profil -->
+                <div id="authTopbarSlot">
+                    <button class="auth-trigger-btn" id="authModalTrigger" type="button" title="Connexion au Codex">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                            <polyline points="10 17 15 12 10 7" />
+                            <line x1="15" y1="12" x2="3" y2="12" />
+                        </svg>
+                        <span>Connexion</span>
+                    </button>
+                </div>
+
+                <button class="theme-btn" id="themeToggle" title="Basculer le thème">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ================= WRAPPER ================= -->
+        <div class="content-wrapper">
+
+            <!-- ================= SIDEBAR NAVIGATION ================= -->
+            <aside class="sidebar" id="sidebar"></aside>
+
+            <!-- ================= CONTENU PRINCIPAL (APPENDICE D) ================= -->
+            <main class="main-content" id="compendium-npcs">
+                <article class="doc-page prose">
+                    <header class="doc-header">
+                        <div class="doc-badge-row">
+                            <span class="doc-badge-pill">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                    <circle cx="9" cy="7" r="4" />
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                </svg>
+                                Appendice D — Bestiaire &amp; Personnages
+                            </span>
+                            <span class="doc-badge-pill accent">38 Profils Indexés</span>
+                            <span class="doc-badge-pill live">Codex &amp; Campagnes</span>
+                        </div>
+
+                        <h1 class="doc-title">Appendice D : Compendium des PNJ &amp; Bestiaire</h1>
+                        <p class="doc-lead">
+                            L’intégralité des personnages non-joueurs, adversaires, équipages, recrues pré-tirées,
+                            faunes planétaires, automates et fléaux cosmiques du Système RP et des
+                            <em>Chroniques du Nadir</em> — indexés avec recherche plein texte instantanée, filtres
+                            multi-critères, fiches JSON ouvrables et liens directs.
+                        </p>
+                    </header>
+
+                    <!-- BARRE DE CONTRÔLE INTERACTIVE -->
+                    <section class="actions-toolbar" aria-label="Filtres et recherche du compendium des PNJ">
+                        <div class="actions-search-wrap">
+                            <svg class="actions-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="npcSearch"
+                                placeholder="Rechercher un PNJ, une créature, une mission, une arme, un sort, un rôle (ex. Morissherc, colosse, dryade, disciple, pyromancie)…"
+                                autocomplete="off">
+                            <button type="button" class="actions-search-clear" id="npcSearchClear" hidden
+                                title="Effacer la recherche">&times;</button>
+                        </div>
+
+                        <div class="actions-controls-row">
+                            <label class="actions-select-field">
+                                <span>Trier par</span>
+                                <select id="npcSort">
+                                    <option value="categorie">Catégorie (D.1 – D.6)</option>
+                                    <option value="nom-asc">Nom (A → Z)</option>
+                                    <option value="nom-desc">Nom (Z → A)</option>
+                                    <option value="pa-desc">PA (décroissant)</option>
+                                    <option value="pa-asc">PA (croissant)</option>
+                                    <option value="rang">Rang de danger</option>
+                                    <option value="source">Source</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>Grouper par</span>
+                                <select id="npcGroupBy">
+                                    <option value="categorie">Catégorie (D.1 – D.6)</option>
+                                    <option value="source">Source &amp; Chapitre/Mission</option>
+                                    <option value="rang">Rang de danger</option>
+                                    <option value="role">Rôle (Adversaire / Allié / PJ)</option>
+                                    <option value="none">Aucun (liste plate)</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>Source</span>
+                                <select id="npcFilterSource">
+                                    <option value="all">Toutes sources</option>
+                                    <option value="codex">Livre XII — Bestiaire</option>
+                                    <option value="nadir">Campagne du Nadir (Tout)</option>
+                                    <option value="nadir:m1">Nadir — Mission 1 (Morissherc)</option>
+                                    <option value="nadir:m2">Nadir — Mission 2 (Cargo Haman)</option>
+                                    <option value="nadir:equipage">Nadir — Équipage à bord</option>
+                                    <option value="nadir:pretires">Nadir — Pré-tirés PJ</option>
+                                    <option value="nadir:acte2">Nadir — Faune Acte II Avaleur</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>Rôle</span>
+                                <select id="npcFilterRole">
+                                    <option value="all">Tous rôles</option>
+                                    <option value="adversaire">Adversaire / Menace</option>
+                                    <option value="allie">Allié / Équipage</option>
+                                    <option value="pj">Pré-tiré PJ</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>Rang</span>
+                                <select id="npcFilterRang">
+                                    <option value="all">Tous rangs</option>
+                                    <option value="minion">Rang I — Minion / Sbire</option>
+                                    <option value="regular">Rang II — Régulier</option>
+                                    <option value="elite">Rang III — Élite</option>
+                                    <option value="boss">Boss &amp; Fléau Cosmique</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>Espèce</span>
+                                <select id="npcFilterRace">
+                                    <option value="all">Toutes espèces</option>
+                                </select>
+                            </label>
+
+                            <label class="actions-select-field">
+                                <span>PA / Tour</span>
+                                <select id="npcFilterPa">
+                                    <option value="all">Tous PA</option>
+                                    <option value="low">4–5 PA (Lent / Sbire)</option>
+                                    <option value="mid">6–8 PA (Standard)</option>
+                                    <option value="fast">9–10 PA (Rapide)</option>
+                                    <option value="ultra">11+ PA (Élite / Boss)</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="actions-cat-pills" id="npcCatPills"></div>
+
+                        <div class="actions-toggles">
+                            <div class="actions-toggle-group">
+                                <button type="button" class="actions-toggle-btn" id="npcTogglePreset"
+                                    aria-pressed="false" title="Profils dotés d'une fiche JSON ouvrable dans Fiche PJ">
+                                    Avec fiche JSON
+                                </button>
+                                <button type="button" class="actions-toggle-btn" id="npcToggleMagic"
+                                    aria-pressed="false" title="Profils utilisant la Magie ou la 5e Force">
+                                    Arcanique / Magie
+                                </button>
+                            </div>
+
+                            <div class="actions-segmented" role="group" aria-label="Densité des cartes">
+                                <button type="button" class="actions-seg-btn active"
+                                    id="npcDensityDetailed">Cartes détaillées</button>
+                                <button type="button" class="actions-seg-btn"
+                                    id="npcDensityCompact">Grille compacte</button>
+                                <button type="button" class="actions-seg-btn"
+                                    id="npcDensityClosed">Cartes fermées</button>
+                            </div>
+
+                            <button type="button" class="action-reset-btn" id="npcResetBtn">Réinitialiser</button>
+                        </div>
+
+                        <div class="actions-stats-bar" id="npcCountBar">
+                            Chargement du compendium des PNJ…
+                        </div>
+                    </section>
+
+                    <!-- GRILLE DYNAMIQUE DES CARTES -->
+                    <div id="npcsContainer" aria-live="polite"></div>
+
+                    <div class="codex-signature">
+                        <div class="sig-meta">
+                            <strong>APPENDICE D DU CODEX UNIVERSEL</strong><br>
+                            Compendium Exhaustif des PNJ, Équipages &amp; Menaces<br>
+                            <em>Agrégé depuis le Livre XII et les Chroniques du Nadir — recherche plein texte et fiches JSON.</em>
+                        </div>
+                        <div class="sig-stamp">
+                            <span class="stamp-title">COMPENDIUM HOMOLOGUÉ</span>
+                            <span class="stamp-date">APPENDICE D // CODEX v0.9.0</span>
+                        </div>
+                    </div>
+
+                    <!-- PAGINATION -->
+                    <div class="chapter-pagination">
+                        <a href="appendice_objets.html" class="pagination-btn">
+                            <div>
+                                <div class="pagination-label">Appendice Précédent</div>
+                                <div class="pagination-title">← Appendice C : Compendium des Objets</div>
+                            </div>
+                        </a>
+                        <a href="campagne_nadir.html" class="pagination-btn">
+                            <div>
+                                <div class="pagination-label">Campagne</div>
+                                <div class="pagination-title">Campagne I : Chroniques du Nadir →</div>
+                            </div>
+                        </a>
+                    </div>
+                </article>
+            </main>
+
+            <!-- ================= RIGHT INSPECTOR ================= -->
+            <aside class="inspector">
+                <div class="inspector-section">
+                    <div class="inspector-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6" />
+                            <line x1="8" y1="12" x2="21" y2="12" />
+                            <line x1="8" y1="18" x2="21" y2="18" />
+                            <line x1="3" y1="6" x2="3.01" y2="6" />
+                            <line x1="3" y1="12" x2="3.01" y2="12" />
+                            <line x1="3" y1="18" x2="3.01" y2="18" />
+                        </svg>
+                        Sur cette page
+                    </div>
+                    <ul class="toc-on-page">
+                        <li><a href="#compendium-npcs">Compendium &amp; Filtres</a></li>
+                        <li><a href="#cat-humanoides">D.1 Humanoïdes &amp; Factions</a></li>
+                        <li><a href="#cat-equipage-allies">D.2 Équipage &amp; Alliés</a></li>
+                        <li><a href="#cat-pretires">D.3 Pré-tirés &amp; Recrues PJ</a></li>
+                        <li><a href="#cat-faune-creatures">D.4 Faune &amp; Créatures</a></li>
+                        <li><a href="#cat-cosmiques">D.5 Entités Cosmiques &amp; Disciples</a></li>
+                        <li><a href="#cat-automates">D.6 Automates &amp; Cybernétique</a></li>
+                    </ul>
+                </div>
+
+                <div class="inspector-section">
+                    <div class="inspector-title">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                        Télémétrie PNJ &amp; Bestiaire
+                    </div>
+                    <div class="telemetry-card">
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Total répertorié :</span>
+                            <span class="telemetry-val" id="telNpcTotal">—</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Affichage actuel :</span>
+                            <span class="telemetry-val" id="telNpcShown">—</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Livre XII (Codex) :</span>
+                            <span class="telemetry-val" id="telNpcCodex">—</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Chroniques du Nadir :</span>
+                            <span class="telemetry-val" id="telNpcNadir">—</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Élites &amp; Boss :</span>
+                            <span class="telemetry-val" id="telNpcBoss">—</span>
+                        </div>
+                        <div class="telemetry-row">
+                            <span class="telemetry-label">Fiches JSON PJ :</span>
+                            <span class="telemetry-val" id="telNpcPresets">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="next-stage-card">
+                    <h5>Sources &amp; Table VTT</h5>
+                    <p>Consultez les règles de calibrage dans le Livre XII ou préparez vos scènes dans les Chroniques du Nadir.</p>
+                    <a href="campagne_nadir.html" class="btn-step"
+                        style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+                        <span>Ouvrir Chroniques du Nadir</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+                    <a href="livre_12.html" class="btn-step"
+                        style="text-decoration: none; display: flex; align-items: center; justify-content: space-between;">
+                        <span>Ouvrir Livre XII</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="9 18 15 12 9 6" />
+                        </svg>
+                    </a>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- Scripts partagés & Authentification -->
+    <script src="js/sidebar.js"></script>
+    <script src="js/codex.js"></script>
+    <script src="js/appendice_npcs.js"></script>
+    <script src="users/user_store.js"></script>
+    <script src="users/auth.js"></script>
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

@@ -81,7 +81,7 @@
                 '</span><span class="stat-cell-val' + (s.highlight ? ' highlight' : '') +
                 '">' + s.valeur_html + '</span></div>';
         }).join('');
-        return '<div class="bestiary-card' + (e.classe ? ' ' + e.classe : '') + '">' +
+        return '<div' + (e.id ? ' id="' + e.id + '"' : '') + ' class="bestiary-card' + (e.classe ? ' ' + e.classe : '') + '">' +
             '<div class="bestiary-header"><div class="bestiary-title-group"><h4>' + e.nom_html +
             '</h4><div class="bestiary-meta-sub">' + e.meta_html + '</div></div>' +
             '<span class="danger-level-badge ' + e.rang_classe + '">' + e.rang_html +
@@ -104,6 +104,54 @@
         if (dRef.type === 'bestiaire') return renderBestiaire(dRef);
         if (dRef.type === 'grille_bestiaire') return renderGrilleBestiaire(dRef);
         return errBox('Type inconnu : ' + b.cible);
+    }
+
+    var initialHash = window.location.hash || '';
+    if (initialHash.length > 1 && 'scrollRestoration' in history) {
+        try { history.scrollRestoration = 'manual'; } catch (e) {}
+    }
+
+    function alignHashOnLoad(scope, rawHash) {
+        if (!rawHash || rawHash.length < 2) return;
+        var id;
+        try { id = decodeURIComponent(rawHash.slice(1)); } catch (e) { id = rawHash.slice(1); }
+        var target = document.getElementById(id);
+        if (!target || !target.scrollIntoView) return;
+
+        var cancelled = false;
+        var cancel = function () { cancelled = true; };
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (ev) {
+            window.addEventListener(ev, cancel, { once: true, passive: true, capture: true });
+        });
+        setTimeout(cancel, 3000);
+
+        function jump() {
+            if (cancelled) return;
+            if (window.lockCodexSpyHash) window.lockCodexSpyHash(400);
+            target.scrollIntoView({ behavior: 'auto', block: 'start' });
+            if (window.refreshCodexSpy) window.refreshCodexSpy();
+        }
+
+        jump();
+        if (window.requestAnimationFrame) {
+            requestAnimationFrame(function () {
+                jump();
+                requestAnimationFrame(jump);
+            });
+        }
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(jump);
+        }
+        if (document.readyState !== 'complete') {
+            window.addEventListener('load', jump, { once: true });
+        }
+        scope.querySelectorAll('img').forEach(function (img) {
+            if (img.complete) return;
+            if (target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING) {
+                img.addEventListener('load', jump, { once: true });
+                img.addEventListener('error', jump, { once: true });
+            }
+        });
     }
 
     async function boot() {
@@ -143,9 +191,12 @@
                 try { window[hook](); } catch (e2) { /* page lisible quand même */ }
             }
         });
-        if (location.hash) {
-            var target = document.getElementById(location.hash.slice(1));
-            if (target && target.scrollIntoView) target.scrollIntoView();
+        scope.dataset.livreReady = '1';
+        var hashNow = window.location.hash || initialHash;
+        if (hashNow && hashNow.length > 1) {
+            alignHashOnLoad(scope, hashNow);
+        } else if (window.refreshCodexSpy) {
+            window.refreshCodexSpy();
         }
     }
 

@@ -99,5 +99,20 @@ livre: chroniques_nadir
                         </div>
                     </div>
 
+                    <div class="spec-card" style="margin: 16px 0;">
+                        <div class="spec-card-top">
+                            <div class="spec-card-title">PNJ &amp; Relations — Équipage du Nadir</div>
+                            <div class="spec-card-world">Commanditaires &amp; Soutiens à bord</div>
+                        </div>
+                        <ul style="margin: 8px 0 0; padding-left: 18px;">
+                            <li><strong>Le Capitaine :</strong> Autorité absolue, balafré et capuchonné, toujours distant (retiré dans ses quartiers clos <em>Pont 2 #2</em> hors briefing/débriefing). Accorde sa confiance entière à <strong>Sara</strong> et porte une dette silencieuse envers <strong>Darena</strong> (libérée jadis de l'esclavagisme impérial — <em>secret MJ</em>).</li>
+                            <li><strong>Sara :</strong> Bras droit très proche du Capitaine, combattante aux cheveux pourpres et recruteuse des PJ. Gère l'intégration, les postes, l'armurerie (<em>Pont 2 #6</em>) et jauge les recrues (en Mission 1, un coup fantôme ou le carnet de receleur de Dan renforce nettement son estime).</li>
+                            <li><strong>Max :</strong> Chef mécanicien chaleureux et bourru (<em>Pont 3 #1–#2</em>), guide de la visite. Fier du vaisseau mais hanté par l'avarie du convertisseur Warp qu'il n'ose plus bricoler seul — prêt à recevoir en privé la recrue qui réussit son diagnostic supervisé.</li>
+                            <li><strong>Babushka :</strong> Pilote militaire sèche et laconique (<em>Pont 1 #1</em> &amp; <em>Le Vesper</em>). Jauge les recrues avec rigueur et assure les approches furtives, la veille radio et les exfiltrations d'urgence sans sentimentalisme.</li>
+                            <li><strong>Gunther :</strong> Médecin cynique en sarrau taché et lunettes fumées (<em>Pont 3 #4</em>). Relève les constantes des recrues et fournit une seringue de soins ; travaille souvent avec les onguents de Darena.</li>
+                            <li><strong>Darena :</strong> Dryade de la serre hydroponique (<em>Pont 4 #1</em>), volontairement tue par le Capitaine au briefing. Elle purifie l'air du bord et inspire un profond respect à Max, qui exige le silence complet à quai ; douce et perceptive, elle sent « l'orage qui approche ».</li>
+                        </ul>
+                    </div>
+
                     <hr class="doc-divider">
                     

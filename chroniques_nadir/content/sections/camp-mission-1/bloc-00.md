@@ -13,21 +13,50 @@ livre: chroniques_nadir
                         de Mondes</strong>.
                     </p>
 
-                    <h3>6.1 Carte Tactique Originale — Échoppe de Dan Morissherc</h3>
-                    <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
-                        <a href="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg" target="_blank">
-                            <img src="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg"
-                                alt="Mission 1 — Carte tactique de l'échoppe de Dan Morissherc (SysRP v0.9.0)"
-                                style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
-                        </a>
-                        <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);">
-                            <strong>Plan tactique original (1 case = 1,5 m)</strong> — Zone #1 Rue principale &amp; glisseur,
-                            #2 Ruelle de service ouest, #3 Salle de vente &amp; comptoir blindé (+2 Déf.), #4 Arrière-boutique
-                            &amp; coffre du <em>régulateur nytharite</em>, #5 Couloir secours &amp; boîtier d'alarme (T+4).
-                        </figcaption>
-                    </figure>
+                    <div class="callout temporal" style="margin: 16px 0;">
+                        <div class="callout-header">Briefing Narratif du MJ — État des Lieux, Enjeux &amp; Fil de la Mission</div>
+                        <div class="callout-body">
+                            <p style="margin-top: 0;">
+                                <strong>État des lieux (à bord &amp; à terre) :</strong> <em>Le Nadir</em> (ex-<em>INS Tacitus</em>,
+                                croiseur furtif Warp volé sur les chantiers impériaux de <strong>Ferron</strong>) tourne au ralenti
+                                dans un système frontalier des <strong>Marges d'Aurion</strong>, hors juridiction impériale directe.
+                                Son équipage historique est trop réduit pour manœuvrer seul : <strong>Sara</strong> vient donc de
+                                recruter les PJ via une annonce promettant un salaire généreux mais variable. Côté technique, le
+                                vaisseau manque d'un <strong>régulateur de flux nytharite</strong> (cylindre blindé de 30 cm / 6 kg en
+                                mallette antichoc, numéro de série impérial grossièrement limé) pour stabiliser ses circuits
+                                auxiliaires — sans que cette pièce ne règle pour autant la dérive profonde du <strong>convertisseur
+                                Warp</strong> (<em>Pont 3 #2</em>), vrai fusil de Tchekhov de la Mission 2.
+                            </p>
+                            <p>
+                                <strong>La cible &amp; l'urgence :</strong> Dans le quartier bas humide de l'avant-poste marchand
+                                voisin, le prêteur sur gages fortifié <strong><em>Morissherc — Prêts &amp; Pièces</em></strong> sert
+                                de couverture à un receleur local qui a racheté ce régulateur à un ferrailleur après le passage de
+                                convois impériaux. La pièce est déjà promise <strong>dès l'aube</strong> à un mystérieux acheteur
+                                privé en manteau gris. Le Capitaine confie le coup aux recrues pour trois raisons : leurs visages sont
+                                inconnus sur le port, l'équipage d'origine doit préparer l'appareillage, et c'est un baptême du feu
+                                idéal pour tester leur sang-froid.
+                            </p>
+                            <p style="margin-bottom: 0;">
+                                <strong>Fil narratif complet :</strong> Une fois l'accueil et la visite du vaisseau bouclés (<a href="#camp-acte-0">Section V</a>),
+                                la mission s'ouvre en salle de conférence (<em>Pont 2 #1</em>) avec la remise de l'ordre d'opération
+                                par le Capitaine et <strong>Sara</strong>, un rapide passage équipement (communicateurs chiffrés, grenade
+                                flash, seringue de Gunther) et l'embarquement sur <em>Le Vesper</em>. <strong>Babushka</strong> dépose ensuite les PJ à terre en mode <em>Blackout</em>. Devant l'échoppe (caméra dôme cassée, garde négligent en ruelle ouest,
+                                boîtier d'alarme silencieuse visible au fond), le groupe choisit librement son approche :
+                                <strong>bluff/négociation</strong> au comptoir (3 000 cr exigés, échange truqué possible),
+                                <strong>infiltration par la ruelle</strong> jusqu'au coffre <code>#4</code>, <strong>assaut
+                                coordonné</strong> ou sabotage créatif. Si le feu éclate, toute la tension repose sur deux leviers :
+                                <strong>Moriss</strong> qui fonce sur l'alarme (<code>T+4</code> avant la milice) et
+                                <strong>Herc</strong> qui verrouille l'arche — la chute du colosse faisant aussitôt plier Dan, qui
+                                livre le code du coffre (<code>4-7-9-Bêta</code>) pour sauver sa peau. Après extraction calme
+                                (<em>« Éclipse »</em>) ou chaude (<em>« Chaud »</em>), le retour à bord valide l'installation du
+                                régulateur, l'éventuel rendez-vous privé avec Max, la paie variable et l'annonce au petit matin d'un
+                                <strong>avis de recherche impérial de Ferron</strong> qui précipite l'abordage du <strong>Cargo
+                                Haman</strong> (Mission 2).
+                            </p>
+                        </div>
+                    </div>
 
-                    <h3>6.2 Ordres Reçus &amp; Objectifs des PJ (Contrat Morissherc)</h3>
+                    <h3>6.1 Ordres Reçus &amp; Objectifs des PJ (Contrat Morissherc)</h3>
                     <div class="callout" style="margin: 16px 0;">
                         <div class="callout-header">Ordre d'Opération #01 — Bordereau Tactique du Nadir</div>
                         <div class="callout-body">
@@ -42,41 +71,49 @@ livre: chroniques_nadir
                         </div>
                     </div>
 
-                    <h3>6.3 Conducteur MJ en 3 Actes (3 h 00)</h3>
-                    <div class="cards-grid-2" style="margin: 16px 0;">
-                        <div class="spec-card" style="margin: 0;">
-                            <div class="spec-card-top">
-                                <div class="spec-card-title">Acte I — Recrutés &amp; Visite (35 min)</div>
-                                <div class="spec-card-world">À bord du Nadir · Ponts 2–4</div>
-                            </div>
-                            <ul style="margin: 8px 0 0; padding-left: 18px;">
-                                <li><strong>Briefing (Pont 2 #1) :</strong> Le Capitaine balafré offre <strong>600–1 200 cr/PJ</strong> pour récupérer le régulateur nytharite.</li>
-                                <li><strong>Fusil de Tchekhov (Pont 3 #2) :</strong> Max montre l'avarie latente du convertisseur Warp (<em>Ingénierie Standard 6</em>).</li>
-                                <li><strong>Découverte de Darena (Pont 4 #1) :</strong> Rencontre imprévue de la dryade mage dans les Hydroponics.</li>
-                            </ul>
+                    <h3>6.2 Carte Tactique Originale — Échoppe de Dan Morissherc</h3>
+                    <figure class="spec-card" style="margin: 16px 0; padding: 12px;">
+                        <a href="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg" target="_blank">
+                            <img src="chroniques_nadir/plans/missions/mission_1_echoppe_morissherc.svg"
+                                alt="Mission 1 — Carte tactique de l'échoppe de Dan Morissherc (SysRP v0.9.0)"
+                                style="width: 100%; border-radius: 6px; border: 1px solid var(--border-subtle);">
+                        </a>
+                        <figcaption style="margin-top: 8px; font-size: 0.85rem; color: var(--text-secondary);">
+                            <strong>Plan tactique original (1 case = 1,5 m)</strong> — Zone #1 Rue principale &amp; glisseur,
+                            #2 Ruelle de service ouest, #3 Salle de vente &amp; comptoir blindé (+2 Déf.), #4 Arrière-boutique
+                            &amp; coffre du <em>régulateur nytharite</em>, #5 Couloir secours &amp; boîtier d'alarme (T+4).
+                        </figcaption>
+                    </figure>
+
+                    <div class="spec-card" style="margin: 16px 0;">
+                        <div class="spec-card-top">
+                            <div class="spec-card-title">PNJ &amp; Relations — Échoppe Morissherc &amp; Tiers</div>
+                            <div class="spec-card-world">Cibles, Employés &amp; Pressions locales</div>
                         </div>
-                        <div class="spec-card" style="margin: 0;">
-                            <div class="spec-card-top">
-                                <div class="spec-card-title">Acte II — Reconnaissance &amp; Approche (50 min)</div>
-                                <div class="spec-card-world">Défis Hors-Combat (§7)</div>
-                            </div>
-                            <ul style="margin: 8px 0 0; padding-left: 18px;">
-                                <li><strong>Voie A (Bluff / Négo) :</strong> <em>Observation Facile 4</em> + <em>Communication/Subterfuge Standard 6</em> pour entrer face au comptoir.</li>
-                                <li><strong>Voie B (Infiltration ruelle) :</strong> <em>Discrétion Standard 6</em> (#2), puis <em>Subterfuge/Ingénierie Difficile 8</em> (porte latérale, alarme #5, coffre #4).</li>
-                                <li><strong>Voie C (Assaut coordonné) :</strong> <em>Stratégie Facile 4</em> : tenaille Rue/Ruelle avec <strong>+1d</strong> à l'Initiative au Tour 1.</li>
-                            </ul>
-                        </div>
+                        <ul style="margin: 8px 0 0; padding-left: 18px;">
+                            <li><strong><a href="appendice_npcs.html#npc-dan-morissherc">Dan Morissherc</a> (46 ans · Patron receleur, Zone #3) :</strong> Commerçant cynique, avide mais lâche derrière son comptoir blindé. Toute son assurance repose sur <strong>Herc</strong> : si son colosse tombe, Dan capitule aussitôt et taira le passage des PJ à la milice pour ne pas avoir à justifier l'origine impériale du régulateur.</li>
+                            <li><strong><a href="appendice_npcs.html#npc-herc">Herc</a> (34 ans · Garde du corps, arche #3/#4) :</strong> Colosse taciturne (<code>CAP 8 / MAX 20</code>) et fidèle molosse personnel de Dan. Peu bavard et sans finesse tactique, il bloque physiquement l'arrière-boutique tant qu'il tient debout.</li>
+                            <li><strong><a href="appendice_npcs.html#npc-moriss">Moriss</a> (29 ans · Comptable &amp; guetteur, Zone #4/#5) :</strong> Second nerveux et fragile (<code>CAP 2 / MAX 5</code>), l'œil rivé sur la rue et la main près du boîtier d'alarme. Obéit à Dan par habitude mais panique dès qu'on le menace directement.</li>
+                            <li><strong><a href="appendice_npcs.html#npc-homme-de-main-morissherc">Hommes de main</a> (G1 ruelle #2 · G2 rue #1 à 4 PJ) :</strong> Petits malfrats loués à la soirée, peu motivés et sans réelle loyauté envers Dan (G1 fume et bâille dans la ruelle). Se replient ou fuient dès que l'affaire tourne mal ou que le patron cède.</li>
+                            <li><strong>Tiers hors-champ :</strong> L'<strong>acheteur en manteau gris</strong> attendu à l'aube (paie en lingots propres, cité sur le carnet de receleur) fixe le compte à rebours nocturne ; la <strong>Milice du port</strong> (2 gardes en <code>T+4</code> si alarme) incarne le risque d'escalade vers les patrouilles impériales de Ferron.</li>
+                        </ul>
+                        <div style="margin-top:10px;"><a href="appendice_npcs.html#cat-humanoides" class="tag-pill amber" style="text-decoration:none;display:inline-block;">📖 Fiches de combat dans le Compendium PNJ (Appendice D)</a></div>
                     </div>
 
-                    <div class="callout warning" style="margin: 16px 0;">
-                        <div class="callout-header">Acte III (75 min) — Escarmouche, Alarme Tour 4 &amp; Reddition</div>
-                        <div class="callout-body">
-                            <strong>Étalonnage :</strong> À <strong>3 PJ</strong>, déployez Dan, Herc, Moriss et 1 Homme de main (G1 ruelle). À <strong>4 PJ</strong>, ajoutez G2 dans la rue (#1).<br>
-                            <strong>Compte à rebours :</strong> Au Tour 1, Moriss tente d'atteindre le boîtier (#5). Si l'alarme est déclenchée, 2 miliciens débarquent à la fin du <strong>Tour 4</strong>.<br>
-                            <strong>Condition non-létale :</strong> Dès que <strong>Herc</strong> est mis à terre ou hors de combat, <strong>Dan</strong> négocie sa reddition et livre le code du coffre en échange de sa vie.
+                    <h3>6.3 Épilogue &amp; Hameçon vers la Mission 2 (20 min)</h3>
+                    <div class="spec-card" style="margin: 16px 0;">
+                        <div class="spec-card-top">
+                            <div class="spec-card-title">Sortie de Scène &amp; Amorçage</div>
+                            <div class="spec-card-world">Scénario MJ complet : 01_mission_1_morissherc.md (ordres, dialogues &amp; butin)</div>
+                        </div>
+                        <ul style="margin: 8px 0 10px; padding-left: 18px;">
+                            <li><strong>Diagnostic de Max :</strong> Le régulateur nytharite stabilise les sous-systèmes du <em>Nadir</em>, mais le journal diagnostic révèle une oscillation persistante sur le bloc Warp.</li>
+                            <li><strong>Paie variable :</strong> <strong>600 cr/PJ</strong> (standard), <strong>850–1 000 cr/PJ</strong> si négocié, <strong>1 200 cr/PJ</strong> si aucune alarme n'a sonné, plus le butin de l'échoppe.</li>
+                            <li><strong>L'Hameçon :</strong> Une diffusion subspatiale mentionne un mandat impérial de <strong>Ferron</strong> contre le croiseur volé (<em>ex-INS Tacitus</em>), juste avant que le Capitaine ne désigne la prochaine cible : le <strong>Cargo Haman</strong>.</li>
+                        </ul>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                            <a href="doc_viewer.html?doc=nadir:m1" class="tag-pill amber" style="text-decoration:none;display:inline-block;">📖 Lire dans le Codex (Mission 1)</a>
+                            <a href="chroniques_nadir/scenarios/acte_1_contrebande/01_mission_1_morissherc.md" download class="tag-pill" style="text-decoration:none;display:inline-block;">⬇ .md</a>
                         </div>
                     </div>
-
-                    <h3>6.4 Adversaires de la Mission 1 (Fiches v0.9.0)</h3>
-                    <hr class="doc-divider">
                     

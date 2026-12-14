@@ -1,0 +1,2616 @@
+{
+ "appendice": "D",
+ "titre": "Compendium des PNJ & Bestiaire",
+ "version": 1,
+ "categories": [
+  {
+   "id": "humanoides",
+   "code": "D.1",
+   "nom": "Humanoïdes & Factions",
+   "nav": "D.1 Humanoïdes & Factions",
+   "ton": "amber",
+   "description": "Bandits, assassins, receleurs, mercenaires et factions armées du multivers et des Marges d'Aurion."
+  },
+  {
+   "id": "equipage-allies",
+   "code": "D.2",
+   "nom": "Équipage & Alliés",
+   "nav": "D.2 Équipage & Alliés",
+   "ton": "cyan",
+   "description": "Commandement, spécialistes et alliés permanents à bord du croiseur furtif Le Nadir."
+  },
+  {
+   "id": "pretires",
+   "code": "D.3",
+   "nom": "Pré-tirés & Recrues PJ",
+   "nav": "D.3 Pré-tirés & Recrues PJ",
+   "ton": "emerald",
+   "description": "Recrues jouables prêtes à déployer pour les playtests et l'ouverture des Chroniques du Nadir."
+  },
+  {
+   "id": "faune-creatures",
+   "code": "D.4",
+   "nom": "Faune & Créatures",
+   "nav": "D.4 Faune & Créatures",
+   "ton": "ruby",
+   "description": "Monstres telluriques d'Hybris, guerriers indigènes et faune dimensionnelle de l'Avaleur de Mondes."
+  },
+  {
+   "id": "cosmiques",
+   "code": "D.5",
+   "nom": "Entités Cosmiques & Disciples",
+   "nav": "D.5 Entités & Disciples",
+   "ton": "violet",
+   "description": "Prédateurs du continuum et armes antithermodynamiques projetées par Capricius."
+  },
+  {
+   "id": "automates",
+   "code": "D.6",
+   "nom": "Automates & Cybernétique",
+   "nav": "D.6 Automates & Cybernétique",
+   "ton": "cyan",
+   "description": "Drones autonomes, sentinelles de sécurité et unités bioniques de traque."
+  }
+ ],
+ "sources": [
+  {
+   "id": "codex",
+   "label": "Livre XII — Bestiaire",
+   "ton": "cyan"
+  },
+  {
+   "id": "nadir",
+   "label": "Campagne du Nadir",
+   "ton": "amber"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "bandit-1-epeiste",
+   "nom": "Bandit #1 — L'Épéiste de Grand Chemin",
+   "nom_html": "Bandit #1 — L'Épéiste de Grand Chemin",
+   "meta": "Humanoïde // Combattant Régulier de Corps-à-Corps",
+   "meta_html": "Humanoïde // Combattant Régulier de Corps-à-Corps",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Régulier",
+   "source": "codex",
+   "source_sous": "Chapitre 49",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-49",
+   "source_ton": "cyan",
+   "race": "Humain",
+   "pa": 7,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Coupe-jarret agile et opportuniste. Vêtu d'un pourpoint de cuir bouilli et armé d'une épée longue en acier forgé. Il cherche le contact rapproché, vise les organes vitaux et conserve systématiquement des PA pour contre-attaquer à l'épée.",
+   "stats": [
+    {
+     "label_html": "Force [Pilier 1]",
+     "valeur_html": "4 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Charisme [Pilier 2]",
+     "valeur_html": "4 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Magie",
+     "valeur_html": "0",
+     "highlight": false
+    },
+    {
+     "label_html": "Vision/Ouïe",
+     "valeur_html": "6 / 5",
+     "highlight": false
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "7 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "6 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "15 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "0",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Tactique Martiale &amp; Arsenal :</h5>\n                            <strong>Épée longue d'acier :</strong> Dégâts 2D. Jet d'attaque : <strong>1d6</strong>\n                            (Entraîné en Maniement des armes &bull; Maniement de l'épée).<br>\n                            <strong>Coup précis au Cœur :</strong> Coûte 3 PA. Inflige un malus de -1 au jet d'attaque,\n                            mais en cas d'impact réussi, les dégâts sont doublés et appliqués directement au torse.<br>\n                            <strong>Parade Riposte :</strong> Coûte 2 PA en réaction. Dé de parade : 1d6. En cas de\n                            parade réussie avec différentiel &ge; 2, le bandit contre-attaque gratuitement !\n                        </div>",
+   "tags": [
+    "bandit",
+    "epeiste",
+    "corps a corps",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "bandit-2-arcaniste",
+   "nom": "Bandit #2 — L'Arcaniste d'Embuscade",
+   "nom_html": "Bandit #2 — L'Arcaniste d'Embuscade",
+   "meta": "Humanoïde // Magicien Déchu • Pyromancie & Gravité",
+   "meta_html": "Humanoïde // Magicien Déchu &bull; Pyromancie &amp; Gravité",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Régulier Arcanique",
+   "source": "codex",
+   "source_sous": "Chapitre 49",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-49",
+   "source_ton": "cyan",
+   "race": "Humain",
+   "pa": 8,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Ancien étudiant d'académie ayant fui les règles impériales pour rejoindre la pègre. Maîtrise une <strong>Magie de rang 7</strong> axée sur la compression gravitationnelle et les gerbes enflammées. Reste en retrait pour bombarder les héros.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "3 (1d2+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "3 (1d2+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "3 (1d2+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "4 (1d4)",
+     "highlight": true
+    },
+    {
+     "label_html": "Charisme",
+     "valeur_html": "1 (1d2-1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "4 (1d4)",
+     "highlight": true
+    },
+    {
+     "label_html": "Magie",
+     "valeur_html": "7 (1d8)",
+     "highlight": true
+    },
+    {
+     "label_html": "Vision/Ouïe",
+     "valeur_html": "6 / 3",
+     "highlight": false
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "8 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "6 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "15 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "0",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Sortilèges Préparés :</h5>\n                            <strong>Étreinte de Gravité (Coût : 2 PA) :</strong> Portée 12m. Jet d'attaque Magie 1d8.\n                            Inflige 3 dégâts résiduels de compression et plaque la cible au sol (statut <em>À\n                                Terre</em>).<br>\n                            <strong>Souffle Igné (Coût : 3 PA) :</strong> Zone conique de 4 mètres. 4 dégâts de feu + état <em>Enflammé</em> (2 dégâts de brûlure par tour).<br>\n                            <strong>Bouclier de Répulsion (Réaction : 2 PA) :</strong> Ajoute +3 à son jet défensif face\n                            aux projectiles physiques.\n                        </div>",
+   "tags": [
+    "bandit",
+    "arcaniste",
+    "mage",
+    "pyromancie",
+    "gravite",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "bandit-3-tireur",
+   "nom": "Bandit #3 — Le Tireur d'Élite Végétal",
+   "nom_html": "Bandit #3 — Le Tireur d'Élite Végétal",
+   "meta": "Humanoïde // Tireur Embusqué • Prise d'Otage",
+   "meta_html": "Humanoïde // Tireur Embusqué &bull; Prise d'Otage",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Tireur d'Élite",
+   "source": "codex",
+   "source_sous": "Chapitre 49",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-49",
+   "source_ton": "cyan",
+   "race": "Végétal / Sylvain",
+   "pa": 10,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Chasseur impitoyable embusqué en hauteur ou derrière des murets de pierre. Doté d'une <strong>Rapidité exceptionnelle (4)</strong> et d'un total colossal de <strong>10 PA</strong>. Il prépare ses tirs pour interrompre les sorts des PJ et n'hésite pas à capturer un allié pour forcer une reddition.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "4 (1d4)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "3 (1d2+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "4 (1d4)",
+     "highlight": true
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "3 (1d2+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Charisme",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Magie",
+     "valeur_html": "0",
+     "highlight": false
+    },
+    {
+     "label_html": "Vision/Ouïe",
+     "valeur_html": "3 / 5",
+     "highlight": false
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "6 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "15 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "0",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Tactique de Tir &amp; Saisie :</h5>\n                            <strong>Carabine à Verrou Impériale :</strong> Dégâts 3D. Portée 25 cases. Dé de tir :\n                            <strong>1d6</strong>.<br>\n                            <strong>Tir Préparé en Interruption :</strong> Dépense 4 PA au tour N pour préparer un tir\n                            réflexe dès qu'un ennemi sort de son couvert ou amorce une incantation.<br>\n                            <strong>Manœuvre de Prise d'Otage :</strong> Si un PJ ou PNJ adjacent est à terre ou\n                            essoufflé, le tireur dépense 6 PA pour lui coller le canon sur la tempe. Toute action\n                            offensive amie exige un jet sous peine d'exécution immédiate !\n                        </div>",
+   "tags": [
+    "bandit",
+    "tireur",
+    "sniper",
+    "vegetal",
+    "arc",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "petite-merde-minion",
+   "nom": "La « Petite Merde » (Minion Standard)",
+   "nom_html": "La « Petite Merde » (Minion Standard)",
+   "meta": "Larbins // Miliciens paniqués, bandits conscrits, gobelinoïdes",
+   "meta_html": "Larbins // Miliciens paniqués, bandits conscrits, gobelinoïdes",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "minion",
+   "rang_classe": "minion",
+   "rang_html": "Rang I &bull; Minion",
+   "source": "codex",
+   "source_sous": "Chapitre 49",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-49",
+   "source_ton": "cyan",
+   "race": "Divers",
+   "pa": 5,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Profil canonique universel pour la racaille et les gardes de bas étage. Dépourvu d'entraînement sérieux, ce profil sert à saturer l'espace lors des assauts de groupe.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "1 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Charisme",
+     "valeur_html": "1 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "1 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "4 dégâts",
+     "highlight": false
+    },
+    {
+     "label_html": "Seuil Létal",
+     "valeur_html": "10 dégâts",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Règle de Combat Hachoir :</h5>\n                            Armé d'un gourdin (1D) ou d'un pistolet rouillé (2D). Dé d'attaque : <strong>1d2</strong>.\n                            Dès qu'une Petite Merde subit &ge; 4 dégâts en une seule attaque, elle est instantanément\n                            neutralisée sans jet d'agonie.\n                        </div>",
+   "tags": [
+    "minion",
+    "sbire",
+    "larbin",
+    "milicien",
+    "petite merde",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "illumo-tueur-fou",
+   "nom": "Illumo, le Tueur Fou",
+   "nom_html": "Illumo, le Tueur Fou",
+   "meta": "Humanoïde d'Élite // Assassin Pyromancien • 56 ans",
+   "meta_html": "Humanoïde d'Élite // Assassin Pyromancien &bull; 56 ans",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "Rang III &bull; Boss Assassin",
+   "source": "codex",
+   "source_sous": "Chapitre 49",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-49",
+   "source_ton": "cyan",
+   "race": "Humain",
+   "pa": 10,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Individu trapu au visage balafré et brûlé au troisième degré. Ayant erré toute sa jeunesse dans des désolations arides, Illumo a développé une affinité innée avec un <strong>Feu Arcanique blanc hyper-destructeur</strong>. Spécialiste des infiltrations de bases fortifiées et des assassinats de cibles sous haute protection.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "5 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "5 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "4 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "4 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Charisme",
+     "valeur_html": "1 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Magie (Feu)",
+     "valeur_html": "8 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "8 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "20 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "2 PM",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Pouvoirs d'Assassinat Pyromantique :</h5>\n                            <strong>Dague d'Obsidienne Chauffée à Blanc :</strong> Dégâts 3D + 2 dégâts de brûlure\n                            résiduelle.<br>\n                            <strong>Combustion Spontanée Spatiale (4 PA) :</strong> Illumo désigne une cible à vue\n                            (portée 18m). Les vêtements et armures de la cible s'enflamment spontanément sans jet de\n                            projectile. Inflige 5 dégâts + état <em>Enflammé</em>.<br>\n                            <strong>Foulée de Cendres (2 PA) :</strong> Téléportation de 6 cases à travers un nuage de\n                            braises aveuglant (les assaillants adjacents subissent l'état <em>Aveuglé</em> pour 1 tour).\n                        </div>",
+   "tags": [
+    "assassin",
+    "pyromancien",
+    "boss",
+    "dague",
+    "obsidienne",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "bete-hybris",
+   "nom": "La Bête d'Hybris (The Beast)",
+   "nom_html": "La Bête d'Hybris (The Beast)",
+   "meta": "Monstre Primal Légendaire // Gardien des Falaises d'Haliriel",
+   "meta_html": "Monstre Primal Légendaire // Gardien des Falaises d'Haliriel",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Boss Suprême &bull; Rang III",
+   "source": "codex",
+   "source_sous": "Chapitre 50",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-50",
+   "source_ton": "cyan",
+   "race": "Faune d'Hybris",
+   "pa": 13,
+   "cap": 12,
+   "max_letal": 30,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Colosse bipède de 4 mètres de haut à la fourrure noire et dense, doté d'une musculature prodigieuse et d'imposants crocs en dents de sabre. D'abord perçue comme un prédateur sanguinaire traquant les intrus dans les cols gelés du Nord, elle s'avère être un <strong>gardien initiatique millénaire</strong> testant la trempe des porteurs de la Cinquième Force. Même criblée de balles et la fourrure calcinée par les flammes pyrocinétiques, elle continue de charger avec une férocité inébranlable.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "7 (1d8+2)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "5 (1d4+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "4 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "4 (Stratégique)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "13 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "12 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "30 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "3 PM",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Capacités de Boss &amp; Attaques Primordiales :</h5>\n                            <strong>Morsure Sabre (Coût : 3 PA) :</strong> Dégâts <strong>5D</strong>. Si\n                            l'attaque inflige &ge; 5 dégâts nets, la cible subit l'état <em>Hémorragie /\n                                Saignement</em>.<br>\n                            <strong>Balayage de Griffes en Arc (Coût : 4 PA) :</strong> Touche jusqu'à 3 personnages\n                            adjacents. 4D de dégâts + épreuve de Force opposée pour ne pas être projeté à 4 mètres et\n                            subir l'état <em>À Terre</em>.<br>\n                            <strong>Mémoire des Flammes (Passif) :</strong> La Bête mémorise les signatures magiques\n                            utilisées contre elle. Chaque attaque pyrocinétique successive subie dans le même combat\n                            voit ses dégâts réduits de 2 points !<br>\n                            <strong>Charge Tellurique des Falaises (5 PA) :</strong> Bondit de 10 cases sans pénalité de\n                            terrain et écrase un obstacle rocheux, faisant s'effondrer des pans de falaise sur le groupe\n                            (3D de dégâts de zone).\n                        </div>",
+   "tags": [
+    "the beast",
+    "hybris",
+    "haliriel",
+    "boss",
+    "monstre",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "dereks-tellurique",
+   "nom": "Les Dereks (Guerrier Indigène Tellurique)",
+   "nom_html": "Les Dereks (Guerrier Indigène Tellurique)",
+   "meta": "Humanoïde Minéral // Race Native d'Hybris",
+   "meta_html": "Humanoïde Minéral // Race Native d'Hybris",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Gardien Indigène",
+   "source": "codex",
+   "source_sous": "Chapitre 50",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-50",
+   "source_ton": "cyan",
+   "race": "Derek",
+   "pa": 6,
+   "cap": 10,
+   "max_letal": null,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Êtres trapus à la peau de granit grisâtre vivant dans les cavernes pré-coloniales d'Hybris. Ils ne parlent pas les langues humaines mais communiquent par résonance acoustique dans la pierre. Capables de fondre dans la roche pour surprendre les mineurs nains.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "5 (1d4+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "5 (1d4+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Magie Tellurique",
+     "valeur_html": "4 (Inhérente)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "6 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "10 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Armure Naturelle",
+     "valeur_html": "3 pts",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <strong>Peau de Granit :</strong> Réduit automatiquement de 3 tous les dégâts physiques reçus.<br>\n                            <strong>Séisme Souterrain (3 PA) :</strong> Frappe le sol du poing. Toutes les créatures à 3\n                            cases doivent réussir un test d'Agilité ou tomber <em>À Terre</em> et perdre 2 PA au tour\n                            suivant.\n                        </div>",
+   "tags": [
+    "derek",
+    "tellurique",
+    "mineral",
+    "hybris",
+    "gardien",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "minulican-quantum-wolf",
+   "nom": "Le Minulican (The Quantum Wolf / Le Loup du Néant)",
+   "nom_html": "Le Minulican (The Quantum Wolf / Le Loup du Néant)",
+   "meta": "Entité Cosmique Chaotique // Prédateur du Continuum",
+   "meta_html": "Entité Cosmique Chaotique // Prédateur du Continuum",
+   "categorie": "cosmiques",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Fléau Multidimensionnel",
+   "source": "codex",
+   "source_sous": "Chapitre 51",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-51",
+   "source_ton": "cyan",
+   "race": "Entité Cosmique",
+   "pa": 14,
+   "cap": 12,
+   "max_letal": 30,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Monstre titanesque libéré lors des grands orages d'arcane de la Cinquième Force. Doté de cornes spiralées démoniaques, de membres massifs crépitants d'électricité arcanique et d'une peau léchée par des flammes bleu-violettes. Le Minulican traque avec obsession les singularités génétiques (la variance biogénomique de 0.0001%) et défie les lois ordinaires du temps.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "5 (1d4+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Magie Arcanique",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "14 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "12 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "30 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Points Miracle",
+     "valeur_html": "3 PM",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Pouvoirs de Rupture Causale :</h5>\n                            <strong>Éclairs de Néant en Chaîne (4 PA) :</strong> Décharge un faisceau d'énergie\n                            électrique pure qui ricoche sur 3 cibles à portée (15 cases). 5D dégâts + état\n                            <em>Déstabilisé (-2 EC)</em>.<br>\n                            <strong>Absorption d'Énergie Thermique (Réaction : 2 PA) :</strong> Lorsqu'il est ciblé par\n                            un sort de feu ou de plasma, le Minulican absorbe l'onde et convertit la moitié des dégâts\n                            en points de régénération vitale immédiate !<br>\n                            <strong>Saut Quantique Déphasé (3 PA) :</strong> Disparaît dans une faille du continuum et\n                            réapparaît instantanément n'importe où sur le champ de bataille, prenant ses adversaires à\n                            revers avec avantage au toucher (+2 EC).\n                        </div>",
+   "tags": [
+    "loup quantique",
+    "neant",
+    "quantum wolf",
+    "fleau",
+    "boss",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "disciple-terre",
+   "nom": "Le Disciple de Terre de Capricius",
+   "nom_html": "Le Disciple de Terre de Capricius",
+   "meta": "Missile Biologique d'Extinction // Envoyé de la Psychohistoire",
+   "meta_html": "Missile Biologique d'Extinction // Envoyé de la Psychohistoire",
+   "categorie": "cosmiques",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Arme Cosmique Antithermodynamique",
+   "source": "codex",
+   "source_sous": "Chapitre 51",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-51",
+   "source_ton": "cyan",
+   "race": "Élien / Disciple",
+   "pa": 5,
+   "cap": 18,
+   "max_letal": 45,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Colosse lithosphérique de 3 mètres de haut, forgé par Capricius <strong>seul, ~1 milliard d'années avant l'Empire</strong>, pour purger les anomalies de la ligne temporelle. Tiré sous forme de plasma à ~c depuis Aurion (~1 Gly de traversée, timer en temps propre, aucune mise à jour possible en route), il s'est ré-imprimé dans la roche locale en s'écrasant sur Brum'korath en 1772 HSC. Sa peau de roche noire veinée de magma en fusion absorbe l'impact des balles, des lasers et des armes tranchantes comme de simples ricochets. Il rasa les défenses extérieures de Brum'korath à lui seul.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "2 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Charisme",
+     "valeur_html": "1 (1d2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "4 (1d6)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "18 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "45 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Armure Magmatique",
+     "valeur_html": "6 pts de dégâts",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Règles de Jugement Dernier :</h5>\n                            <strong>Poing Tectonique (3 PA) :</strong> Dégâts <strong>7D</strong>. Pulvérise les\n                            portes de forteresses et les véhicules blindés.<br>\n                            <strong>Régénération Lithosphérique :</strong> À chaque tour passé en contact avec de la\n                            pierre naturelle ou de la roche, le Disciple régénère automatiquement 3 points de\n                            dégâts.<br>\n                            <strong>Point Faible Critique (Choc Thermique) :</strong> Si le Disciple subit une\n                            alternance violente d'attaque de froid extrême / glace suivie immédiatement d'une frappe\n                            pyrocinétique intense (ou l'inverse), sa cuirasse se fissure : il perd son armure naturelle\n                            pendant 2 tours et subit le double des dégâts !\n                        </div>",
+   "tags": [
+    "capricius",
+    "terre",
+    "prototype",
+    "boss",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "disciple-air",
+   "nom": "Le Disciple de l'Air de Capricius",
+   "nom_html": "Le Disciple de l'Air de Capricius",
+   "meta": "Seconde Génération // Trou de Ver + 5e Force — Actif (Continent Est)",
+   "meta_html": "Seconde Génération // Trou de Ver + 5e Force — Actif (Continent Est)",
+   "categorie": "cosmiques",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Arme Cosmique Antithermodynamique",
+   "source": "codex",
+   "source_sous": "Chapitre 51",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-51",
+   "source_ton": "cyan",
+   "race": "Élien / Disciple",
+   "pa": 6,
+   "cap": 14,
+   "max_letal": 38,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Premier fruit de la série industrielle impériale : largué vers ~1620 HSC par trou de ver ancré dans la 5e Force, il doubla le prototype de Terre (encore en transit) et frappa le Continent Est, provoquant le saut de 1622 HSC (Cratère du Grand Lac). Silhouette de dépression vivante, à peine visible — on ne le voit qu'à ce qu'il déchire.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "5 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "4 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "6 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "14 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "38 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Voile Dépressionnaire",
+     "valeur_html": "5 pts de dégâts",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Règles de Jugement Dernier :</h5>\n                            <strong>Cisaille Stratosphérique (3 PA) :</strong> Lames de vide cisaillant sur une ligne\n                            de 6 cases. <strong>6D</strong>. Ignore les armures non scellées.<br>\n                            <strong>Déplacement Sursaut (2 PA) :</strong> Repositionnement instantané n'importe où sur\n                            le champ de bataille via micro-ver, sans provoquer de réaction.<br>\n                            <strong>Point Faible Critique (Saturation Particulaire) :</strong> En zone saturée de\n                            poussière, brume ou sable, ses sens de pression saturent : il perd son voile et subit le\n                            double des dégâts pendant 2 tours !\n                        </div>",
+   "tags": [
+    "capricius",
+    "air",
+    "trou de ver",
+    "boss",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "disciple-feu",
+   "nom": "Le Disciple du Feu de Capricius",
+   "nom_html": "Le Disciple du Feu de Capricius",
+   "meta": "Seconde Génération // Trou de Ver + 5e Force — Dormant (Non Révélé)",
+   "meta_html": "Seconde Génération // Trou de Ver + 5e Force — Dormant (Non Révélé)",
+   "categorie": "cosmiques",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Arme Cosmique Antithermodynamique",
+   "source": "codex",
+   "source_sous": "Chapitre 51",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-51",
+   "source_ton": "cyan",
+   "race": "Élien / Disciple",
+   "pa": 5,
+   "cap": 18,
+   "max_letal": 45,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Largué en dormance par trou de ver, tapi près d'une source thermique d'Hybris en attendant sa séquence d'éveil. Cœur de fusion contenu dans une cage de suie vitrifiée ; là où il marche, la pierre devient verre. Les sismographes nains enregistrent depuis des décennies un « second pouls » sous les Montagnes — personne n'a encore fait le lien.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "8 (1d8+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "4 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "9 (1d10)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "3 (1d4)",
+     "highlight": false
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "5 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "18 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "45 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Couronne de Fusion",
+     "valeur_html": "6 pts de dégâts",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Règles de Jugement Dernier :</h5>\n                            <strong>Lance Solaire (3 PA) :</strong> Jet de plasma focalisé sur une cible.\n                            <strong>7D</strong>. Enflamme le terrain (2 tours).<br>\n                            <strong>Régénération de Fournaise :</strong> Au contact d'une chaleur intense (lave, brasier,\n                            sort de feu), régénère 3 points par tour.<br>\n                            <strong>Point Faible Critique (Asphyxie) :</strong> Privé de comburant (vide, immersion\n                            totale, sable étouffant) : sa couronne s'éteint, il perd armure et régénération pendant\n                            2 tours !\n                        </div>",
+   "tags": [
+    "capricius",
+    "feu",
+    "dormant",
+    "boss",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "disciple-eau",
+   "nom": "Le Disciple de l'Eau de Capricius",
+   "nom_html": "Le Disciple de l'Eau de Capricius",
+   "meta": "Seconde Génération // Trou de Ver + 5e Force — Dormant (Non Révélé)",
+   "meta_html": "Seconde Génération // Trou de Ver + 5e Force — Dormant (Non Révélé)",
+   "categorie": "cosmiques",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Arme Cosmique Antithermodynamique",
+   "source": "codex",
+   "source_sous": "Chapitre 51",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-51",
+   "source_ton": "cyan",
+   "race": "Élien / Disciple",
+   "pa": 5,
+   "cap": 16,
+   "max_letal": 42,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Largué en dormance par trou de ver, dissous dans une nappe phréatique d'Hybris dont il épouse lentement le réseau. Il n'a pas de forme fixe : il est la pression dans les conduits, le goût de fer dans les puits, la voie d'eau dans les cales. Son éveil noiera d'abord, écrasera ensuite.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "8 (1d8+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "8 (1d8+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Rapidité",
+     "valeur_html": "5 (1d6)",
+     "highlight": false
+    },
+    {
+     "label_html": "Intelligence",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Instinct",
+     "valeur_html": "6 (1d6+1)",
+     "highlight": true
+    },
+    {
+     "label_html": "Points d'Action",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "Encaissement",
+     "valeur_html": "16 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Max Létal",
+     "valeur_html": "42 dégâts",
+     "highlight": true
+    },
+    {
+     "label_html": "Enveloppe Abyssale",
+     "valeur_html": "5 pts de dégâts",
+     "highlight": true
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                            <h5>Règles de Jugement Dernier :</h5>\n                            <strong>Étreinte Abyssale (3 PA) :</strong> Écrasement hydraulique sur une zone de 3 cases.\n                            <strong>6D</strong> + <em>À Terre</em>.<br>\n                            <strong>Infiltration (2 PA) :</strong> Se dissipe dans tout volume d'eau connecté et\n                            réémerge d'un autre point d'eau du champ de bataille.<br>\n                            <strong>Point Faible Critique (Assèchement) :</strong> Exposé à une chaleur sèche intense\n                            ou à de grandes quantités de sel/sable absorbant : son enveloppe se craquelle, il perd\n                            son armure et subit le double des dégâts pendant 2 tours !\n                        </div>",
+   "tags": [
+    "capricius",
+    "eau",
+    "dormant",
+    "boss",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "drone-de-surveillance-repression",
+   "nom": "Drone de Surveillance & Répression",
+   "nom_html": "Drone de Surveillance &amp; Répression",
+   "meta": "Automate Volant // Sécurité Impériale d'Atraxia",
+   "meta_html": "Automate Volant // Sécurité Impériale d'Atraxia",
+   "categorie": "automates",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Sentinelle",
+   "source": "codex",
+   "source_sous": "Chapitre 52",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-52",
+   "source_ton": "cyan",
+   "race": "Automate / Cyborg",
+   "pa": 8,
+   "cap": 8,
+   "max_letal": null,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Rotor antigravité silencieux équipé d'optiques thermiques et d'un canon à faisceau étourdissant.",
+   "stats": [
+    {
+     "label_html": "Coque",
+     "valeur_html": "8 dégâts",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "4",
+     "highlight": false
+    },
+    {
+     "label_html": "Vitesse Vol",
+     "valeur_html": "12 cases/tour",
+     "highlight": false
+    },
+    {
+     "label_html": "PA",
+     "valeur_html": "8 PA",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                                <strong>Flash Aveuglant &bull; Impulsion Électrique :</strong> Rayon de 3 cases. La\n                                cible doit réussir un test de Con pour ne pas être <em>Sonnée (1 tour)</em>.<br>\n                                <strong>Balise d'Alerte Réseau :</strong> Au tour 2 de combat, appelle 2 Drones de\n                                renfort qui arrivent en 3 tours.\n                            </div>",
+   "tags": [
+    "automate",
+    "cybernetique",
+    "atraxia",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "molosse-bionique-de-traque",
+   "nom": "Molosse Bionique de Traque",
+   "nom_html": "Molosse Bionique de Traque",
+   "meta": "Canidé Cyborg // Chasseur de Fugitifs",
+   "meta_html": "Canidé Cyborg // Chasseur de Fugitifs",
+   "categorie": "automates",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Rang II &bull; Assaut",
+   "source": "codex",
+   "source_sous": "Chapitre 52",
+   "source_label": "Livre XII — Bestiaire",
+   "source_href": "livre_12.html#chap-52",
+   "source_ton": "cyan",
+   "race": "Automate / Cyborg",
+   "pa": 9,
+   "cap": null,
+   "max_letal": null,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Bête d'assaut blindée aux mâchoires renforcées de vérins hydrauliques. Utilisée pour débusquer les cellules rebelles dans les égouts d'Atraxia.",
+   "stats": [
+    {
+     "label_html": "Force",
+     "valeur_html": "4",
+     "highlight": false
+    },
+    {
+     "label_html": "Agilité",
+     "valeur_html": "4",
+     "highlight": false
+    },
+    {
+     "label_html": "Constitution",
+     "valeur_html": "4",
+     "highlight": false
+    },
+    {
+     "label_html": "PA",
+     "valeur_html": "9 PA",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\">\n                                <strong>Morsure Hydraulique (3 PA) :</strong> Dégâts 3D. En cas de succès,\n                                verrouille ses mâchoires : la cible est <em>Immobilisée</em> et subit 2 dégâts\n                                automatiques au début de chaque tour jusqu'à ce que le chien soit détruit ou repoussé.\n                            </div>",
+   "tags": [
+    "automate",
+    "cybernetique",
+    "atraxia",
+    "livre 12"
+   ]
+  },
+  {
+   "id": "dan-morissherc",
+   "nom": "Dan Morissherc",
+   "nom_html": "Dan Morissherc",
+   "meta": "Humain · Prêteur sur gages",
+   "meta_html": "Humain · Prêteur sur gages",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Élite · Boss M1",
+   "source": "nadir",
+   "source_sous": "Mission 1",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-mission-1",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 9,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m1_morissherc/dan_morissherc.json",
+   "description_html": "Patron du prêteur sur gages Morissherc (Mission 1). Détient le régulateur de flux nytharite dans son coffre arrière et porte un pistolet lourd.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "9 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (AGI 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 3 INT 4 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd (4D), Armure Légère 2 (Arm 2), Grenade Étourdissante (Flash) (2D)</p>",
+   "tags": [
+    "morissherc",
+    "preteur",
+    "receleur",
+    "mission 1",
+    "m1",
+    "nadir",
+    "regulateur",
+    "nytharite",
+    "Système frontalier (Cible Mission 1)"
+   ]
+  },
+  {
+   "id": "herc",
+   "nom": "Herc",
+   "nom_html": "Herc",
+   "meta": "Humain · Garde du corps",
+   "meta_html": "Humain · Garde du corps",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "Élite · Colosse",
+   "source": "nadir",
+   "source_sous": "Mission 1",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-mission-1",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 7,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m1_morissherc/herc.json",
+   "description_html": "Colosse et garde du corps personnel de Dan Morissherc (Mission 1). Tient le comptoir et bloque l'accès à l'arrière-boutique.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "7 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "8 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "5 ESS · Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (AGI 3)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 3 CON 4 RAP 2 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Maniement (2), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Armure Légère 1 (Arm 1)</p>",
+   "tags": [
+    "herc",
+    "colosse",
+    "garde du corps",
+    "morissherc",
+    "mission 1",
+    "m1",
+    "nadir",
+    "Système frontalier (Cible Mission 1)"
+   ]
+  },
+  {
+   "id": "moriss",
+   "nom": "Moriss",
+   "nom_html": "Moriss",
+   "meta": "Humain · Second & Guetteur",
+   "meta_html": "Humain · Second &amp; Guetteur",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Sbire · Alarme",
+   "source": "nadir",
+   "source_sous": "Mission 1",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-mission-1",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 5,
+   "cap": 2,
+   "max_letal": 5,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m1_morissherc/moriss.json",
+   "description_html": "Guetteur et second de boutique chez Morissherc (Mission 1). Surveille la ruelle de service et actionne l'alarme silencieuse.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "2 / 5",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "1 ESS · Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d2 (RAP 2)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 1 AGI 2 CON 1 RAP 2 INT 2 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Instinct de Survie · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Observation (1), Ballistique / Tir (1), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>",
+   "tags": [
+    "moriss",
+    "comptable",
+    "guetteur",
+    "alarme",
+    "morissherc",
+    "mission 1",
+    "m1",
+    "nadir",
+    "Système frontalier (Cible Mission 1)"
+   ]
+  },
+  {
+   "id": "homme-de-main-morissherc",
+   "nom": "Homme de main (Morissherc)",
+   "nom_html": "Homme de main (Morissherc)",
+   "meta": "Humain · Troupe générique (×1–2)",
+   "meta_html": "Humain · Troupe générique (×1–2)",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "minion",
+   "rang_classe": "minion",
+   "rang_html": "Sbire · Ruelle",
+   "source": "nadir",
+   "source_sous": "Mission 1",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-mission-1",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 4,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m1_morissherc/goon_morissherc.json",
+   "description_html": "Homme de main des rues employé par Morissherc (Mission 1). Profil générique déployable par paires devant les caisses de la ruelle.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "4 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d2 (AGI 2)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 2 RAP 1 INT 1 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Combat à mains nues (1), Maniement (1), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>",
+   "tags": [
+    "goon",
+    "homme de main",
+    "sbire",
+    "ruelle",
+    "morissherc",
+    "mission 1",
+    "m1",
+    "nadir",
+    "Système frontalier (Cible Mission 1)"
+   ]
+  },
+  {
+   "id": "jack-blyss",
+   "nom": "Jack Blyss",
+   "nom_html": "Jack Blyss",
+   "meta": "Humain · Chef d'escouade Haman",
+   "meta_html": "Humain · Chef d'escouade Haman",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Élite · Chef M2",
+   "source": "nadir",
+   "source_sous": "Mission 2",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-suite",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 9,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/jack_blyss.json",
+   "description_html": "Chef de sécurité et commandant d'escouade du Cargo Haman (Mission 2). Mène les contre-attaques au fusil laser léger et taser de contact.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "9 PA (8 eff.)",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "8 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "4 ESS · Arm 3 (-1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (AGI 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 4 CON 4 RAP 3 INT 2 CHA 2 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout · <strong>Sens :</strong> Vis 4 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Leadership (1), Maniement (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser Léger (3D), Matraque Paralysante (2D), Armure Lourde 3 (Arm 3)</p>",
+   "tags": [
+    "cargo haman",
+    "haman",
+    "mission 2",
+    "m2",
+    "nadir",
+    "chef",
+    "Flotte marchande Haman (Mission 2)"
+   ]
+  },
+  {
+   "id": "westbrooke",
+   "nom": "Westbrooke",
+   "nom_html": "Westbrooke",
+   "meta": "Humain · Officier tactique",
+   "meta_html": "Humain · Officier tactique",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "Élite · Blindé",
+   "source": "nadir",
+   "source_sous": "Mission 2",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-suite",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 7,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/westbrooke.json",
+   "description_html": "Officier tactique du Cargo Haman (Mission 2). Verrouille l'accès à la soute centrale et coordonne la riposte sous son armure lourde.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "7 PA (6 eff.)",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "8 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "4 ESS · Arm 3 (-1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (INT 3)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 2 CON 4 RAP 2 INT 3 CHA 3 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Stratégie (1), Ballistique / Tir (1), Défense (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil d'Assaut Laser (4D), Armure Lourde 3 (Arm 3), Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "cargo haman",
+    "haman",
+    "mission 2",
+    "m2",
+    "nadir",
+    "blinde",
+    "Flotte marchande Haman (Mission 2)"
+   ]
+  },
+  {
+   "id": "niki",
+   "nom": "Niki",
+   "nom_html": "Niki",
+   "meta": "Humain · Tireuse d'élite",
+   "meta_html": "Humain · Tireuse d'élite",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "Élite · Sniper",
+   "source": "nadir",
+   "source_sous": "Mission 2",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-suite",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 10,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/niki.json",
+   "description_html": "Tireuse d'élite postée dans les coursives supérieures du Cargo Haman (Mission 2). Couvre la baie avec un fusil laser de précision.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (RAP 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 4 INT 3 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Instinct de Survie · <strong>Sens :</strong> Vis 5 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser de Précision (4D), Armure Légère 2 (Arm 2), Charge Laser Standard (×10)</p>",
+   "tags": [
+    "cargo haman",
+    "haman",
+    "mission 2",
+    "m2",
+    "nadir",
+    "sniper",
+    "Flotte marchande Haman (Mission 2)"
+   ]
+  },
+  {
+   "id": "garde-haman",
+   "nom": "Garde Haman",
+   "nom_html": "Garde Haman",
+   "meta": "Humain · Escouade cargo",
+   "meta_html": "Humain · Escouade cargo",
+   "categorie": "humanoides",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Sbire · Lourd",
+   "source": "nadir",
+   "source_sous": "Mission 2",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-suite",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 5,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/adversaires/m2_cargo_haman/garde_haman.json",
+   "description_html": "Patrouilleur en armure lourde du Cargo Haman (Mission 2). Tient les couloirs principaux avec pistolet lourd et matraque paralysante.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "5 PA (4 eff.)",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 3 (-1)",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d2 (RAP 2)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 2 RAP 2 INT 1 CHA 1 INS 1 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (1), Maniement (1), Défense (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd (4D), Matraque Paralysante (2D), Armure Lourde 3 (Arm 3)</p>",
+   "tags": [
+    "cargo haman",
+    "haman",
+    "mission 2",
+    "m2",
+    "nadir",
+    "garde",
+    "sbire",
+    "Flotte marchande Haman (Mission 2)"
+   ]
+  },
+  {
+   "id": "le-capitaine",
+   "nom": "Le Capitaine",
+   "nom_html": "Le Capitaine",
+   "meta": "Humain · Ferron (Exilé)",
+   "meta_html": "Humain · Ferron (Exilé)",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "PNJ · Commandant",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 10,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/capitaine.json",
+   "description_html": "Autorité absolue à bord du Nadir (ex-INS Tacitus, volé sur Ferron). Ancien compagnon d'équipage de John dans sa jeunesse ; a libéré Darena de l'esclavagisme impérial bien avant le vol du vaisseau. Traqué par le Gén.-Comm. Kaelen Vance sous les ordres du Sénateur Malen Voryn.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 3",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (AGI 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 4 CON 3 RAP 4 INT 4 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Leadership (2), Penser / Stratégie (2), Ballistique / Tir (2), Intimidation (1), Esquive (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd, Épée Laser Militaire 4D, Armure Légère 3, Champ de Force Personnel 2</p>",
+   "tags": [
+    "capitaine",
+    "balafre",
+    "nadir",
+    "tacitus",
+    "commandant",
+    "Ferron (Exilé)"
+   ]
+  },
+  {
+   "id": "sara",
+   "nom": "Sara",
+   "nom_html": "Sara",
+   "meta": "Humain · Marges d'Aurion",
+   "meta_html": "Humain · Marges d&#x27;Aurion",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "PNJ · Bras Droit",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 11,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/sara.json",
+   "description_html": "Bras droit du Capitaine balafré et recruteuse des héros des joueurs. Combattante féroce aux cheveux pourpres.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "11 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (AGI 5)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 3 AGI 5 CON 3 RAP 4 INT 3 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Réseau Colonial (+2 Comm.) · <strong>Sens :</strong> Vis 4 / Ouïe 5</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (3), Esquive (2), Acrobatie (1), Communication (1), Maniement d&#x27;Armes (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd, Dague de Maître / Stylet, Armure Légère 2, Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "sara",
+    "bras droit",
+    "recruteuse",
+    "nadir",
+    "Marges d'Aurion"
+   ]
+  },
+  {
+   "id": "max",
+   "nom": "Max",
+   "nom_html": "Max",
+   "meta": "Vardien · Vardis",
+   "meta_html": "Vardien · Vardis",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PNJ · Mécanicien",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Vardien",
+   "pa": 9,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/max.json",
+   "description_html": "Chef mécanicien du Nadir (Pont 3 #1). Connaît chaque boulon du vaisseau — sauf le convertisseur du warp drive.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "9 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "8 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "4 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (INT 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 2 CON 4 RAP 3 INT 4 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Système Récup · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ingénierie &amp; Arcanotech (3), Artisanat (2), Maniement d&#x27;Armes (1), Endurance (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Matraque Paralysante, Marteau de Guerre Lourd, Armure Légère 2, Caisse à Outils / Kit d&#x27;Entretien, Cellule Nytharite Standard</p>",
+   "tags": [
+    "max",
+    "mecanicien",
+    "warp",
+    "nadir",
+    "Vardis"
+   ]
+  },
+  {
+   "id": "gunther",
+   "nom": "Gunther",
+   "nom_html": "Gunther",
+   "meta": "Humain · Nexus d'Aurion",
+   "meta_html": "Humain · Nexus d&#x27;Aurion",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PNJ · Médecin",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 10,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/gunther.json",
+   "description_html": "Médecin du bord (Pont 3 #4). Sarrau taché, grosses lunettes fumées et humour cynique — chirurgien hors pair.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (INT 5)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 3 CON 3 RAP 3 INT 5 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout (+1 Bagage) · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Médecine Avancée (3), Premiers Soins (2), Académie (1), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Tranquillisant, Armure Légère 1, Coffret d&#x27;Apothicaire / Kit de Chirurgie, Trousse de Premiers Soins (5 usages), Seringue de soins (−10 dégâts)</p>",
+   "tags": [
+    "gunther",
+    "medecin",
+    "infirmerie",
+    "nadir",
+    "Nexus d'Aurion"
+   ]
+  },
+  {
+   "id": "babushka",
+   "nom": "Babushka",
+   "nom_html": "Babushka",
+   "meta": "Humain · Tiber-Bastion (Désertrice)",
+   "meta_html": "Humain · Tiber-Bastion (Désertrice)",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PNJ · Pilote",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 11,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/babushka.json",
+   "description_html": "Pilote militaire du Nadir (Pont 1 #1). Spécialiste du vol furtif sous gravité variable et des sauts d&#x27;urgence.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "11 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (AGI 5)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 5 CON 3 RAP 4 INT 3 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 5 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Conduite &amp; Pilotage (3), Observation (2), Ballistique / Tir (1), Esquive (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver, Combinaison Spatiale Légère 2–3, Optique Cybernétique</p>",
+   "tags": [
+    "babushka",
+    "pilote",
+    "vesper",
+    "nadir",
+    "Tiber-Bastion (Désertrice)"
+   ]
+  },
+  {
+   "id": "darena",
+   "nom": "Darena",
+   "nom_html": "Darena",
+   "meta": "Taurien (Dryade) · Serralis (Serre du Nadir)",
+   "meta_html": "Taurien (Dryade) · Serralis (Serre du Nadir)",
+   "categorie": "equipage-allies",
+   "role": "allie",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "PNJ · Arcaniste",
+   "source": "nadir",
+   "source_sous": "Équipage",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-equipage",
+   "source_ton": "amber",
+   "race": "Dryade (Serralis)",
+   "pa": 8,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": true,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/equipage/darena.json",
+   "description_html": "Dryade originaire de Serralis (monde forestier et aquatique secret en Zone de Capricius à 5e Force native, où ses semblables sont chassées comme esclaves exotiques). Libérée par le Capitaine bien avant le vol de l'INS Tacitus et cachée dans la Serre (Pont 4 #1), elle attend qu'il tienne promesse de son vivant humain pour retrouver ses proches.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "8 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 0",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (INT 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 3 CON 2 RAP 3 INT 4 CHA 2 INS 4 MAG 5</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Accord Sylvestre (−1 PA, +1 Mag. Élém.) · <strong>Sens :</strong> Vis 3 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Nature &amp; Survie (3), Magie Élémentale (2), Magie Primale (2), Intuition (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0;color:var(--arcane-cyan);\"><strong>Sorts (5–15 c.) :</strong> Souffle Purificateur (2 PA) · Bourrasque Repoussante (3 PA) · Lianes d&#x27;Entrave (3 PA)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Résonateur / Focaliseur Nytharite, Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "darena",
+    "dryade",
+    "serralis",
+    "hydroponics",
+    "serre",
+    "magie",
+    "nadir",
+    "Serralis (Serre du Nadir)",
+    "Souffle Purificateur",
+    "Bourrasque Repoussante",
+    "Lianes d'Entrave"
+   ]
+  },
+  {
+   "id": "korr-le-belier",
+   "nom": "Korr « Le Bélier »",
+   "nom_html": "Korr « Le Bélier »",
+   "meta": "Derek · Chantiers de Ferron",
+   "meta_html": "Derek · Chantiers de Ferron",
+   "categorie": "pretires",
+   "role": "pj",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PJ · Gros Bras",
+   "source": "nadir",
+   "source_sous": "Pré-tirés",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-pretires",
+   "source_ton": "amber",
+   "race": "Derek",
+   "pa": 7,
+   "cap": 10,
+   "max_letal": 20,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/pretires/recrue_1_korr_gros_bras.json",
+   "description_html": "Ancien docker de cale orbitale engagé par Sara pour ouvrir les portes blindées — et encaisser en première ligne.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "7 PA (−1 arm.)",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "10 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "4 ESS · Arm 3",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (RAP 3) · Mir 1",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 5 AGI 2 CON 4 RAP 3 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Ossature Dense (+2 CAP) · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Maniement d&#x27;Armes (2), Endurance (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Marteau de Guerre Lourd, Matraque Paralysante, Armure Lourde 3, Grenade Étourdissante (Flash), Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "pretire",
+    "recrue",
+    "pj",
+    "gros bras",
+    "nadir",
+    "Chantiers de Ferron"
+   ]
+  },
+  {
+   "id": "renzo-vance",
+   "nom": "Renzo Vance",
+   "nom_html": "Renzo Vance",
+   "meta": "Humain · Ceinture de Janus",
+   "meta_html": "Humain · Ceinture de Janus",
+   "categorie": "pretires",
+   "role": "pj",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PJ · Tireur d&#x27;Élite",
+   "source": "nadir",
+   "source_sous": "Pré-tirés",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-pretires",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 11,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/pretires/recrue_2_renzo_tireur.json",
+   "description_html": "Tireur d&#x27;élite mercenaire attiré par le « salaire variable » de Sara ; garde toujours une ligne de mire dégagée.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "11 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (AGI 5) · Mir 1",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 5 CON 3 RAP 4 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 5 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Observation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser de Précision, Pistolet Léger / Revolver, Armure Légère 2, Charge Laser Standard (×10), Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "pretire",
+    "recrue",
+    "pj",
+    "tireur",
+    "sniper",
+    "nadir",
+    "Ceinture de Janus"
+   ]
+  },
+  {
+   "id": "nyx-valen",
+   "nom": "Nyx Valen",
+   "nom_html": "Nyx Valen",
+   "meta": "Vardien · Nefris (Ruines)",
+   "meta_html": "Vardien · Nefris (Ruines)",
+   "categorie": "pretires",
+   "role": "pj",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PJ · Infiltratrice",
+   "source": "nadir",
+   "source_sous": "Pré-tirés",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-pretires",
+   "source_ton": "amber",
+   "race": "Vardien",
+   "pa": 10,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/pretires/recrue_3_nyx_infiltratrice.json",
+   "description_html": "Saboteuse et perceuse de coffres issue des bas-niveaux de Nefris ; entre là où les lasers ne passent pas.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (INT 5) · Mir 1",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 3 INT 5 CHA 3 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Contrebandier · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Discrétion (1), Subterfuge Manuel (1), Ingénierie &amp; Arcanotech (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Fusil Laser Léger, Couteau / Dague, Armure Légère 2, Brouilleur de Signature / Voile, Trousse de Crochetage</p>",
+   "tags": [
+    "pretire",
+    "recrue",
+    "pj",
+    "infiltratrice",
+    "furtif",
+    "nadir",
+    "Nefris (Ruines)"
+   ]
+  },
+  {
+   "id": "soraia-dobelia",
+   "nom": "Soraia d'Obelia",
+   "nom_html": "Soraia d&#x27;Obelia",
+   "meta": "Cléien · Cléia",
+   "meta_html": "Cléien · Cléia",
+   "categorie": "pretires",
+   "role": "pj",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "PJ · Arcaniste",
+   "source": "nadir",
+   "source_sous": "Pré-tirés",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-pretires",
+   "source_ton": "amber",
+   "race": "Cléien",
+   "pa": 8,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": true,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/pretires/recrue_4_soraia_arcaniste.json",
+   "description_html": "Exilée arcanotech cherchant des réponses sur les résonateurs nytharites ; fascinée par les pannes du Nadir.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "8 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "2 ESS · Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d4 (INT 4)",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 1 AGI 2 CON 2 RAP 3 INT 4 CHA 2 INS 2 MAG 5</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Résonance Arcanique · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Magie Élémentale (2), Magie de l&#x27;Esprit (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0;color:var(--arcane-cyan);\"><strong>Sorts (5–15 c.) :</strong> Éclair Cinétique (2 PA) · Barrière de Force (3 PA) · Impulsion Mentale (2 PA)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver, Armure Légère 1, Résonateur / Focaliseur Nytharite, Seringue de soins (−5 dégâts)</p>",
+   "tags": [
+    "pretire",
+    "recrue",
+    "pj",
+    "arcaniste",
+    "magie",
+    "obelia",
+    "nadir",
+    "Cléia",
+    "Éclair Cinétique",
+    "Barrière de Force",
+    "Impulsion Mentale"
+   ]
+  },
+  {
+   "id": "dr-vance-moreau",
+   "nom": "Dr. Vance « Fix » Moreau",
+   "nom_html": "Dr. Vance « Fix » Moreau",
+   "meta": "Humain · Vardis (Atraxia)",
+   "meta_html": "Humain · Vardis (Atraxia)",
+   "categorie": "pretires",
+   "role": "pj",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "PJ · Médic / Face",
+   "source": "nadir",
+   "source_sous": "Pré-tirés",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-pretires",
+   "source_ton": "amber",
+   "race": "Humain",
+   "pa": 10,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": true,
+   "preset_json": "chroniques_nadir/fiches/pretires/recrue_5_moreau_medic_face.json",
+   "description_html": "Ancien négociateur de cartel devenu chirurgien de terrain : parle d&#x27;abord, endort ou tire ensuite.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "10 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Essouf. / Arm.",
+     "valeur_html": "3 ESS · Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Initiative",
+     "valeur_html": "1d6 (INT 5) · Mir 1",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 3 RAP 3 INT 5 CHA 4 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Touche-à-tout (+1 Bagage) · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Premiers Soins (1), Médecine Avancée (1), Communication (1), Ballistique / Tir (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Tranquillisant, Pistolet Lourd, Armure Légère 2, Trousse de Premiers Soins (5 usages), Seringue de soins (−10 dégâts)</p>",
+   "tags": [
+    "pretire",
+    "recrue",
+    "pj",
+    "medic",
+    "face",
+    "soin",
+    "nadir",
+    "Vardis (Atraxia)"
+   ]
+  },
+  {
+   "id": "motsiko",
+   "nom": "Motsiko",
+   "nom_html": "Motsiko",
+   "meta": "Faune de l'Avaleur de Mondes · Sbire rapide",
+   "meta_html": "Faune de l'Avaleur de Mondes · Sbire rapide",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "minion",
+   "rang_classe": "minion",
+   "rang_html": "Sbire · Meute rapide",
+   "source": "nadir",
+   "source_sous": "Acte II Avaleur",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-missions-avaleur",
+   "source_ton": "amber",
+   "race": "Faune de l'Avaleur",
+   "pa": 8,
+   "cap": 4,
+   "max_letal": 10,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Meute bondissante sur fragments rocheux ; bonus de flanc (+1d en mêlée à plusieurs).",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "8 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "4 / 10",
+     "highlight": true
+    },
+    {
+     "label_html": "Défense",
+     "valeur_html": "Arm 1",
+     "highlight": false
+    },
+    {
+     "label_html": "Origine",
+     "valeur_html": "Acte II · Avaleur",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\"><h5>Capacité Signature (SysRP v0.9.0) :</h5>Meute bondissante sur fragments rocheux ; bonus de flanc (+1d en mêlée à plusieurs).</div>",
+   "tags": [
+    "avaleur de mondes",
+    "acte 2",
+    "meute",
+    "nadir"
+   ]
+  },
+  {
+   "id": "slime-slimey",
+   "nom": "Slime / Slimey",
+   "nom_html": "Slime / Slimey",
+   "meta": "Faune de l'Avaleur de Mondes · Sbire acide",
+   "meta_html": "Faune de l'Avaleur de Mondes · Sbire acide",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "minion",
+   "rang_classe": "minion",
+   "rang_html": "Sbire · Acide",
+   "source": "nadir",
+   "source_sous": "Acte II Avaleur",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-missions-avaleur",
+   "source_ton": "amber",
+   "race": "Faune de l'Avaleur",
+   "pa": 5,
+   "cap": 6,
+   "max_letal": 15,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Demi-dégâts balistiques/cinétiques ; sécrétion corrosive (1 dégât résiduel/tour sur armure).",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "5 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "6 / 15",
+     "highlight": true
+    },
+    {
+     "label_html": "Défense",
+     "valeur_html": "Arm 0 (Rés. 2)",
+     "highlight": false
+    },
+    {
+     "label_html": "Origine",
+     "valeur_html": "Acte II · Avaleur",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\"><h5>Capacité Signature (SysRP v0.9.0) :</h5>Demi-dégâts balistiques/cinétiques ; sécrétion corrosive (1 dégât résiduel/tour sur armure).</div>",
+   "tags": [
+    "slime",
+    "slimey",
+    "acide",
+    "avaleur de mondes",
+    "acte 2",
+    "nadir"
+   ]
+  },
+  {
+   "id": "salelamandre",
+   "nom": "SaleLamandre",
+   "nom_html": "SaleLamandre",
+   "meta": "Faune de l'Avaleur de Mondes · Élite élémentaire",
+   "meta_html": "Faune de l'Avaleur de Mondes · Élite élémentaire",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "elite",
+   "rang_classe": "elite",
+   "rang_html": "Élite · Élémentaire",
+   "source": "nadir",
+   "source_sous": "Acte II Avaleur",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-missions-avaleur",
+   "source_ton": "amber",
+   "race": "Faune de l'Avaleur",
+   "pa": 9,
+   "cap": 8,
+   "max_letal": 20,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Souffle thermique à courte portée (3 cases, cône) et immunité aux flammes.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "9 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "8 / 20",
+     "highlight": true
+    },
+    {
+     "label_html": "Défense",
+     "valeur_html": "Arm 2",
+     "highlight": false
+    },
+    {
+     "label_html": "Origine",
+     "valeur_html": "Acte II · Avaleur",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\"><h5>Capacité Signature (SysRP v0.9.0) :</h5>Souffle thermique à courte portée (3 cases, cône) et immunité aux flammes.</div>",
+   "tags": [
+    "salamandre",
+    "feu",
+    "thermique",
+    "avaleur de mondes",
+    "acte 2",
+    "nadir"
+   ]
+  },
+  {
+   "id": "swarm-glace-feu",
+   "nom": "Swarm de Glace / de Feu",
+   "nom_html": "Swarm de Glace / de Feu",
+   "meta": "Faune de l'Avaleur de Mondes · Essaim (Zone)",
+   "meta_html": "Faune de l'Avaleur de Mondes · Essaim (Zone)",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "regular",
+   "rang_classe": "regular",
+   "rang_html": "Essaim · Zone",
+   "source": "nadir",
+   "source_sous": "Acte II Avaleur",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-missions-avaleur",
+   "source_ton": "amber",
+   "race": "Faune de l'Avaleur",
+   "pa": 7,
+   "cap": 10,
+   "max_letal": 25,
+   "has_magic": true,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Attaque de zone automatique à 1 case : froid mordant (−1 PA) ou brûlure continue.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "7 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "10 / 25",
+     "highlight": true
+    },
+    {
+     "label_html": "Défense",
+     "valeur_html": "Arm 0",
+     "highlight": false
+    },
+    {
+     "label_html": "Origine",
+     "valeur_html": "Acte II · Avaleur",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\"><h5>Capacité Signature (SysRP v0.9.0) :</h5>Attaque de zone automatique à 1 case : froid mordant (−1 PA) ou brûlure continue.</div>",
+   "tags": [
+    "swarm",
+    "essaim",
+    "glace",
+    "feu",
+    "avaleur de mondes",
+    "acte 2",
+    "nadir"
+   ]
+  },
+  {
+   "id": "spaceworm",
+   "nom": "Spaceworm",
+   "nom_html": "Spaceworm",
+   "meta": "Faune de l'Avaleur de Mondes · Léviathan / Boss",
+   "meta_html": "Faune de l'Avaleur de Mondes · Léviathan / Boss",
+   "categorie": "faune-creatures",
+   "role": "adversaire",
+   "rang": "boss",
+   "rang_classe": "boss",
+   "rang_html": "Boss · Léviathan",
+   "source": "nadir",
+   "source_sous": "Acte II Avaleur",
+   "source_label": "Campagne du Nadir",
+   "source_href": "campagne_nadir.html#camp-missions-avaleur",
+   "source_ton": "amber",
+   "race": "Faune de l'Avaleur",
+   "pa": 12,
+   "cap": 20,
+   "max_letal": 50,
+   "has_magic": false,
+   "has_preset": false,
+   "preset_json": null,
+   "description_html": "Fouisseur du monde avalé ; engloutissement sur critique et onde sismique dans le sol.",
+   "stats": [
+    {
+     "label_html": "PA / Tour",
+     "valeur_html": "12 PA",
+     "highlight": true
+    },
+    {
+     "label_html": "CAP / MAX",
+     "valeur_html": "20 / 50",
+     "highlight": true
+    },
+    {
+     "label_html": "Défense",
+     "valeur_html": "Carapace 4",
+     "highlight": false
+    },
+    {
+     "label_html": "Origine",
+     "valeur_html": "Acte II · Avaleur",
+     "highlight": false
+    }
+   ],
+   "suite_html": "<div class=\"tactics-box\"><h5>Capacité Signature (SysRP v0.9.0) :</h5>Fouisseur du monde avalé ; engloutissement sur critique et onde sismique dans le sol.</div>",
+   "tags": [
+    "ver",
+    "leviathan",
+    "avaleur de mondes",
+    "acte 2",
+    "nadir"
+   ]
+  }
+ ]
+}

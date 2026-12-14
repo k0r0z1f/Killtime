@@ -176,13 +176,25 @@ document.addEventListener('DOMContentLoaded', () => {
     // (panneau droit + menu lateral gauche).
     // 6b. L'adresse suit la section lue (molette, tactile...) via replaceState
     // (pas d'entree d'historique, pas de saut) : recharger ramene ou on lit.
-    let lastSyncedId = null;
-    const updateSpy = () => {
+    let lastSyncedId = (location.hash || '').slice(1) || null;
+    let hashLockUntil = 0;
+    window.lockCodexSpyHash = (ms) => {
+        hashLockUntil = Math.max(hashLockUntil, Date.now() + (ms || 600));
+    };
+    const unlockSpyHash = () => { hashLockUntil = 0; };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => {
+        window.addEventListener(ev, unlockSpyHash, { passive: true, capture: true });
+    });
+
+    const updateSpy = (syncUrl) => {
+        const dynamicMain = document.querySelector('main[data-livre]');
+        if (dynamicMain && dynamicMain.dataset.livreReady !== '1') return;
+
         const headings = document.querySelectorAll('h2[id], section[id], h3[id]');
         let currentId = '';
         headings.forEach(heading => {
-            const top = heading.offsetTop - 110;
-            if (window.scrollY >= top) {
+            if (!heading.getClientRects || heading.getClientRects().length === 0) return;
+            if (heading.getBoundingClientRect().top <= 115) {
                 currentId = heading.getAttribute('id');
             }
         });
@@ -205,15 +217,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     href === '#' + chapId || href === page + '#' + chapId;
                 link.classList.toggle('active', ici);
             });
-            if (currentId !== lastSyncedId) {
+            if (syncUrl && Date.now() >= hashLockUntil && currentId !== lastSyncedId) {
                 lastSyncedId = currentId;
                 try { history.replaceState(null, '', '#' + currentId); } catch (e) { /* file:// */ }
             }
         }
     };
-    window.addEventListener('scroll', updateSpy, { passive: true });
-    window.addEventListener('hashchange', updateSpy);
-    updateSpy();
+    window.refreshCodexSpy = () => {
+        lastSyncedId = (location.hash || '').slice(1) || null;
+        updateSpy(false);
+    };
+    window.addEventListener('scroll', () => updateSpy(true), { passive: true });
+    window.addEventListener('hashchange', () => {
+        lastSyncedId = (location.hash || '').slice(1) || null;
+        updateSpy(false);
+    });
+    updateSpy(false);
 });
 
 /* ==========================================================================

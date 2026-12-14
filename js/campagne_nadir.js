@@ -494,6 +494,7 @@
                     history.replaceState(null, '', u.pathname + u.search + u.hash);
                 } catch (e) {}
             }
+            if (window.refreshCodexSpy) window.refreshCodexSpy();
         }
 
         function focusHash(hashStr, smooth) {
@@ -513,9 +514,11 @@
                     applyView(neededView, { updateUrl: true });
                 }
             }
+            if (window.lockCodexSpyHash) window.lockCodexSpyHash(smooth ? 900 : 500);
             if (target.scrollIntoView) {
                 target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
             }
+            if (window.refreshCodexSpy) window.refreshCodexSpy();
             return true;
         }
 

@@ -73,6 +73,14 @@ for n in [1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12]:
     # effet_html / mecaniques / donnees : aussi des ancres id="..." possibles
     for a in re.finditer(r'id="([\w-]+)"', json.dumps(d, ensure_ascii=False).replace('\\"', '"')):
         anc.add(a.group(1))
+    for v in (d.get('donnees') or {}).values():
+        if isinstance(v, dict):
+            if v.get('type') == 'bestiaire' and v.get('id'):
+                anc.add(v['id'])
+            elif v.get('type') == 'grille_bestiaire':
+                for c in v.get('creatures') or []:
+                    if isinstance(c, dict) and c.get('id'):
+                        anc.add(c['id'])
     ancres[cle] = anc
 
 # Livre IX : page statique
@@ -110,9 +118,9 @@ for n in [3, 4, 5, 6, 7, 8, 10, 11, 12]:
 
 
 # ---------- 2. balayage des textes ----------
-HREF = re.compile(r'href="((?:livre_\d+|appendice_actions|appendice_glossaire|appendice_objets|campagne_nadir)\.html|#[^"]*?)"')
+HREF = re.compile(r'href="((?:livre_\d+|appendice_actions|appendice_glossaire|appendice_objets|appendice_npcs|campagne_nadir)\.html|#[^"]*?)"')
 HREF_LIVRE = re.compile(r'href="(livre_(\d+)\.html)#([\w-]+)"')
-HREF_APPENDICE = re.compile(r'href="((?:appendice_actions|appendice_glossaire|appendice_objets|campagne_nadir)\.html)#([\w-]+)"')
+HREF_APPENDICE = re.compile(r'href="((?:appendice_actions|appendice_glossaire|appendice_objets|appendice_npcs|campagne_nadir)\.html)#([\w-]+)"')
 HREF_PAGE = re.compile(r'href="(index|tables|fiche_pj|roadmap|financement|admin|kanban_[a-z]+|atlas_[a-z0-9]+|tactics_[a-z_]+|project_evolution|doc_viewer)\.html(\?[^#"]*)?(#[^"]*)?"')
 SECT = re.compile(r'§(\d+)')
 
@@ -148,6 +156,16 @@ if os.path.exists(os.path.join(RACINE, 'appendice_objets.html')):
             anc_obj.add('obj-' + o['id'])
     ancres['appendice_objets'] = anc_obj
 
+if os.path.exists(os.path.join(RACINE, 'appendice_npcs.html')):
+    anc_npcs = set(re.findall(r'id="([\w-]+)"', lire('appendice_npcs.html')))
+    if os.path.exists(os.path.join(RACINE, 'data', 'appendice_npcs.json')):
+        d_npcs = json.loads(lire('data/appendice_npcs.json'))
+        for c in d_npcs.get('categories', []):
+            anc_npcs.add('cat-' + c['id'])
+        for npc in d_npcs.get('npcs', []):
+            anc_npcs.add('npc-' + npc['id'])
+    ancres['appendice_npcs'] = anc_npcs
+
 if os.path.exists(os.path.join(RACINE, 'campagne_nadir.html')):
     anc_camp = set(re.findall(r'id="([\w-]+)"', lire('campagne_nadir.html')))
     if os.path.exists(os.path.join(RACINE, 'chroniques_nadir', 'livre_campagne.json')):
@@ -175,6 +193,8 @@ if os.path.exists(os.path.join(RACINE, 'data', 'appendice_glossaire.json')):
     ajouter('data/appendice_glossaire.json', None, lire('data/appendice_glossaire.json').replace('\\"', '"'))
 if os.path.exists(os.path.join(RACINE, 'data', 'appendice_objets.json')):
     ajouter('data/appendice_objets.json', None, lire('data/appendice_objets.json').replace('\\"', '"'))
+if os.path.exists(os.path.join(RACINE, 'data', 'appendice_npcs.json')):
+    ajouter('data/appendice_npcs.json', None, lire('data/appendice_npcs.json').replace('\\"', '"'))
 for p in sorted(glob.glob('content/**/*.md', root_dir=RACINE, recursive=True)):
     if os.path.basename(p) == 'README.md':
         continue

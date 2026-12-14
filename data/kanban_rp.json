@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "activeId": "board-revue-rp",
   "boards": [
     {
@@ -3979,6 +3979,38 @@
           "suggestedAsset": "WHATS_NEW.md",
           "updated": "2026-12-05",
           "details": "DONE 2026-12-05 — Passage SemVer v0.8.0 -> v0.9.0 (fichier VERSION, build_nav.py sur 21 pages, build_appendice_objets.py, Appendices A/B/C JSON, js/tools.js, js/doc_viewer.js, livre_9.html, tactics_index.html), refonte complète du Créateur PJ v3 (board-createur-pj PJ-001..027 27/27 done, sync_fiche_pj.py, passerelle VTT v3, 80/80 tests node --test), clôture de RP-224, actualisation de WHATS_NEW.md & README.md et pose du tag Git annoté v0.9.0."
+        },
+        {
+          "id": "RP-259",
+          "title": "Appendice D : Compendium des PNJ & Bestiaire (38 profils, recherche plein texte & filtres)",
+          "epic": "Site Codex",
+          "status": "done",
+          "priority": "high",
+          "order": 256,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "appendice_npcs.html",
+          "updated": "2026-12-14",
+          "details": "DONE 2026-12-14 — Création de l'Appendice D (appendice_npcs.html, js/appendice_npcs.js, data/appendice_npcs.json, générateur tools/build_appendice_npcs.py) agrégeant les 38 PNJ et créatures existants (14 Livre XII + 24 Chroniques du Nadir : équipage, pré-tirés, M1 Morissherc, M2 Cargo Haman, faune Acte II Avaleur) en 6 catégories D.1–D.6. Recherche plein texte pondérée insensible aux accents, filtres cumulables (source/mission, rôle, rang, espèce, PA, JSON, magie), densités de cartes, ancres profondes #npc-<id> / #cat-<id>, liens sur index.html & appendice_objets.html et validation dans tools/check_liens.py."
+        },
+        {
+          "id": "RP-260",
+          "title": "Unification de la barre latérale Codex (js/sidebar.js) & fix rechargement par ancre URL",
+          "epic": "Site Codex",
+          "status": "done",
+          "priority": "high",
+          "order": 257,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "js/sidebar.js",
+          "updated": "2026-12-14",
+          "details": "DONE 2026-12-14 — 1) Remplacement des 23 menus latéraux HTML dupliqués par un composant JS synchrone unique (js/sidebar.js généré par tools/build_nav.py, ~33 Ko allégés par page) avec détection automatique de la page active et des ancres locales/inter-pages. 2) Correctif du scrollspy (js/codex.js) qui écrasait location.hash avant hydratation async et comptabilisait les sections hidden, plus réalignement post-rendu/images sur ancre (js/livre.js, js/campagne_nadir.js) pour restaurer la position au rechargement (#camp-mission-1, #npc-...)."
         }
       ]
     },
@@ -5552,6 +5584,22 @@
           "suggestedAsset": "chroniques_nadir/manifest.json",
           "updated": "2026-12-12",
           "details": "DONE 2026-12-12 — Étape 1 : arborescence par rôle/Acte (lore/, scenarios/acte_0..4/, plans/vaisseaux|secteur|missions/, fiches/adversaires/m1..m2/, archives/), squelette 02_mission_2_cargo_haman.md et index central manifest.json. Étape 2 : séparation propre des sections VII (Mission 2) et VIII (Acte II Avaleur), barre 7 vues + Boîte à outils MJ dans campagne_nadir.html (js/campagne_nadir.js), nav 22 pages synchronisée. Étape 3 : lecture intégrée des 20 docs dans doc_viewer.html (?doc=nadir:...) avec sommaire, Précédent/Suivant, ressources liées et impression. Étape 4 : ouverture directe ?preset= dans fiche_pj.html (js/tools.js), boutons Ouvrir sur les 19 fiches et synchro WHATS_NEW_CAMPAGNE.md (v0.1.5)."
+        },
+        {
+          "id": "CAM-026",
+          "title": "Refonte Mission 1 & Acte 0 dans le Livre Campagne (briefing MJ, relations PNJ & renvois Compendium D)",
+          "epic": "04 — Scénarios & Narration",
+          "status": "done",
+          "priority": "high",
+          "order": 25,
+          "scene": "",
+          "placeholderId": "",
+          "primitive": "",
+          "pos": null,
+          "scale": null,
+          "suggestedAsset": "campagne_nadir.html#camp-mission-1",
+          "updated": "2026-12-14",
+          "details": "DONE 2026-12-14 — Dans campagne_nadir.html (camp-acte-0/bloc-00.md, camp-mission-1/bloc-00.md, livre_campagne.json) : inversion de 6.1 (Ordres Reçus) et 6.2 (Carte tactique), ajout du Briefing Narratif MJ en ouverture de Mission 1 (état des lieux, cible, fil narratif), déplacement de la carte PNJ & Relations — Équipage du Nadir en Section V (Acte 0), intégration de PNJ & Relations — Échoppe Morissherc & Tiers dans 6.2 avec liens directs sur les noms vers Appendice D (appendice_npcs.html#npc-...), suppression du Conducteur MJ redondant et retrait des fiches adversaires M1 du Livre Campagne (centralisées dans Livre XII §49.1 et Appendice D)."
         }
       ]
     }

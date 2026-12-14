@@ -92,6 +92,14 @@
     },
     {
      "type": "html",
+     "html": "\n\n                    <h3 id=\"sec-49-1\">49.1 Adversaires de Campagne — Échoppe Morissherc <span class=\"tag-pill amber\" style=\"margin-left:8px;vertical-align:middle;\">Campagne du Nadir</span></h3>\n                    <p>\n                        Profils d'adversaires issus de la <a href=\"campagne_nadir.html#camp-mission-1\">Mission 1 : Dan Morissherc</a>\n                        (<em>Chroniques du Nadir</em>), prêts à être déployés sur table ou ouverts directement dans la Fiche PJ :\n                    </p>\n                    "
+    },
+    {
+     "type": "ref",
+     "cible": "nadir_m1_morissherc"
+    },
+    {
+     "type": "html",
      "html": "\n\n                    <hr class=\"doc-divider\">\n\n                    <!-- ================= CHAPITRE 43 ================= -->\n                    "
     }
    ],
@@ -192,7 +200,7 @@
     },
     {
      "type": "html",
-     "html": "\n\n                    <hr class=\"doc-divider\">\n\n                    <!-- ================= MODULE INTERACTIF ================= -->\n                    <h3>Module Interactif : Sélecteur &amp; Télémétrie du Bestiaire</h3>\n                    <p>\n                        Filtrez instantanément les menaces du multivers pour préparer vos tables de jeu ou consulter les\n                        caractéristiques à la volée :\n                    </p>\n\n                    <div class=\"bestiary-filter-bar\">\n                        <button class=\"bestiary-filter-btn active\" data-bfilter=\"all\">Toutes les Menaces (15+)</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"minions\">Petites Merdes (Minions)</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"bandits\">Bandits &amp; Hors-la-Loi</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"monsters\">Faune &amp; Monstres\n                            d'Hybris</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"boss\">Boss &amp; Disciples Cosmiques</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"tech\">Automates &amp; Cybernétique</button>\n                    </div>\n\n                    <div id=\"bestiaryReport\"\n                        style=\"padding: 14px 18px; background: rgba(244, 63, 94, 0.06); border: 1px dashed var(--ruby-danger); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.82rem; color: var(--ruby-danger); margin-bottom: 24px;\">\n                        Affichage Global : 15 entités répertoriées &bull; 3 Rangs de Danger &bull; 4 Boss Légendaires\n                        d'Élite &bull; 100% Calibré pour le Système RP.\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
+     "html": "\n\n                    <hr class=\"doc-divider\">\n\n                    <!-- ================= MODULE INTERACTIF ================= -->\n                    <h3>Module Interactif : Sélecteur &amp; Télémétrie du Bestiaire</h3>\n                    <p>\n                        Filtrez instantanément les menaces du multivers pour préparer vos tables de jeu ou consulter les\n                        caractéristiques à la volée :\n                    </p>\n\n                    <div class=\"bestiary-filter-bar\">\n                        <button class=\"bestiary-filter-btn active\" data-bfilter=\"all\">Toutes les Menaces (19)</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"minions\">Petites Merdes (Minions)</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"bandits\">Bandits &amp; Hors-la-Loi</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"nadir\">Campagne du Nadir (4)</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"monsters\">Faune &amp; Monstres\n                            d'Hybris</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"boss\">Boss &amp; Disciples Cosmiques</button>\n                        <button class=\"bestiary-filter-btn\" data-bfilter=\"tech\">Automates &amp; Cybernétique</button>\n                    </div>\n\n                    <div id=\"bestiaryReport\"\n                        style=\"padding: 14px 18px; background: rgba(244, 63, 94, 0.06); border: 1px dashed var(--ruby-danger); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 0.82rem; color: var(--ruby-danger); margin-bottom: 24px;\">\n                        Affichage Global : 19 entités répertoriées &bull; 3 Rangs de Danger &bull; 4 Boss Légendaires\n                        d'Élite &bull; 100% Calibré pour le Système RP.\n                    </div>\n\n                    <hr class=\"doc-divider\">\n                    "
     }
    ],
    "nav": "Automates & Cybernétique"
@@ -698,6 +706,140 @@
     }
    ],
    "suite_html": "<div class=\"tactics-box\">\n                            <h5>Pouvoirs d'Assassinat Pyromantique :</h5>\n                            <strong>Dague d'Obsidienne Chauffée à Blanc :</strong> Dégâts 3D + 2 dégâts de brûlure\n                            résiduelle.<br>\n                            <strong>Combustion Spontanée Spatiale (4 PA) :</strong> Illumo désigne une cible à vue\n                            (portée 18m). Les vêtements et armures de la cible s'enflamment spontanément sans jet de\n                            projectile. Inflige 5 dégâts + état <em>Enflammé</em>.<br>\n                            <strong>Foulée de Cendres (2 PA) :</strong> Téléportation de 6 cases à travers un nuage de\n                            braises aveuglant (les assaillants adjacents subissent l'état <em>Aveuglé</em> pour 1 tour).\n                        </div>"
+  },
+  "nadir_m1_morissherc": {
+   "type": "grille_bestiaire",
+   "grille": 2,
+   "creatures": [
+    {
+     "id": "bestiaire-dan-morissherc",
+     "classe": "boss",
+     "nom_html": "Dan Morissherc",
+     "meta_html": "Humain · Prêteur sur gages <span class=\"tag-pill amber\" style=\"margin-left:6px;vertical-align:middle;\">Campagne du Nadir</span>",
+     "rang_classe": "boss",
+     "rang_html": "Élite · Boss M1",
+     "description_html": "Patron du prêteur sur gages Morissherc (Mission 1). Détient le régulateur de flux nytharite dans son coffre arrière et porte un pistolet lourd.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "9 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "2 ESS · Arm 2",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 4)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 4 CON 2 RAP 3 INT 4 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Sang-Froid · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Ballistique / Tir (2), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Lourd (4D), Armure Légère 2 (Arm 2), Grenade Étourdissante (Flash) (2D)</p>\n<div style=\"display:flex;flex-wrap:wrap;gap:6px;\"><a href=\"fiche_pj.html?preset=chroniques_nadir/fiches/adversaires/m1_morissherc/dan_morissherc.json\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">🪪 Ouvrir dans Fiche PJ</a><a href=\"chroniques_nadir/fiches/adversaires/m1_morissherc/dan_morissherc.json\" download class=\"tag-pill\" style=\"text-decoration:none;display:inline-block;\" title=\"Télécharger fiche JSON (Dan Morissherc)\">⬇ JSON</a></div>"
+    },
+    {
+     "id": "bestiaire-herc",
+     "classe": "elite",
+     "nom_html": "Herc",
+     "meta_html": "Humain · Garde du corps <span class=\"tag-pill amber\" style=\"margin-left:6px;vertical-align:middle;\">Campagne du Nadir</span>",
+     "rang_classe": "elite",
+     "rang_html": "Élite · Colosse",
+     "description_html": "Colosse et garde du corps personnel de Dan Morissherc (Mission 1). Tient le comptoir et bloque l'accès à l'arrière-boutique.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "7 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "8 / 20",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "5 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d4 (AGI 3)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 4 AGI 3 CON 4 RAP 2 INT 2 CHA 2 INS 3 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Maniement (2), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Armure Légère 1 (Arm 1)</p>\n<div style=\"display:flex;flex-wrap:wrap;gap:6px;\"><a href=\"fiche_pj.html?preset=chroniques_nadir/fiches/adversaires/m1_morissherc/herc.json\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">🪪 Ouvrir dans Fiche PJ</a><a href=\"chroniques_nadir/fiches/adversaires/m1_morissherc/herc.json\" download class=\"tag-pill\" style=\"text-decoration:none;display:inline-block;\" title=\"Télécharger fiche JSON (Herc)\">⬇ JSON</a></div>"
+    },
+    {
+     "id": "bestiaire-moriss",
+     "classe": "regular",
+     "nom_html": "Moriss",
+     "meta_html": "Humain · Second &amp; Guetteur <span class=\"tag-pill amber\" style=\"margin-left:6px;vertical-align:middle;\">Campagne du Nadir</span>",
+     "rang_classe": "regular",
+     "rang_html": "Sbire · Alarme",
+     "description_html": "Guetteur et second de boutique chez Morissherc (Mission 1). Surveille la ruelle de service et actionne l'alarme silencieuse.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "5 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "2 / 5",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "1 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d2 (RAP 2)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 1 AGI 2 CON 1 RAP 2 INT 2 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Instinct de Survie · <strong>Sens :</strong> Vis 4 / Ouïe 4</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Observation (1), Ballistique / Tir (1), Subterfuge (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>\n<div style=\"display:flex;flex-wrap:wrap;gap:6px;\"><a href=\"fiche_pj.html?preset=chroniques_nadir/fiches/adversaires/m1_morissherc/moriss.json\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">🪪 Ouvrir dans Fiche PJ</a><a href=\"chroniques_nadir/fiches/adversaires/m1_morissherc/moriss.json\" download class=\"tag-pill\" style=\"text-decoration:none;display:inline-block;\" title=\"Télécharger fiche JSON (Moriss)\">⬇ JSON</a></div>"
+    },
+    {
+     "id": "bestiaire-homme-de-main-morissherc",
+     "classe": "minion",
+     "nom_html": "Homme de main (Morissherc)",
+     "meta_html": "Humain · Troupe générique (×1–2) <span class=\"tag-pill amber\" style=\"margin-left:6px;vertical-align:middle;\">Campagne du Nadir</span>",
+     "rang_classe": "minion",
+     "rang_html": "Sbire · Ruelle",
+     "description_html": "Homme de main des rues employé par Morissherc (Mission 1). Profil générique déployable par paires devant les caisses de la ruelle.",
+     "stats": [
+      {
+       "label_html": "PA / Tour",
+       "valeur_html": "4 PA",
+       "highlight": true
+      },
+      {
+       "label_html": "CAP / MAX",
+       "valeur_html": "4 / 10",
+       "highlight": true
+      },
+      {
+       "label_html": "Essouf. / Arm.",
+       "valeur_html": "3 ESS · Arm 1",
+       "highlight": false
+      },
+      {
+       "label_html": "Initiative",
+       "valeur_html": "1d2 (AGI 2)",
+       "highlight": false
+      }
+     ],
+     "suite_html": "<p style=\"font-size:0.82rem;margin:8px 0 4px;\"><strong>Attributs :</strong> <code>FOR 2 AGI 2 CON 2 RAP 1 INT 1 CHA 1 INS 2 MAG 0</code></p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Don :</strong> Endurance Coloniale · <strong>Sens :</strong> Vis 3 / Ouïe 3</p>\n<p style=\"font-size:0.82rem;margin:4px 0;\"><strong>Compétences :</strong> Combat à mains nues (1), Maniement (1), Intimidation (1)</p>\n<p style=\"font-size:0.82rem;margin:4px 0 10px;\"><strong>Équipement :</strong> Gourdin / Matraque (2D), Pistolet Léger / Revolver (3D), Armure Légère 1 (Arm 1)</p>\n<div style=\"display:flex;flex-wrap:wrap;gap:6px;\"><a href=\"fiche_pj.html?preset=chroniques_nadir/fiches/adversaires/m1_morissherc/goon_morissherc.json\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"tag-pill cyan\" style=\"text-decoration:none;display:inline-block;\">🪪 Ouvrir dans Fiche PJ</a><a href=\"chroniques_nadir/fiches/adversaires/m1_morissherc/goon_morissherc.json\" download class=\"tag-pill\" style=\"text-decoration:none;display:inline-block;\" title=\"Télécharger fiche JSON (Homme de main (Morissherc))\">⬇ JSON</a></div>"
+    }
+   ]
   },
   "bete_hybris": {
    "type": "bestiaire",

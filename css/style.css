@@ -2450,6 +2450,7 @@ table.codex-table tr:hover td, table.data-table tr:hover td {
 
 /* ================= BESTIAIRE (LIVRE XI) ================= */
 .bestiary-card {
+    scroll-margin-top: 90px;
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
@@ -5393,4 +5394,101 @@ table.codex-table tr:hover td, table.data-table tr:hover td {
         border: none !important;
         box-shadow: none !important;
     }
+}
+
+/* ================= COMPENDIUM DES PNJ & BESTIAIRE (APPENDICE D) ================= */
+.npc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.npc-grid.compact-grid,
+.npc-grid.closed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .npc-grid.compact-grid,
+    .npc-grid.closed-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.npc-card {
+    margin-bottom: 0;
+    scroll-margin-top: 90px;
+}
+
+.npc-card .bestiary-header {
+    margin-bottom: 10px;
+}
+
+.npc-card-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.npc-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.npc-card.compact .npc-card-details,
+.npc-card.closed .npc-card-body {
+    display: none;
+}
+
+.npc-card.compact.is-expanded .npc-card-details,
+.npc-card.closed.is-expanded .npc-card-body {
+    display: block;
+}
+
+.npc-card-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
+}
+
+.npc-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.npc-card .js-toggle-details,
+.npc-card .js-copy-link {
+    background: var(--bg-surface-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.npc-card .js-toggle-details:hover,
+.npc-card .js-copy-link:hover {
+    color: var(--arcane-cyan);
+    border-color: var(--arcane-cyan);
+}
+
+.npc-card.highlight-pulse {
+    border-color: var(--arcane-cyan);
+    box-shadow: 0 0 0 3px var(--arcane-cyan-glow), 0 10px 28px rgba(0, 0, 0, 0.35);
 }
